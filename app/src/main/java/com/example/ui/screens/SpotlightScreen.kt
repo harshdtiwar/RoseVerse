@@ -94,6 +94,8 @@ import com.example.ui.theme.GoldenLaurelWreath
 import com.example.ui.theme.LocalMotionSettings
 import com.example.ui.theme.RoseVerseSfx
 import com.example.ui.theme.RoseVerseTokens
+import com.example.ui.theme.SparkleBurstOverlay
+import com.example.ui.theme.SpringEntrance
 import com.example.ui.theme.SunburstRaysOverlay
 import com.example.ui.theme.shimmerSweep
 
@@ -209,20 +211,25 @@ fun SpotlightScreen(
                     is LoadState.Success -> {
                         val list = spotlightsState.data
                         if (list.isEmpty()) {
-                            RoseEmptyState(
-                                title = "No Star of the Week yet!",
-                                subtitle = if (isTeacher) {
-                                    "Tap + to celebrate a student with @mention — their profile photo appears inside the Golden Laurel Wreath automatically!"
-                                } else {
-                                    "Keep shining! When your teacher highlights classmates, their Golden Laurel cards will glow right here."
-                                },
-                                illustrationRes = R.drawable.img_star_empty,
-                                actionLabel = if (isTeacher) "Create Spotlight" else null,
-                                actionIcon = Icons.Rounded.Star,
-                                accentColor = Color(0xFFD48806),
-                                shadowColor = Color(0xFF8A5400),
-                                onAction = if (isTeacher) onCreateSpotlight else null
-                            )
+                            Box(
+                                modifier = Modifier.fillMaxSize().padding(bottom = 72.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                RoseEmptyState(
+                                    title = "No Star of the Week yet!",
+                                    subtitle = if (isTeacher) {
+                                        "Tap + to celebrate a student with @mention — their profile photo appears inside the Golden Laurel Wreath automatically!"
+                                    } else {
+                                        "Keep shining! When your teacher highlights classmates, their Golden Laurel cards will glow right here."
+                                    },
+                                    illustrationRes = R.drawable.img_star_empty,
+                                    actionLabel = if (isTeacher) "Create Spotlight" else null,
+                                    actionIcon = Icons.Rounded.Star,
+                                    accentColor = Color(0xFFD48806),
+                                    shadowColor = Color(0xFF8A5400),
+                                    onAction = if (isTeacher) onCreateSpotlight else null
+                                )
+                            }
                         } else {
                             val safeIndex = activeIndex.coerceIn(0, list.lastIndex)
                             val spotlight = list[safeIndex]
@@ -333,17 +340,22 @@ private fun RojRockstarTabContent(
     var confirmDelete by remember { mutableStateOf<RojRockstar?>(null) }
 
     if (list.isEmpty()) {
-        RoseEmptyState(
-            title = "No Roj Rockstar yet today!",
-            subtitle = if (isTeacher) "Tap + to pick today's Daily Star Kids and celebrate their awesome work!"
-            else "Check back soon — your teacher spotlights daily star students right here!",
-            illustrationRes = R.drawable.img_star_empty,
-            actionLabel = if (isTeacher) "Add Roj Rockstar" else null,
-            actionIcon = Icons.Rounded.AutoAwesome,
-            accentColor = Color(0xFFD48806),
-            shadowColor = Color(0xFF8A5400),
-            onAction = if (isTeacher) onOpenComposer else null
-        )
+        Box(
+            modifier = Modifier.fillMaxSize().padding(bottom = 72.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            RoseEmptyState(
+                title = "No Roj Rockstar yet today!",
+                subtitle = if (isTeacher) "Tap + to pick today's Daily Star Kids and celebrate their awesome work!"
+                else "Check back soon — your teacher spotlights daily star students right here!",
+                illustrationRes = R.drawable.img_star_empty,
+                actionLabel = if (isTeacher) "Add Roj Rockstar" else null,
+                actionIcon = Icons.Rounded.AutoAwesome,
+                accentColor = Color(0xFFD48806),
+                shadowColor = Color(0xFF8A5400),
+                onAction = if (isTeacher) onOpenComposer else null
+            )
+        }
     } else {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
@@ -352,57 +364,69 @@ private fun RojRockstarTabContent(
         ) {
             items(list, key = { it.id }) { star ->
                 val isLiked = currentUserId in star.likedByUids
-                Surface(
-                    shape = RoundedCornerShape(26.dp),
-                    color = Color(0xFF2D1E14).copy(alpha = 0.94f),
-                    border = BorderStroke(2.dp, Color(0xFFFFD166)),
-                    shadowElevation = 8.dp,
-                    modifier = Modifier.fillMaxWidth().shimmerSweep(durationMs = 3000, color = Color(0xFFFFE58F).copy(alpha = 0.16f))
-                ) {
-                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                            Surface(shape = RoundedCornerShape(50), color = Color(0xFFFFB703)) {
-                                Row(Modifier.padding(horizontal = 12.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    Icon(Icons.Rounded.Star, null, tint = Color(0xFF331B00), modifier = Modifier.size(16.dp))
-                                    Text(star.badgeTitle, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = Color(0xFF2A1600))
+                var starSparkleTrigger by remember { mutableIntStateOf(0) }
+                SpringEntrance(delayMillis = 40) {
+                    Surface(
+                        shape = RoundedCornerShape(26.dp),
+                        color = Color(0xFF2D1E14).copy(alpha = 0.94f),
+                        border = BorderStroke(2.dp, Color(0xFFFFD166)),
+                        shadowElevation = 8.dp,
+                        modifier = Modifier.fillMaxWidth().shimmerSweep(durationMs = 3000, color = Color(0xFFFFE58F).copy(alpha = 0.16f))
+                    ) {
+                        Box {
+                            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                                    Surface(shape = RoundedCornerShape(50), color = Color(0xFFFFB703)) {
+                                        Row(Modifier.padding(horizontal = 12.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                            Icon(Icons.Rounded.Star, null, tint = Color(0xFF331B00), modifier = Modifier.size(16.dp))
+                                            Text(star.badgeTitle, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = Color(0xFF2A1600))
+                                        }
+                                    }
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Text(star.dateLabel, style = MaterialTheme.typography.labelSmall, color = Color(0xFFFFE58F))
+                                        if (isTeacher) {
+                                            IconButton(onClick = { confirmDelete = star }) {
+                                                Icon(Icons.Rounded.DeleteOutline, "Delete Roj Rockstar", tint = Color(0xFFFF9EB8))
+                                            }
+                                        }
+                                    }
                                 }
-                            }
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(star.dateLabel, style = MaterialTheme.typography.labelSmall, color = Color(0xFFFFE58F))
-                                if (isTeacher) {
-                                    IconButton(onClick = { confirmDelete = star }) {
-                                        Icon(Icons.Rounded.DeleteOutline, "Delete Roj Rockstar", tint = Color(0xFFFF9EB8))
+                                Text(
+                                    text = star.studentNames.joinToString(" • "),
+                                    fontFamily = BubblegumFontFamily,
+                                    fontSize = 26.sp,
+                                    color = Color.White
+                                )
+                                Text(
+                                    text = star.reason,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = Color(0xFFFFF3DB)
+                                )
+                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                                    Text("— ${star.authorName}", style = MaterialTheme.typography.labelSmall, color = Color(0xFFFFD166))
+                                    Surface(
+                                        shape = RoundedCornerShape(50),
+                                        color = if (isLiked) Color(0xFF6B1E47) else Color(0xFF3E2B1E),
+                                        border = BorderStroke(1.5.dp, if (isLiked) Color(0xFFFF82B2) else Color(0xFFFFD166).copy(alpha = 0.6f)),
+                                        modifier = Modifier.minimumInteractiveComponentSize().clip(RoundedCornerShape(50)).clickable {
+                                            starSparkleTrigger += 1
+                                            RoseVerseSfx.crystalChime(motion.soundEnabled)
+                                            RoseVerseSfx.heart(haptic, motion.soundEnabled)
+                                            onLike(star.id)
+                                        }
+                                    ) {
+                                        Row(Modifier.padding(horizontal = 14.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                                            Icon(if (isLiked) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder, "Cheer", tint = if (isLiked) Color(0xFFFF82B2) else Color.White, modifier = Modifier.size(18.dp))
+                                            Text("${star.reactionCount}", style = MaterialTheme.typography.labelMedium, color = Color.White)
+                                        }
                                     }
                                 }
                             }
-                        }
-                        Text(
-                            text = star.studentNames.joinToString(" • "),
-                            fontFamily = BubblegumFontFamily,
-                            fontSize = 26.sp,
-                            color = Color.White
-                        )
-                        Text(
-                            text = star.reason,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = Color(0xFFFFF3DB)
-                        )
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                            Text("— ${star.authorName}", style = MaterialTheme.typography.labelSmall, color = Color(0xFFFFD166))
-                            Surface(
-                                shape = RoundedCornerShape(50),
-                                color = if (isLiked) Color(0xFF6B1E47) else Color(0xFF3E2B1E),
-                                border = BorderStroke(1.5.dp, if (isLiked) Color(0xFFFF82B2) else Color(0xFFFFD166).copy(alpha = 0.6f)),
-                                modifier = Modifier.minimumInteractiveComponentSize().clip(RoundedCornerShape(50)).clickable {
-                                    RoseVerseSfx.heart(haptic, motion.soundEnabled)
-                                    onLike(star.id)
-                                }
-                            ) {
-                                Row(Modifier.padding(horizontal = 14.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                                    Icon(if (isLiked) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder, "Cheer", tint = if (isLiked) Color(0xFFFF82B2) else Color.White, modifier = Modifier.size(18.dp))
-                                    Text("${star.reactionCount}", style = MaterialTheme.typography.labelMedium, color = Color.White)
-                                }
-                            }
+                            SparkleBurstOverlay(
+                                triggerKey = starSparkleTrigger,
+                                accentColor = Color(0xFFFFD166),
+                                modifier = Modifier.matchParentSize()
+                            )
                         }
                     }
                 }

@@ -1,11 +1,9 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -17,18 +15,20 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.Clear
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.Tag
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -48,14 +48,19 @@ import com.example.data.LoadState
 import com.example.data.Memory
 import com.example.data.SUGGESTED_HASHTAGS
 import com.example.data.Spotlight
+import com.example.ui.components.AnimatedPillTab
+import com.example.ui.components.AskRiaHeaderChip
 import com.example.ui.components.MentionHashtagText
 import com.example.ui.components.RoleBadgeChip
 import com.example.ui.components.RoseCard
 import com.example.ui.components.RoseEmptyState
+import com.example.ui.components.RoseErrorState
 import com.example.ui.components.RoseTopBar
 import com.example.ui.components.SafeAvatarImage
 import com.example.ui.components.SafeMediaImage
+import com.example.ui.components.ShimmerCardPlaceholder
 import com.example.ui.theme.RoseVerseTokens
+import com.example.ui.theme.SpringEntrance
 
 @Composable
 fun HashtagFeedScreen(
@@ -115,59 +120,73 @@ fun HashtagFeedScreen(
         }
 
         // Popular Tag Chips
-        Row(
-            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 10.dp),
+        LazyRow(
+            modifier = Modifier.fillMaxWidth(),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            allTags.forEach { tag ->
-                FilterChip(
+            items(allTags, key = { it }) { tag ->
+                AnimatedPillTab(
+                    label = "#$tag",
+                    icon = Icons.Rounded.Tag,
                     selected = tag.equals(cleanTag, true),
-                    onClick = { onSelectTag(tag) },
-                    label = { Text("#$tag") }
+                    accentColor = extra.lavender,
+                    onClick = { onSelectTag(tag) }
                 )
             }
         }
 
         if (totalPosts == 0) {
-            RoseEmptyState(
-                title = "No posts found for #$cleanTag",
-                subtitle = "When teachers publish announcements, memories, or spotlights with #$cleanTag, they will appear here.",
-                illustrationRes = R.drawable.img_star_empty
-            )
+            Box(
+                modifier = Modifier.fillMaxSize().padding(bottom = 72.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                RoseEmptyState(
+                    title = "No posts found for #$cleanTag",
+                    subtitle = "When teachers publish announcements, memories, or spotlights with #$cleanTag, they will appear here.",
+                    illustrationRes = R.drawable.img_star_empty
+                )
+            }
         } else {
             LazyColumn(
-                contentPadding = PaddingValues(16.dp),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 104.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 items(matchingSpots, key = { "sp_${it.id}" }) { sp ->
-                    RoseCard(modifier = Modifier.fillMaxWidth(), borderColor = extra.gold) {
-                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(Icons.Rounded.Star, null, tint = extra.goldDeep, modifier = Modifier.size(18.dp))
-                                Spacer(Modifier.width(6.dp))
-                                Text("${sp.achievementType}: ${sp.mentionedNames.joinToString(", ")}", style = MaterialTheme.typography.titleSmall)
+                    SpringEntrance(delayMillis = 35) {
+                        RoseCard(modifier = Modifier.fillMaxWidth(), borderColor = extra.gold) {
+                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(Icons.Rounded.Star, null, tint = extra.goldDeep, modifier = Modifier.size(18.dp))
+                                    Spacer(Modifier.width(6.dp))
+                                    Text("${sp.achievementType}: ${sp.mentionedNames.joinToString(", ")}", style = MaterialTheme.typography.titleSmall)
+                                }
+                                MentionHashtagText(sp.message, onHashtagClick = onSelectTag)
                             }
-                            MentionHashtagText(sp.message, onHashtagClick = onSelectTag)
                         }
                     }
                 }
                 items(matchingMems, key = { "mem_${it.id}" }) { mem ->
-                    RoseCard(modifier = Modifier.fillMaxWidth()) {
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            if (mem.mediaData.isNotBlank()) {
-                                SafeMediaImage(mem.mediaData, mem.caption, Modifier.fillMaxWidth().height(160.dp))
+                    SpringEntrance(delayMillis = 35) {
+                        RoseCard(modifier = Modifier.fillMaxWidth()) {
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                if (mem.mediaData.isNotBlank()) {
+                                    SafeMediaImage(mem.mediaData, mem.caption, Modifier.fillMaxWidth().height(160.dp))
+                                }
+                                MentionHashtagText(mem.caption, onHashtagClick = onSelectTag)
+                                Text("Memory by ${mem.authorName}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
-                            MentionHashtagText(mem.caption, onHashtagClick = onSelectTag)
-                            Text("Memory by ${mem.authorName}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
                 items(matchingAnns, key = { "ann_${it.id}" }) { ann ->
-                    RoseCard(modifier = Modifier.fillMaxWidth()) {
-                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(ann.title, style = MaterialTheme.typography.titleSmall)
-                            MentionHashtagText(ann.body, onHashtagClick = onSelectTag)
-                            Text("Notice by ${ann.authorName}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    SpringEntrance(delayMillis = 35) {
+                        RoseCard(modifier = Modifier.fillMaxWidth()) {
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text(ann.title, style = MaterialTheme.typography.titleSmall)
+                                MentionHashtagText(ann.body, onHashtagClick = onSelectTag)
+                                Text("Notice by ${ann.authorName}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
                         }
                     }
                 }
@@ -180,39 +199,74 @@ fun HashtagFeedScreen(
 fun StudentDirectoryScreen(
     rosterState: LoadState<List<ClassRosterEntry>>,
     spotlights: List<Spotlight>,
-    onBack: (() -> Unit)? = null
+    onBack: (() -> Unit)? = null,
+    onOpenRia: (() -> Unit)? = null
 ) {
     var query by remember { mutableStateOf("") }
     var selectedStudent by remember { mutableStateOf<ClassRosterEntry?>(null) }
+    val extra = RoseVerseTokens.extra
 
     Column(modifier = Modifier.fillMaxSize()) {
-        RoseTopBar(title = "Our Students", subtitle = "Registered Class 7 – Rose Directory", onBack = onBack)
+        RoseTopBar(
+            title = "Our Students",
+            subtitle = "Registered Class 7 – Rose Directory",
+            onBack = onBack,
+            actions = {
+                if (onOpenRia != null) {
+                    AskRiaHeaderChip(compact = true, onClick = onOpenRia)
+                }
+            }
+        )
 
         OutlinedTextField(
             value = query,
             onValueChange = { query = it },
-            placeholder = { Text("Search classmates...") },
-            leadingIcon = { Icon(Icons.Rounded.Search, null) },
+            placeholder = { Text("Search classmates...", color = Color(0xFFBBAED9)) },
+            leadingIcon = { Icon(Icons.Rounded.Search, null, tint = extra.lavender) },
+            trailingIcon = {
+                if (query.isNotBlank()) {
+                    IconButton(onClick = { query = "" }) {
+                        Icon(Icons.Rounded.Clear, contentDescription = "Clear search", tint = Color(0xFFD8CCFF))
+                    }
+                }
+            },
             singleLine = true,
-            shape = RoundedCornerShape(18.dp),
+            shape = RoundedCornerShape(50),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = Color(0xFF21163B),
+                unfocusedContainerColor = Color(0xFF1A1130),
+                focusedBorderColor = extra.lavender,
+                unfocusedBorderColor = Color(0xFF5D4B8C).copy(alpha = 0.65f),
+                focusedTextColor = Color.White,
+                unfocusedTextColor = Color.White
+            ),
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
         )
 
         Spacer(Modifier.height(10.dp))
 
         when (rosterState) {
-            is LoadState.Loading -> RoseCard(Modifier.fillMaxWidth().padding(16.dp)) { Text("Loading directory...") }
-            is LoadState.Error -> RoseCard(Modifier.fillMaxWidth().padding(16.dp)) { Text(rosterState.message) }
+            is LoadState.Loading -> Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                ShimmerCardPlaceholder(height = 84.dp)
+                ShimmerCardPlaceholder(height = 84.dp)
+            }
+            is LoadState.Error -> RoseErrorState(message = rosterState.message)
             is LoadState.Success -> {
                 val students = rosterState.data.filter {
                     it.role == "student" && (query.isBlank() || it.displayName.contains(query, true))
                 }
                 if (students.isEmpty()) {
-                    RoseEmptyState(
-                        title = "No classmates have joined yet.",
-                        subtitle = "As soon as students register in RoseVerse, they will appear here securely with no DOB or email exposed.",
-                        illustrationRes = R.drawable.img_rose_mascot
-                    )
+                    Box(
+                        modifier = Modifier.fillMaxSize().padding(bottom = 72.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        RoseEmptyState(
+                            title = if (query.isNotBlank()) "No matching classmates" else "No classmates have joined yet.",
+                            subtitle = if (query.isNotBlank()) "Try a shorter name or clear your search filter."
+                            else "As soon as students register in RoseVerse, they will appear here securely with no DOB or email exposed.",
+                            illustrationRes = R.drawable.img_rose_mascot
+                        )
+                    }
                 } else {
                     LazyColumn(
                         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 104.dp),
@@ -220,33 +274,35 @@ fun StudentDirectoryScreen(
                     ) {
                         items(students, key = { it.userId }) { st ->
                             val starCount = spotlights.count { st.userId in it.mentionedUids }
-                            RoseCard(
-                                modifier = Modifier.fillMaxWidth(),
-                                onClick = { selectedStudent = st }
-                            ) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    SafeAvatarImage(st.displayName, st.photoData, size = 48.dp, borderColor = RoseVerseTokens.extra.lavender)
-                                    Spacer(Modifier.width(12.dp))
-                                    Column(modifier = Modifier.weight(1f)) {
-                                        Text(st.displayName, style = MaterialTheme.typography.titleMedium)
-                                        Text(
-                                            buildString {
-                                                append("Class 7 – Rose")
-                                                if (st.favouriteSubject.isNotBlank()) append(" • Loves ${st.favouriteSubject}")
-                                            },
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                                        )
-                                    }
-                                    if (starCount > 0) {
-                                        Surface(shape = RoundedCornerShape(50), color = RoseVerseTokens.extra.goldContainer) {
-                                            Row(Modifier.padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                                                Icon(Icons.Rounded.Star, null, tint = RoseVerseTokens.extra.goldDeep, modifier = Modifier.size(14.dp))
-                                                Text(" $starCount", style = MaterialTheme.typography.labelSmall, color = RoseVerseTokens.extra.goldDeep)
+                            SpringEntrance(delayMillis = 35) {
+                                RoseCard(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    onClick = { selectedStudent = st }
+                                ) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        SafeAvatarImage(st.displayName, st.photoData, size = 48.dp, borderColor = extra.lavender)
+                                        Spacer(Modifier.width(12.dp))
+                                        Column(modifier = Modifier.weight(1f)) {
+                                            Text(st.displayName, style = MaterialTheme.typography.titleMedium)
+                                            Text(
+                                                buildString {
+                                                    append("Class 7 – Rose")
+                                                    if (st.favouriteSubject.isNotBlank()) append(" • Loves ${st.favouriteSubject}")
+                                                },
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                            )
+                                        }
+                                        if (starCount > 0) {
+                                            Surface(shape = RoundedCornerShape(50), color = extra.goldContainer) {
+                                                Row(Modifier.padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                                    Icon(Icons.Rounded.Star, null, tint = extra.goldDeep, modifier = Modifier.size(14.dp))
+                                                    Text(" $starCount", style = MaterialTheme.typography.labelSmall, color = extra.goldDeep)
+                                                }
                                             }
                                         }
+                                        Icon(Icons.Rounded.ChevronRight, null)
                                     }
-                                    Icon(Icons.Rounded.ChevronRight, null)
                                 }
                             }
                         }
@@ -294,3 +350,4 @@ fun StudentDirectoryScreen(
         )
     }
 }
+

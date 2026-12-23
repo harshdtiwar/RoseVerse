@@ -45,6 +45,7 @@ import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material.icons.rounded.SportsEsports
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.Tag
+import androidx.compose.material.icons.rounded.WorkspacePremium
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
@@ -79,9 +80,12 @@ import com.example.data.Memory
 import com.example.data.MemorySubmission
 import com.example.data.Spotlight
 import com.example.data.UserProfile
+import com.example.ui.components.AskRiaHeaderChip
+import com.example.ui.components.GlowingIconMedallion
 import com.example.ui.components.Playful3DButton
 import com.example.ui.components.RoleBadgeChip
 import com.example.ui.components.RoseCard
+import com.example.ui.components.RoseSectionHeader
 import com.example.ui.components.SafeMediaImage
 import com.example.ui.theme.BalooFontFamily
 import com.example.ui.theme.FredokaFontFamily
@@ -91,6 +95,7 @@ import com.example.ui.theme.RoseVerseTokens
 import com.example.ui.theme.ShootingStarOverlay
 import com.example.ui.theme.SpringEntrance
 import com.example.ui.theme.rememberMascotBob
+import com.example.ui.theme.shimmerSweep
 
 @Composable
 fun TeacherDashboardScreen(
@@ -145,7 +150,7 @@ fun TeacherDashboardScreen(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(216.dp)
+                    .height(206.dp)
                     .clip(RoundedCornerShape(bottomStart = 34.dp, bottomEnd = 34.dp))
             ) {
                 Image(
@@ -177,18 +182,27 @@ fun TeacherDashboardScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         RoleBadgeChip("teacher")
-                        IconButton(onClick = {
-                            RoseVerseSfx.pop(haptic, motion.soundEnabled)
-                            onOpenNotifications()
-                        }) {
-                            BadgedBox(badge = {
-                                if (unreadCount > 0) Badge(containerColor = Color(0xFFFF4081)) { Text(unreadCount.coerceAtMost(9).toString()) }
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            AskRiaHeaderChip(
+                                onClick = onOpenRia,
+                                compact = true
+                            )
+                            IconButton(onClick = {
+                                RoseVerseSfx.pop(haptic, motion.soundEnabled)
+                                onOpenNotifications()
                             }) {
-                                Icon(
-                                    Icons.Rounded.Notifications,
-                                    contentDescription = "Notifications",
-                                    tint = Color.White
-                                )
+                                BadgedBox(badge = {
+                                    if (unreadCount > 0) Badge(containerColor = Color(0xFFFF4081)) { Text(unreadCount.coerceAtMost(9).toString()) }
+                                }) {
+                                    Icon(
+                                        Icons.Rounded.Notifications,
+                                        contentDescription = "Notifications",
+                                        tint = Color.White
+                                    )
+                                }
                             }
                         }
                     }
@@ -221,7 +235,7 @@ fun TeacherDashboardScreen(
                             )
                         }
                         com.example.ui.components.AnimatedRoseMascot(
-                            size = 102.dp,
+                            size = 94.dp,
                             mood = com.example.ui.components.MascotMood.BOOKWORM,
                             showGlasses = true,
                             showBook = true,
@@ -241,16 +255,18 @@ fun TeacherDashboardScreen(
                         icon = Icons.Rounded.Edit,
                         containerColor = MaterialTheme.colorScheme.primary,
                         shadowColor = extra.roseDeep,
+                        shimmer = true,
                         testTag = "teacher_create_post_btn",
                         onClick = { onOpenCreatePost(0) },
                         modifier = Modifier.fillMaxWidth()
                     )
                     Playful3DButton(
-                        text = "Pick Roj Rockstar ⭐",
+                        text = "Pick Roj Rockstar",
                         icon = Icons.Rounded.AutoAwesome,
                         containerColor = Color(0xFFC87E00),
                         shadowColor = Color(0xFF8A5400),
                         contentColor = Color.White,
+                        shimmer = true,
                         testTag = "teacher_roj_rockstar_btn",
                         onClick = {
                             RoseVerseSfx.rockstarFanfare(haptic, motion.soundEnabled)
@@ -262,11 +278,14 @@ fun TeacherDashboardScreen(
             }
         }
 
-        // ===== 3 PASTEL QUICK ACTIONS (Upload Notes Mint, Add Memory Peach, Create Event Blue) =====
+        // ===== 3 PASTEL QUICK ACTIONS =====
         item {
             SpringEntrance(delayMillis = 120, modifier = Modifier.padding(horizontal = 16.dp)) {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Quick Actions", style = MaterialTheme.typography.titleLarge)
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    RoseSectionHeader(
+                        title = "Quick Actions",
+                        subtitle = "Create notes, memories & class events"
+                    )
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         TeacherQuickAction("Upload Notes", Icons.Rounded.AutoStories, extra.mintContainer, extra.mint, onOpenStudy, Modifier.weight(1f))
                         TeacherQuickAction("Add Memory", Icons.Rounded.PhotoLibrary, extra.peachContainer, extra.peach, { onOpenCreatePost(2) }, Modifier.weight(1f))
@@ -321,11 +340,14 @@ fun TeacherDashboardScreen(
             }
         }
 
-        // ===== STUDIO GRID (Matches Image 2 panel 4!) =====
+        // ===== STUDIO GRID =====
         item {
             SpringEntrance(delayMillis = 180, modifier = Modifier.padding(horizontal = 16.dp)) {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("Teacher Studio", style = MaterialTheme.typography.titleLarge)
+                    RoseSectionHeader(
+                        title = "Teacher Studio",
+                        subtitle = "Manage Class 7 – Rose spaces"
+                    )
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         StudioGridCard("Spotlight", "$spotlightCount stars", Icons.Rounded.Star, extra.goldContainer, extra.goldDeep, onOpenSpotlight, Modifier.weight(1f))
                         StudioGridCard("Students", "$studentCount joined", Icons.Rounded.Groups, extra.lavenderContainer, extra.lavender, onOpenStudents, Modifier.weight(1f))
@@ -344,7 +366,7 @@ fun TeacherDashboardScreen(
                     }
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         StudioGridCard("Class Chat", "Groups & Polls", Icons.Rounded.Chat, Color(0xFF4F2C58), Color(0xFFFFA5C7), onOpenChat, Modifier.weight(1f))
-                        StudioGridCard("Teacher Card", "Royal Tribute 👑", Icons.Rounded.AutoAwesome, Color(0xFF5A2A3E), Color(0xFFFFD166), onOpenTeacherBirthday, Modifier.weight(1f))
+                        StudioGridCard("Teacher Card", "Royal Tribute", Icons.Rounded.WorkspacePremium, Color(0xFF5A2A3E), Color(0xFFFFD166), onOpenTeacherBirthday, Modifier.weight(1f))
                     }
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         StudioGridCard("Time Capsule", "Future letters", Icons.Rounded.HourglassTop, extra.lavenderContainer, extra.lavender, onOpenTimeCapsule, Modifier.weight(1f))
@@ -391,7 +413,7 @@ private fun TeacherQuickAction(
     Surface(
         shape = RoundedCornerShape(22.dp),
         color = bg,
-        border = BorderStroke(1.5.dp, accent.copy(alpha = 0.35f)),
+        border = BorderStroke(1.5.dp, accent.copy(alpha = 0.48f)),
         shadowElevation = 4.dp,
         modifier = modifier
             .clip(RoundedCornerShape(22.dp))
@@ -405,14 +427,16 @@ private fun TeacherQuickAction(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            Surface(
-                shape = CircleShape,
-                color = accent.copy(alpha = 0.18f),
-                border = BorderStroke(1.5.dp, accent.copy(alpha = 0.6f))
-            ) {
-                Icon(icon, label, tint = accent, modifier = Modifier.padding(9.dp).size(22.dp))
-            }
-            Text(label, style = MaterialTheme.typography.labelMedium, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            GlowingIconMedallion(
+                icon = icon,
+                contentDescription = label,
+                accentColor = accent,
+                iconTint = Color.White,
+                size = 42.dp,
+                iconSize = 21.dp,
+                shape = CircleShape
+            )
+            Text(label, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -432,7 +456,7 @@ private fun StudioGridCard(
     Surface(
         shape = RoundedCornerShape(22.dp),
         color = bg,
-        border = BorderStroke(1.5.dp, accent.copy(alpha = 0.32f)),
+        border = BorderStroke(1.5.dp, accent.copy(alpha = 0.42f)),
         modifier = modifier
             .clip(RoundedCornerShape(22.dp))
             .clickable {
@@ -444,16 +468,17 @@ private fun StudioGridCard(
             modifier = Modifier.padding(14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Surface(
-                shape = RoundedCornerShape(14.dp),
-                color = accent.copy(alpha = 0.18f),
-                border = BorderStroke(1.5.dp, accent.copy(alpha = 0.55f))
-            ) {
-                Icon(icon, title, tint = accent, modifier = Modifier.padding(9.dp).size(22.dp))
-            }
+            GlowingIconMedallion(
+                icon = icon,
+                contentDescription = title,
+                accentColor = accent,
+                iconTint = Color.White,
+                size = 42.dp,
+                iconSize = 21.dp
+            )
             Spacer(Modifier.width(10.dp))
             Column {
-                Text(title, style = MaterialTheme.typography.titleSmall, color = Color.White, maxLines = 1)
+                Text(title, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = Color.White, maxLines = 1)
                 Text(subtitle, style = MaterialTheme.typography.labelSmall, color = Color(0xFFE6DCFF), maxLines = 1)
             }
         }

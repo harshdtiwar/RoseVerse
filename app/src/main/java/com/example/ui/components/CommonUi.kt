@@ -594,6 +594,137 @@ fun MentionHashtagText(
 }
 
 /**
+ * Clean editorial section header with optional right-side pill action.
+ */
+@Composable
+fun RoseSectionHeader(
+    title: String,
+    modifier: Modifier = Modifier,
+    subtitle: String? = null,
+    actionLabel: String? = null,
+    accentColor: Color = MaterialTheme.colorScheme.primary,
+    onAction: (() -> Unit)? = null
+) {
+    val haptic = LocalHapticFeedback.current
+    val motion = LocalMotionSettings.current
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold),
+                color = MaterialTheme.colorScheme.onBackground,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            if (!subtitle.isNullOrBlank()) {
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+        if (actionLabel != null && onAction != null) {
+            Surface(
+                shape = RoundedCornerShape(50),
+                color = accentColor.copy(alpha = 0.16f),
+                border = BorderStroke(1.2.dp, accentColor.copy(alpha = 0.48f)),
+                modifier = Modifier
+                    .minimumInteractiveComponentSize()
+                    .clip(RoundedCornerShape(50))
+                    .clickable {
+                        RoseVerseSfx.tap(haptic, motion.soundEnabled)
+                        onAction()
+                    }
+            ) {
+                Text(
+                    text = actionLabel,
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                    color = Color.White,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Sleek, animated, zero-overlap "Ask RIA" AI companion pill for top headers & studios.
+ */
+@Composable
+fun AskRiaHeaderChip(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    compact: Boolean = false
+) {
+    val extra = RoseVerseTokens.extra
+    val haptic = LocalHapticFeedback.current
+    val motion = LocalMotionSettings.current
+    Surface(
+        shape = RoundedCornerShape(50),
+        color = Color.Transparent,
+        border = BorderStroke(1.5.dp, extra.lavender.copy(alpha = 0.85f)),
+        shadowElevation = 6.dp,
+        modifier = modifier
+            .minimumInteractiveComponentSize()
+            .testTag("ask_ria_fab")
+            .clip(RoundedCornerShape(50))
+            .background(
+                Brush.horizontalGradient(
+                    listOf(Color(0xFF533399), Color(0xFF331F63))
+                )
+            )
+            .then(
+                if (!motion.reducedMotion) Modifier.shimmerSweep(durationMs = 3000, color = Color.White.copy(alpha = 0.22f))
+                else Modifier
+            )
+            .clickable {
+                RoseVerseSfx.sparkle(motion.soundEnabled)
+                RoseVerseSfx.tap(haptic, false)
+                onClick()
+            }
+    ) {
+        Row(
+            modifier = Modifier.padding(
+                start = 4.dp,
+                end = if (compact) 10.dp else 12.dp,
+                top = 4.dp,
+                bottom = 4.dp
+            ),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Image(
+                painter = painterResource(R.drawable.img_ria_avatar),
+                contentDescription = "Ask RIA AI Assistant",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .size(28.dp)
+                    .clip(CircleShape)
+            )
+            Spacer(Modifier.width(6.dp))
+            Text(
+                text = if (compact) "RIA" else "Ask RIA",
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.ExtraBold),
+                color = Color.White
+            )
+            Spacer(Modifier.width(4.dp))
+            Icon(
+                imageVector = Icons.Rounded.AutoAwesome,
+                contentDescription = null,
+                tint = extra.gold,
+                modifier = Modifier.size(14.dp)
+            )
+        }
+    }
+}
+
+/**
  * Framed glowing stage empty state with animated Bloom mascot halo and vivid 3D CTA button.
  */
 @Composable
@@ -777,15 +908,15 @@ fun RoseTopBar(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (onBack != null) {
             Surface(
                 shape = CircleShape,
-                color = MaterialTheme.colorScheme.surface,
-                border = BorderStroke(1.75.dp, RoseVerseTokens.extra.cardBorder),
-                shadowElevation = 2.dp,
+                color = Color(0xFF2B1D48).copy(alpha = 0.88f),
+                border = BorderStroke(1.5.dp, RoseVerseTokens.extra.lavender.copy(alpha = 0.45f)),
+                shadowElevation = 4.dp,
                 modifier = Modifier.padding(end = 10.dp)
             ) {
                 IconButton(
@@ -799,18 +930,18 @@ fun RoseTopBar(
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                         contentDescription = "Back",
-                        tint = MaterialTheme.colorScheme.onBackground
+                        tint = Color.White
                     )
                 }
             }
         } else {
-            Spacer(Modifier.width(4.dp))
+            Spacer(Modifier.width(2.dp))
         }
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                style = MaterialTheme.typography.headlineMedium,
-                color = MaterialTheme.colorScheme.onBackground,
+                style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.ExtraBold),
+                color = Color.White,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -818,13 +949,18 @@ fun RoseTopBar(
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = Color(0xFFD6C7F5),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
             }
         }
-        actions()
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            actions()
+        }
     }
 }
 

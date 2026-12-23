@@ -11,11 +11,13 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -24,7 +26,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
@@ -35,39 +36,27 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -122,12 +111,11 @@ import com.example.ui.theme.CosmicVideoBackdrop
 import com.example.ui.theme.FloatingUniverseBackdrop
 import com.example.ui.theme.LocalMotionSettings
 import com.example.ui.theme.MotionSettings
+import com.example.ui.theme.PortalTransitionOverlay
 import com.example.ui.theme.RoseVerseSfx
 import com.example.ui.theme.RoseVerseTheme
-import com.example.ui.theme.RoseVerseTokens
 import com.example.ui.theme.VfxCutsceneOverlay
 import com.example.ui.theme.rememberMascotBob
-import com.example.ui.theme.shimmerSweep
 import com.example.viewmodel.RiaViewModel
 import com.example.viewmodel.RoseVerseViewModel
 import kotlinx.coroutines.launch
@@ -386,7 +374,7 @@ private fun AuthenticatedRoseVerseShell(
         // Celebration VFX cutscene & confetti overlay
         VfxCutsceneOverlay(
             triggerKey = celebrationCount,
-            title = "RoseVerse Magic! ✨",
+            title = "RoseVerse Magic!",
             subtitle = "Class 7 – Rose Milestone",
             modifier = Modifier.fillMaxSize()
         )
@@ -423,7 +411,8 @@ private fun RoseVerseLoadingScreen() {
             AnimatedRoseMascot(
                 size = 124.dp,
                 mood = MascotMood.THINK,
-                contentDescriptionText = "Loading RoseVerse"
+                contentDescriptionText = "Loading RoseVerse",
+                modifier = Modifier.offset(y = bobY.dp)
             )
             CircularProgressIndicator(
                 color = MaterialTheme.colorScheme.primary,
@@ -476,10 +465,28 @@ private fun MainSignedInWorkspace(
     val tabs = remember(isTeacher) { tabsForRole(isTeacher) }
     var selectedTab by remember { mutableStateOf(RoseTab.HOME) }
     var subStack by remember { mutableStateOf<List<RoseVerseSubScreen>>(emptyList()) }
+    var portalTrigger by remember { mutableIntStateOf(0) }
+    var portalAccent by remember { mutableStateOf(Color(0xFFFF82B2)) }
 
     val activeSub = subStack.lastOrNull()
     val pushSub: (RoseVerseSubScreen) -> Unit = { screen ->
-        RoseVerseSfx.navigate(prefs.soundEnabled)
+        val accent = when (screen) {
+            RoseVerseSubScreen.GamesArcade -> Color(0xFF4CC9F0)
+            is RoseVerseSubScreen.BirthdayCard -> Color(0xFFFF66B2)
+            RoseVerseSubScreen.ClassChat -> Color(0xFFFFA5C7)
+            RoseVerseSubScreen.RiaChat -> Color(0xFFB59AFF)
+            RoseVerseSubScreen.TimeCapsule -> Color(0xFFB59AFF)
+            RoseVerseSubScreen.Reports -> Color(0xFFFFD166)
+            is RoseVerseSubScreen.CreatePost -> Color(0xFFFF82B2)
+            else -> null
+        }
+        if (accent != null) {
+            portalAccent = accent
+            portalTrigger += 1
+            RoseVerseSfx.portalWarp(prefs.soundEnabled)
+        } else {
+            RoseVerseSfx.navigate(prefs.soundEnabled)
+        }
         subStack = subStack + screen
     }
     val popSub: () -> Unit = {
@@ -550,21 +557,25 @@ private fun MainSignedInWorkspace(
         selectedTab = RoseTab.HOME
     }
 
-    if (activeSub != null) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(MaterialTheme.colorScheme.background)
-        ) {
-            CosmicVideoBackdrop()
-            Box(modifier = Modifier.fillMaxSize().statusBarsPadding()) {
-            AnimatedContent(
-                targetState = activeSub,
-                transitionSpec = {
-                    (fadeIn(tween(200)) + scaleIn(initialScale = 0.97f, animationSpec = tween(200))) togetherWith fadeOut(tween(150))
-                },
-                label = "sub_screen_transition"
-            ) { screen ->
+    Box(modifier = Modifier.fillMaxSize()) {
+        if (activeSub != null) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.background)
+            ) {
+                CosmicVideoBackdrop()
+                Box(modifier = Modifier.fillMaxSize().statusBarsPadding()) {
+                AnimatedContent(
+                    targetState = activeSub,
+                    transitionSpec = {
+                        (fadeIn(tween(240)) +
+                            slideInVertically(tween(260)) { it / 16 } +
+                            scaleIn(initialScale = 0.96f, animationSpec = tween(240))) togetherWith
+                            (fadeOut(tween(170)) + scaleOut(targetScale = 0.97f, animationSpec = tween(170)))
+                    },
+                    label = "sub_screen_transition"
+                ) { screen ->
                 when (screen) {
                     is RoseVerseSubScreen.CreatePost -> CreatePostScreen(
                         initialTab = screen.initialTab,
@@ -757,7 +768,8 @@ private fun MainSignedInWorkspace(
                         StudentDirectoryScreen(
                             rosterState = rosterState,
                             spotlights = spotlightsList,
-                            onBack = popSub
+                            onBack = popSub,
+                            onOpenRia = { pushSub(RoseVerseSubScreen.RiaChat) }
                         )
                     }
 
@@ -867,7 +879,11 @@ private fun MainSignedInWorkspace(
                             AnimatedContent(
                                 targetState = selectedTab,
                                 transitionSpec = {
-                                    (fadeIn(tween(180)) + scaleIn(initialScale = 0.98f, animationSpec = tween(180))) togetherWith fadeOut(tween(130))
+                                    val dir = if (targetState.ordinal >= initialState.ordinal) 1 else -1
+                                    (fadeIn(tween(220)) +
+                                        slideInHorizontally(tween(240)) { dir * it / 14 } +
+                                        scaleIn(initialScale = 0.97f, animationSpec = tween(220))) togetherWith
+                                        (fadeOut(tween(150)) + slideOutHorizontally(tween(160)) { -dir * it / 16 })
                                 },
                                 label = "tab_content"
                             ) { tab ->
@@ -956,7 +972,8 @@ private fun MainSignedInWorkspace(
 
                                     RoseTab.STUDENTS -> StudentDirectoryScreen(
                                         rosterState = rosterState,
-                                        spotlights = spotlightsList
+                                        spotlights = spotlightsList,
+                                        onOpenRia = { pushSub(RoseVerseSubScreen.RiaChat) }
                                     )
 
                                     RoseTab.MEMORIES -> MemoriesScreen(
@@ -1035,80 +1052,16 @@ private fun MainSignedInWorkspace(
                                 }
                             }
                         }
-
-                        // Compact floating "Ask RIA" AI companion pill on HOME, STUDY & STUDENTS tabs
-                        if (selectedTab == RoseTab.HOME || selectedTab == RoseTab.STUDY || selectedTab == RoseTab.STUDENTS) {
-                            AskRiaFloatingButton(
-                                onClick = { pushSub(RoseVerseSubScreen.RiaChat) },
-                                modifier = Modifier
-                                    .align(Alignment.BottomEnd)
-                                    .padding(end = 16.dp, bottom = 16.dp)
-                            )
-                        }
                     }
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun AskRiaFloatingButton(
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val bobY = rememberMascotBob(amplitudeDp = 3.5f, durationMs = 1900)
-    val extra = RoseVerseTokens.extra
-    val motion = LocalMotionSettings.current
-
-    Surface(
-        shape = RoundedCornerShape(50),
-        color = Color.Transparent,
-        border = BorderStroke(1.75.dp, extra.lavender.copy(alpha = 0.9f)),
-        shadowElevation = 10.dp,
-        modifier = modifier
-            .offset(y = bobY.dp)
-            .testTag("ask_ria_fab")
-            .clip(RoundedCornerShape(50))
-            .background(
-                Brush.horizontalGradient(
-                    listOf(Color(0xFF42287A), Color(0xFF28194E))
-                )
-            )
-            .then(
-                if (!motion.reducedMotion) Modifier.shimmerSweep(durationMs = 3000, color = Color.White.copy(alpha = 0.18f))
-                else Modifier
-            )
-            .clickable {
-                RoseVerseSfx.sparkle(motion.soundEnabled)
-                onClick()
-            }
-    ) {
-        Row(
-            modifier = Modifier.padding(start = 5.dp, end = 14.dp, top = 5.dp, bottom = 5.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Image(
-                painter = painterResource(R.drawable.img_ria_avatar),
-                contentDescription = "Ask RIA AI Assistant",
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .size(36.dp)
-                    .clip(CircleShape)
-            )
-            Spacer(Modifier.width(7.dp))
-            Text(
-                text = "Ask RIA",
-                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.ExtraBold),
-                color = Color.White
-            )
-            Spacer(Modifier.width(5.dp))
-            Icon(
-                imageVector = Icons.Rounded.AutoAwesome,
-                contentDescription = null,
-                tint = extra.gold,
-                modifier = Modifier.size(16.dp)
-            )
         }
+
+        PortalTransitionOverlay(
+            triggerKey = portalTrigger,
+            accentColor = portalAccent,
+            modifier = Modifier.fillMaxSize()
+        )
     }
 }

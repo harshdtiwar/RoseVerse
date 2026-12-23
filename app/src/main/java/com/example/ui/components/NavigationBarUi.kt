@@ -97,98 +97,115 @@ fun RoseBottomNavBar(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         color = Color.Transparent,
-        shadowElevation = 14.dp,
-        border = BorderStroke(1.5.dp, activeAccent.copy(alpha = 0.35f))
+        shadowElevation = 18.dp,
+        border = BorderStroke(1.5.dp, activeAccent.copy(alpha = 0.42f))
     ) {
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(
                     Brush.verticalGradient(
-                        listOf(Color(0xFF281B44).copy(alpha = 0.98f), Color(0xFF170F2B).copy(alpha = 0.99f))
+                        listOf(Color(0xFF2B1C4B).copy(alpha = 0.97f), Color(0xFF150E27).copy(alpha = 0.99f))
                     )
                 )
                 .windowInsetsPadding(WindowInsets.navigationBars)
-                .padding(horizontal = 10.dp, vertical = 10.dp),
-            horizontalArrangement = Arrangement.SpaceAround,
-            verticalAlignment = Alignment.CenterVertically
         ) {
-            tabs.forEach { tab ->
-                val selected = tab == selectedTab
-                val tint by animateColorAsState(
-                    if (selected) activeAccent else MaterialTheme.colorScheme.onSurfaceVariant,
-                    label = "nav_tint"
-                )
-                val iconScale by animateFloatAsState(
-                    targetValue = if (selected && !motion.reducedMotion) 1.18f else 1f,
-                    animationSpec = spring(dampingRatio = 0.45f, stiffness = Spring.StiffnessMedium),
-                    label = "nav_bounce"
-                )
-                val liftY by animateFloatAsState(
-                    targetValue = if (selected && !motion.reducedMotion) -6f else 0f,
-                    animationSpec = spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMedium),
-                    label = "nav_lift"
-                )
-
-                Column(
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("nav_${tab.route}")
-                        .clip(RoundedCornerShape(18.dp))
-                        .clickable {
-                            RoseVerseSfx.tabSwitch(haptic, motion.soundEnabled)
-                            onSelect(tab)
-                        }
-                        .padding(vertical = 4.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .graphicsLayer { translationY = liftY }
-                            .widthIn(min = 56.dp)
-                            .height(34.dp)
-                            .clip(RoundedCornerShape(50))
-                            .background(
-                                if (selected) Brush.horizontalGradient(
-                                    listOf(activeAccent.copy(alpha = 0.34f), activePillBg, activeAccent.copy(alpha = 0.24f))
-                                ) else Brush.horizontalGradient(listOf(Color.Transparent, Color.Transparent))
-                            )
-                            .then(
-                                if (selected) Modifier.border(1.5.dp, activeAccent.copy(alpha = 0.72f), RoundedCornerShape(50))
-                                else Modifier
-                            ),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
-                            contentDescription = tab.label,
-                            tint = tint,
-                            modifier = Modifier
-                                .size(23.dp)
-                                .graphicsLayer {
-                                    scaleX = iconScale
-                                    scaleY = iconScale
-                                }
+            // Subtle top specular hairline glow
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(1.5.dp)
+                    .padding(horizontal = 32.dp)
+                    .background(
+                        Brush.horizontalGradient(
+                            listOf(Color.Transparent, activeAccent.copy(alpha = 0.55f), Color.Transparent)
                         )
-                    }
-                    Spacer(Modifier.height(2.dp))
-                    Text(
-                        text = tab.label,
-                        style = MaterialTheme.typography.labelSmall.copy(
-                            fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.Bold
-                        ),
-                        color = tint,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
                     )
-                    if (selected) {
-                        Spacer(Modifier.height(2.dp))
+            )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 10.dp, vertical = 9.dp),
+                horizontalArrangement = Arrangement.SpaceAround,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                tabs.forEach { tab ->
+                    val selected = tab == selectedTab
+                    val tint by animateColorAsState(
+                        if (selected) Color.White else Color(0xFFB5A6D6),
+                        label = "nav_tint"
+                    )
+                    val iconScale by animateFloatAsState(
+                        targetValue = if (selected && !motion.reducedMotion) 1.18f else 1f,
+                        animationSpec = spring(dampingRatio = 0.48f, stiffness = Spring.StiffnessMedium),
+                        label = "nav_bounce"
+                    )
+                    val liftY by animateFloatAsState(
+                        targetValue = if (selected && !motion.reducedMotion) -4f else 0f,
+                        animationSpec = spring(dampingRatio = 0.58f, stiffness = Spring.StiffnessMedium),
+                        label = "nav_lift"
+                    )
+
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("nav_${tab.route}")
+                            .clip(RoundedCornerShape(18.dp))
+                            .clickable {
+                                RoseVerseSfx.tabSwitch(haptic, motion.soundEnabled)
+                                onSelect(tab)
+                            }
+                            .padding(vertical = 3.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
                         Box(
                             modifier = Modifier
-                                .size(width = 16.dp, height = 3.dp)
-                                .clip(CircleShape)
-                                .background(activeAccent)
+                                .graphicsLayer { translationY = liftY }
+                                .widthIn(min = 54.dp)
+                                .height(34.dp)
+                                .clip(RoundedCornerShape(50))
+                                .background(
+                                    if (selected) Brush.horizontalGradient(
+                                        listOf(activeAccent.copy(alpha = 0.42f), activePillBg, activeAccent.copy(alpha = 0.30f))
+                                    ) else Brush.horizontalGradient(listOf(Color.Transparent, Color.Transparent))
+                                )
+                                .then(
+                                    if (selected) Modifier.border(1.5.dp, activeAccent.copy(alpha = 0.85f), RoundedCornerShape(50))
+                                    else Modifier
+                                ),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
+                                contentDescription = tab.label,
+                                tint = if (selected) Color.White else Color(0xFFB5A6D6),
+                                modifier = Modifier
+                                    .size(22.dp)
+                                    .graphicsLayer {
+                                        scaleX = iconScale
+                                        scaleY = iconScale
+                                    }
+                            )
+                        }
+                        Spacer(Modifier.height(3.dp))
+                        Text(
+                            text = tab.label,
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.Medium
+                            ),
+                            color = tint,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
+                        if (selected) {
+                            Spacer(Modifier.height(2.dp))
+                            Box(
+                                modifier = Modifier
+                                    .size(width = 16.dp, height = 3.dp)
+                                    .clip(CircleShape)
+                                    .background(activeAccent)
+                            )
+                        }
                     }
                 }
             }
@@ -205,7 +222,7 @@ fun RoseNavigationRail(
     val haptic = LocalHapticFeedback.current
     val motion = LocalMotionSettings.current
     NavigationRail(
-        containerColor = MaterialTheme.colorScheme.surface,
+        containerColor = Color(0xFF1D1333),
         modifier = Modifier.padding(top = 12.dp)
     ) {
         tabs.forEach { tab ->

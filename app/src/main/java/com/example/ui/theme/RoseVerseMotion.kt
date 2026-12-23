@@ -589,6 +589,31 @@ object RoseVerseSfx {
         }
     }
 
+    /** Crisp cosmic warp shimmer when diving into major RoseVerse studios */
+    fun portalWarp(soundEnabled: Boolean = true) {
+        playCached("fx_portal_warp_sweep", SfxCategory.UI, soundEnabled, 160L, 0.72f) {
+            synthesizeSweep(280.0, 1240.0, 145)
+        }
+        sfxScope.launch {
+            delay(55L)
+            playCached("fx_portal_warp_chord", SfxCategory.CELEBRATION, soundEnabled, 160L, 0.62f) {
+                synthesizeNotes(listOf(Triple(783.99, 48, 0.30), Triple(1174.66, 85, 0.34)))
+            }
+        }
+    }
+
+    fun crystalChime(soundEnabled: Boolean = true) {
+        playCached("fx_crystal_chime", SfxCategory.UI, soundEnabled, 110L, 0.75f) {
+            synthesizeNotes(listOf(Triple(1046.50, 40, 0.32), Triple(1396.91, 52, 0.34), Triple(1760.00, 96, 0.38)))
+        }
+    }
+
+    fun cardSlide(soundEnabled: Boolean = true) {
+        playCached("fx_card_slide", SfxCategory.UI, soundEnabled, 90L, 0.58f) {
+            synthesizeSweep(420.0, 760.0, 65)
+        }
+    }
+
     // ---- 6. SETTINGS PREVIEW ----
     fun previewUi(haptic: HapticFeedback) = pop(haptic, true)
     fun previewNotification() = notifySpotlight(true)
@@ -1597,3 +1622,157 @@ fun CosmicVideoBackdrop(
         }
     }
 }
+
+/**
+ * Snappy 520ms Portal Warp transition VFX overlay when entering major RoseVerse destinations.
+ * Non-blocking and zero GC thrash (reused Path).
+ */
+@Composable
+fun PortalTransitionOverlay(
+    triggerKey: Int,
+    accentColor: Color = Color(0xFFFF82B2),
+    modifier: Modifier = Modifier
+) {
+    val motion = LocalMotionSettings.current
+    if (triggerKey <= 0 || motion.reducedMotion) return
+
+    val progress = remember(triggerKey) { Animatable(0f) }
+    val starPath = remember { Path() }
+    val sparks = remember(triggerKey) {
+        val rng = Random(triggerKey * 53 + 11)
+        List(14) { i ->
+            Triple(
+                (i * (2.0 * PI / 14.0) + rng.nextFloat() * 0.25).toFloat(),
+                0.24f + rng.nextFloat() * 0.56f,
+                5f + rng.nextFloat() * 7f
+            )
+        }
+    }
+
+    LaunchedEffect(triggerKey) {
+        progress.snapTo(0f)
+        progress.animateTo(1f, animationSpec = tween(durationMillis = 540, easing = FastOutSlowInEasing))
+    }
+
+    val t = progress.value
+    if (t >= 1f) return
+
+    Canvas(modifier = modifier.fillMaxSize()) {
+        val cx = size.width / 2f
+        val cy = size.height * 0.46f
+        val maxR = maxOf(size.width, size.height) * 0.72f
+        val envelope = sin(t * PI).toFloat().coerceIn(0f, 1f)
+
+        // Subtle luminous lens flash
+        drawCircle(
+            brush = Brush.radialGradient(
+                colors = listOf(accentColor.copy(alpha = 0.26f * envelope), Color.Transparent),
+                center = Offset(cx, cy),
+                radius = maxR * (0.35f + t * 0.65f)
+            ),
+            center = Offset(cx, cy),
+            radius = maxR * (0.35f + t * 0.65f)
+        )
+
+        // Dual expanding portal rings
+        drawCircle(
+            color = accentColor.copy(alpha = (1f - t) * 0.62f),
+            radius = t * maxR * 0.85f,
+            center = Offset(cx, cy),
+            style = Stroke(width = 14f * (1f - t) + 2f)
+        )
+        val innerT = ((t - 0.14f) / 0.86f).coerceIn(0f, 1f)
+        if (innerT > 0f) {
+            drawCircle(
+                color = Color(0xFFFFE58F).copy(alpha = (1f - innerT) * 0.55f),
+                radius = innerT * maxR * 0.68f,
+                center = Offset(cx, cy),
+                style = Stroke(width = 8f * (1f - innerT) + 1.5f)
+            )
+        }
+
+        // Orbiting prism sparks
+        sparks.forEachIndexed { idx, (angle, distFrac, sz) ->
+            val rad = distFrac * minOf(size.width, size.height) * (0.20f + t * 0.82f)
+            val aRot = angle + t * 1.15f
+            val sx = cx + cos(aRot) * rad
+            val sy = cy + sin(aRot) * rad
+            val s = sz * (0.7f + 0.4f * envelope)
+            starPath.reset()
+            for (k in 0 until 4) {
+                val a = k * PI / 2.0 + t * 2.2
+                val ox = sx + (cos(a) * s).toFloat()
+                val oy = sy + (sin(a) * s).toFloat()
+                val mid = a + PI / 4.0
+                val ix = sx + (cos(mid) * (s * 0.28f)).toFloat()
+                val iy = sy + (sin(mid) * (s * 0.28f)).toFloat()
+                if (k == 0) starPath.moveTo(ox, oy) else starPath.lineTo(ox, oy)
+                starPath.lineTo(ix, iy)
+            }
+            starPath.close()
+            drawPath(
+                starPath,
+                color = (if (idx % 2 == 0) Color(0xFFFFE58F) else accentColor).copy(alpha = envelope * 0.9f)
+            )
+        }
+    }
+}
+
+/**
+ * Compact celebratory micro-burst for likes, cheers, and achievements right inside cards.
+ */
+@Composable
+fun SparkleBurstOverlay(
+    triggerKey: Int,
+    accentColor: Color = Color(0xFFFF82B2),
+    modifier: Modifier = Modifier
+) {
+    val motion = LocalMotionSettings.current
+    if (triggerKey <= 0 || motion.reducedMotion) return
+    val anim = remember(triggerKey) { Animatable(0f) }
+    val starPath = remember { Path() }
+    val specks = remember(triggerKey) {
+        val rng = Random(triggerKey * 41)
+        List(12) { i ->
+            Triple(
+                (i * (2.0 * PI / 12.0)).toFloat(),
+                0.3f + rng.nextFloat() * 0.65f,
+                4.5f + rng.nextFloat() * 5.5f
+            )
+        }
+    }
+
+    LaunchedEffect(triggerKey) {
+        anim.snapTo(0f)
+        anim.animateTo(1f, tween(durationMillis = 560, easing = FastOutSlowInEasing))
+    }
+
+    val t = anim.value
+    if (t >= 1f) return
+    val alpha = (1f - t * t).coerceIn(0f, 1f)
+
+    Canvas(modifier = modifier.fillMaxSize()) {
+        val cx = size.width / 2f
+        val cy = size.height / 2f
+        val spread = minOf(size.width, size.height) * 0.45f
+        specks.forEachIndexed { idx, (angle, speedMul, r) ->
+            val px = cx + cos(angle) * spread * speedMul * t
+            val py = cy + sin(angle) * spread * speedMul * t
+            val col = (if (idx % 2 == 0) accentColor else Color(0xFFFFE58F)).copy(alpha = alpha)
+            starPath.reset()
+            for (k in 0 until 4) {
+                val a = k * PI / 2.0 + t * 2f
+                val ox = px + (cos(a) * r).toFloat()
+                val oy = py + (sin(a) * r).toFloat()
+                val mid = a + PI / 4.0
+                val ix = px + (cos(mid) * (r * 0.3f)).toFloat()
+                val iy = py + (sin(mid) * (r * 0.3f)).toFloat()
+                if (k == 0) starPath.moveTo(ox, oy) else starPath.lineTo(ox, oy)
+                starPath.lineTo(ix, iy)
+            }
+            starPath.close()
+            drawPath(starPath, color = col)
+        }
+    }
+}
+

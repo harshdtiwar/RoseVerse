@@ -32,15 +32,20 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Cake
 import androidx.compose.material.icons.rounded.Celebration
+import androidx.compose.material.icons.rounded.LocalFlorist
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.RecordVoiceOver
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.StopCircle
+import androidx.compose.material.icons.rounded.WorkspacePremium
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -76,6 +81,8 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
 import com.example.data.ElevenLabsService
 import com.example.data.RoseMusicMood
+import com.example.ui.components.AnimatedPillTab
+import com.example.ui.components.GlowingIconMedallion
 import com.example.ui.components.Playful3DButton
 import com.example.ui.components.RoseCard
 import com.example.ui.components.RoseTopBar
@@ -207,66 +214,42 @@ fun BirthdayCardScreen(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Surface(
-                            shape = RoundedCornerShape(50),
-                            color = if (!isTeacherSpecial) Color(0xFFFF66B2) else Color(0xFF241840),
-                            border = BorderStroke(
-                                2.dp,
-                                if (!isTeacherSpecial) Color.White else Color(0xFFFF9BD2).copy(alpha = 0.45f)
-                            ),
-                            modifier = Modifier
-                                .weight(1f)
-                                .minimumInteractiveComponentSize()
-                                .clip(RoundedCornerShape(50))
-                                .clickable {
-                                    if (isTeacherSpecial) {
-                                        isTeacherSpecial = false
-                                        wishHeadline = "Happy Birthday!"
-                                        if (recipientName == "Dear Teacher") recipientName = "RoseVerse Star"
-                                        if (message in TEACHER_PRESET_MESSAGES) message = STUDENT_BIRTHDAY_MESSAGE
-                                        RoseVerseSfx.bubblePopHeavy(haptic, motion.soundEnabled)
-                                    }
+                        AnimatedPillTab(
+                            label = "Student / Friend",
+                            icon = Icons.Rounded.Cake,
+                            selected = !isTeacherSpecial,
+                            accentColor = Color(0xFFFF66B2),
+                            selectedContentColor = Color(0xFF230824),
+                            testTag = "bday_mode_student_btn",
+                            onClick = {
+                                if (isTeacherSpecial) {
+                                    isTeacherSpecial = false
+                                    wishHeadline = "Happy Birthday!"
+                                    if (recipientName == "Dear Teacher") recipientName = "RoseVerse Star"
+                                    if (message in TEACHER_PRESET_MESSAGES) message = STUDENT_BIRTHDAY_MESSAGE
+                                    RoseVerseSfx.bubblePopHeavy(haptic, motion.soundEnabled)
                                 }
-                                .testTag("bday_mode_student_btn")
-                        ) {
-                            Text(
-                                "🎂 Student / Friend",
-                                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                                color = if (!isTeacherSpecial) Color(0xFF230824) else Color.White,
-                                textAlign = TextAlign.Center,
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 11.dp)
-                            )
-                        }
-                        Surface(
-                            shape = RoundedCornerShape(50),
-                            color = if (isTeacherSpecial) Color(0xFFFFD166) else Color(0xFF2B1835),
-                            border = BorderStroke(
-                                2.dp,
-                                if (isTeacherSpecial) Color.White else Color(0xFFFFD166).copy(alpha = 0.65f)
-                            ),
-                            modifier = Modifier
-                                .weight(1f)
-                                .minimumInteractiveComponentSize()
-                                .clip(RoundedCornerShape(50))
-                                .clickable {
-                                    if (!isTeacherSpecial) {
-                                        isTeacherSpecial = true
-                                        wishHeadline = "Happy Birthday, Dear Teacher!"
-                                        if (recipientName == "RoseVerse Star") recipientName = "Dear Teacher"
-                                        if (message == STUDENT_BIRTHDAY_MESSAGE) message = TEACHER_BIRTHDAY_MESSAGE
-                                        RoseVerseSfx.rockstarFanfare(haptic, motion.soundEnabled)
-                                    }
+                            },
+                            modifier = Modifier.weight(1f)
+                        )
+                        AnimatedPillTab(
+                            label = "Teacher Special",
+                            icon = Icons.Rounded.WorkspacePremium,
+                            selected = isTeacherSpecial,
+                            accentColor = Color(0xFFFFD166),
+                            selectedContentColor = Color(0xFF2C1022),
+                            testTag = "bday_mode_teacher_btn",
+                            onClick = {
+                                if (!isTeacherSpecial) {
+                                    isTeacherSpecial = true
+                                    wishHeadline = "Happy Birthday, Dear Teacher!"
+                                    if (recipientName == "RoseVerse Star") recipientName = "Dear Teacher"
+                                    if (message == STUDENT_BIRTHDAY_MESSAGE) message = TEACHER_BIRTHDAY_MESSAGE
+                                    RoseVerseSfx.rockstarFanfare(haptic, motion.soundEnabled)
                                 }
-                                .testTag("bday_mode_teacher_btn")
-                        ) {
-                            Text(
-                                "👑 Teacher Special",
-                                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                                color = if (isTeacherSpecial) Color(0xFF2C1022) else Color(0xFFFFE99C),
-                                textAlign = TextAlign.Center,
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 11.dp)
-                            )
-                        }
+                            },
+                            modifier = Modifier.weight(1f)
+                        )
                     }
                 }
 
@@ -362,61 +345,51 @@ fun BirthdayCardScreen(
                                 color = Color(0xFFFFE99C),
                                 modifier = Modifier.padding(start = 4.dp)
                             )
-                            Row(
-                                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                            val teacherTabs = remember {
+                                listOf(
+                                    "Gratitude" to Icons.Rounded.LocalFlorist,
+                                    "Inspiration" to Icons.Rounded.AutoAwesome,
+                                    "Best Mentor" to Icons.Rounded.WorkspacePremium
+                                )
+                            }
+                            LazyRow(
+                                modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                val labels = listOf("🌹 Gratitude", "✨ Inspiration", "👑 Best Mentor")
-                                labels.forEachIndexed { idx, label ->
+                                itemsIndexed(teacherTabs) { idx, (label, icon) ->
                                     val selected = message == TEACHER_PRESET_MESSAGES[idx]
-                                    Surface(
-                                        shape = RoundedCornerShape(50),
-                                        color = if (selected) Color(0xFFFFD166) else Color(0xFF33142C),
-                                        border = BorderStroke(1.5.dp, if (selected) Color.White else Color(0xFFFFD166).copy(alpha = 0.65f)),
-                                        modifier = Modifier
-                                            .minimumInteractiveComponentSize()
-                                            .clip(RoundedCornerShape(50))
-                                            .clickable {
-                                                message = TEACHER_PRESET_MESSAGES[idx]
-                                                RoseVerseSfx.sparkle(motion.soundEnabled)
-                                            }
-                                    ) {
-                                        Text(
-                                            label,
-                                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                            color = if (selected) Color(0xFF2D1022) else Color(0xFFFFE99C),
-                                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp)
-                                        )
-                                    }
+                                    AnimatedPillTab(
+                                        label = label,
+                                        icon = icon,
+                                        selected = selected,
+                                        accentColor = Color(0xFFFFD166),
+                                        selectedContentColor = Color(0xFF2D1022),
+                                        onClick = {
+                                            message = TEACHER_PRESET_MESSAGES[idx]
+                                            RoseVerseSfx.sparkle(motion.soundEnabled)
+                                        }
+                                    )
                                 }
                             }
                         }
                     } else {
-                        Row(
-                            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                        LazyRow(
+                            modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            BIRTHDAY_THEMES.forEachIndexed { idx, t ->
+                            itemsIndexed(BIRTHDAY_THEMES) { idx, t ->
                                 val selected = idx == themeIdx
-                                Surface(
-                                    shape = RoundedCornerShape(50),
-                                    color = if (selected) t.accent else Color(0xFF281D47),
-                                    border = BorderStroke(2.dp, if (selected) Color.White else t.border.copy(alpha = 0.65f)),
-                                    modifier = Modifier
-                                        .minimumInteractiveComponentSize()
-                                        .clip(RoundedCornerShape(50))
-                                        .clickable {
-                                            themeIdx = idx
-                                            RoseVerseSfx.bubblePopHeavy(haptic, motion.soundEnabled)
-                                        }
-                                ) {
-                                    Text(
-                                        t.name,
-                                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                        color = if (selected) Color(0xFF1D0D2E) else Color.White,
-                                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp)
-                                    )
-                                }
+                                AnimatedPillTab(
+                                    label = t.name,
+                                    icon = Icons.Rounded.Celebration,
+                                    selected = selected,
+                                    accentColor = t.accent,
+                                    selectedContentColor = Color(0xFF1D0D2E),
+                                    onClick = {
+                                        themeIdx = idx
+                                        RoseVerseSfx.bubblePopHeavy(haptic, motion.soundEnabled)
+                                    }
+                                )
                             }
                         }
                     }
@@ -682,8 +655,15 @@ private fun BirthdayAnimatedCardStage(
             verticalArrangement = Arrangement.Top
         ) {
             if (isTeacherSpecial) {
-                Text("👑", fontSize = 32.sp)
-                Spacer(Modifier.height(2.dp))
+                GlowingIconMedallion(
+                    icon = Icons.Rounded.WorkspacePremium,
+                    contentDescription = "Royal Teacher Tribute",
+                    accentColor = Color(0xFFFFD166),
+                    size = 44.dp,
+                    iconSize = 24.dp,
+                    shape = CircleShape
+                )
+                Spacer(Modifier.height(6.dp))
             }
             Surface(
                 shape = RoundedCornerShape(50),

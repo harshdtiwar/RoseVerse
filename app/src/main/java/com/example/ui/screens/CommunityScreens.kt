@@ -8,6 +8,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -19,8 +20,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
@@ -31,7 +32,6 @@ import androidx.compose.material.icons.rounded.HourglassTop
 import androidx.compose.material.icons.rounded.LockOpen
 import androidx.compose.material.icons.rounded.PushPin
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -63,6 +63,7 @@ import com.example.data.HashUtils
 import com.example.data.LoadState
 import com.example.data.TimeCapsuleConfig
 import com.example.data.TimeCapsuleEntry
+import com.example.ui.components.AnimatedPillTab
 import com.example.ui.components.HashtagChipsRow
 import com.example.ui.components.MentionHashtagText
 import com.example.ui.components.Playful3DButton
@@ -73,6 +74,7 @@ import com.example.ui.components.SafeAvatarImage
 import com.example.ui.theme.LocalMotionSettings
 import com.example.ui.theme.RoseVerseSfx
 import com.example.ui.theme.RoseVerseTokens
+import com.example.ui.theme.SpringEntrance
 import kotlinx.coroutines.launch
 import java.util.Date
 
@@ -101,14 +103,20 @@ fun AnnouncementsScreen(
             RoseTopBar("Class Updates", subtitle = "Official announcements from teachers", onBack = onBack)
             val list = (announcementsState as? LoadState.Success)?.data.orEmpty()
             if (list.isEmpty()) {
-                RoseEmptyState(
-                    title = "No new announcements right now.",
-                    subtitle = "Important notices, homework, and timetable updates will appear here.",
-                    illustrationRes = R.drawable.img_teacher_owl
-                )
+                Box(
+                    modifier = Modifier.fillMaxSize().padding(bottom = 72.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    RoseEmptyState(
+                        title = "No new announcements right now.",
+                        subtitle = "Important notices, homework, and timetable updates will appear here.",
+                        illustrationRes = R.drawable.img_teacher_owl
+                    )
+                }
             } else {
-                LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                LazyColumn(contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 104.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     items(list, key = { it.id }) { ann ->
+                        SpringEntrance(delayMillis = 35) {
                         RoseCard(
                             modifier = Modifier.fillMaxWidth(),
                             borderColor = if (ann.pinned) MaterialTheme.colorScheme.primary else RoseVerseTokens.extra.lavender.copy(alpha = 0.45f),
@@ -149,6 +157,7 @@ fun AnnouncementsScreen(
                                 }
                             }
                         }
+                        }
                     }
                 }
             }
@@ -181,17 +190,23 @@ fun EventsScreen(
             RoseTopBar("Events & Calendar", subtitle = "Countdowns for Class 7 – Rose", onBack = onBack)
             val list = (eventsState as? LoadState.Success)?.data.orEmpty()
             if (list.isEmpty()) {
-                RoseEmptyState(
-                    title = "No events scheduled yet",
-                    subtitle = "Trips, Annual Day, Sports Day, deadlines, and celebrations will count down here.",
-                    illustrationRes = R.drawable.img_star_empty,
-                    actionLabel = if (isTeacher) "Add Event" else null,
-                    onAction = if (isTeacher) ({ showAdd = true }) else null
-                )
+                Box(
+                    modifier = Modifier.fillMaxSize().padding(bottom = 72.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    RoseEmptyState(
+                        title = "No events scheduled yet",
+                        subtitle = "Trips, Annual Day, Sports Day, deadlines, and celebrations will count down here.",
+                        illustrationRes = R.drawable.img_star_empty,
+                        actionLabel = if (isTeacher) "Add Event" else null,
+                        onAction = if (isTeacher) ({ showAdd = true }) else null
+                    )
+                }
             } else {
-                LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                LazyColumn(contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 104.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     items(list, key = { it.id }) { ev ->
                         val daysLeft = ((ev.eventDateEpochMs - System.currentTimeMillis()) / 86_400_000L)
+                        SpringEntrance(delayMillis = 35) {
                         RoseCard(modifier = Modifier.fillMaxWidth()) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Surface(shape = RoundedCornerShape(16.dp), color = RoseVerseTokens.extra.peachContainer) {
@@ -217,6 +232,7 @@ fun EventsScreen(
                                 }
                             }
                         }
+                        }
                     }
                 }
             }
@@ -237,9 +253,14 @@ fun EventsScreen(
                     OutlinedTextField(title, { title = it }, label = { Text("Event Title") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                     OutlinedTextField(desc, { desc = it }, label = { Text("Details (Optional)") }, modifier = Modifier.fillMaxWidth())
                     OutlinedTextField(daysFromNow, { daysFromNow = it.filter(Char::isDigit) }, label = { Text("Days from today") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        EVENT_CATEGORIES.forEach { c ->
-                            FilterChip(selected = cat == c, onClick = { cat = c }, label = { Text(c) })
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        items(EVENT_CATEGORIES) { c ->
+                            AnimatedPillTab(
+                                label = c,
+                                selected = cat == c,
+                                accentColor = RoseVerseTokens.extra.mint,
+                                onClick = { cat = c }
+                            )
                         }
                     }
                 }
@@ -557,9 +578,14 @@ fun FunZoneScreen(
             title = { Text("Add Fun Activity") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        listOf("poll", "riddle", "trivia", "challenge").forEach { k ->
-                            FilterChip(selected = kind == k, onClick = { kind = k }, label = { Text(k) })
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        items(listOf("poll", "riddle", "trivia", "challenge")) { k ->
+                            AnimatedPillTab(
+                                label = k,
+                                selected = kind == k,
+                                accentColor = extra.mint,
+                                onClick = { kind = k }
+                            )
                         }
                     }
                     OutlinedTextField(prompt, { prompt = it }, label = { Text("Question / Riddle") }, modifier = Modifier.fillMaxWidth())

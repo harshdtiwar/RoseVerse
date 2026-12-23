@@ -58,7 +58,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -87,10 +89,11 @@ import com.example.data.Spotlight
 import com.example.data.StudyMaterial
 import com.example.data.UserProfile
 import com.example.ui.components.AnimatedRoseMascot
+import com.example.ui.components.AskRiaHeaderChip
 import com.example.ui.components.GlowingIconMedallion
 import com.example.ui.components.MentionHashtagText
-import com.example.ui.components.Playful3DButton
 import com.example.ui.components.RoseCard
+import com.example.ui.components.RoseSectionHeader
 import com.example.ui.components.SafeAvatarImage
 import com.example.ui.components.SafeMediaImage
 import com.example.ui.components.ShimmerCardPlaceholder
@@ -103,6 +106,7 @@ import com.example.ui.theme.LocalMotionSettings
 import com.example.ui.theme.RoseVerseSfx
 import com.example.ui.theme.RoseVerseTokens
 import com.example.ui.theme.ShootingStarOverlay
+import com.example.ui.theme.SparkleBurstOverlay
 import com.example.ui.theme.SpringEntrance
 import com.example.ui.theme.rememberBreathingScale
 import com.example.ui.theme.rememberGentleTilt
@@ -157,16 +161,16 @@ fun StudentHomeScreen(
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(bottom = 140.dp),
+        contentPadding = PaddingValues(bottom = 112.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        // ===== TWILIGHT STARLIT SKY HERO (Exact Match to Image 1 panel 5!) =====
+        // ===== TWILIGHT STARLIT SKY HERO =====
         item {
             Box(modifier = Modifier.fillMaxWidth()) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(212.dp)
+                        .height(198.dp)
                         .clip(RoundedCornerShape(bottomStart = 34.dp, bottomEnd = 34.dp))
                 ) {
                     Image(
@@ -181,8 +185,8 @@ fun StudentHomeScreen(
                             .background(
                                 Brush.verticalGradient(
                                     listOf(
-                                        Color(0xFF1A1033).copy(alpha = 0.25f),
-                                        Color(0xFF3E225D).copy(alpha = 0.30f)
+                                        Color(0xFF1A1033).copy(alpha = 0.28f),
+                                        Color(0xFF3E225D).copy(alpha = 0.34f)
                                     )
                                 )
                             )
@@ -195,7 +199,7 @@ fun StudentHomeScreen(
                             .statusBarsPadding()
                             .padding(horizontal = 18.dp, vertical = 10.dp)
                     ) {
-                        // Top action icons
+                        // Top action pills (Zero-overlap Ask RIA chip + Notifications)
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
@@ -203,7 +207,7 @@ fun StudentHomeScreen(
                         ) {
                             Surface(
                                 shape = RoundedCornerShape(50),
-                                color = Color.White.copy(alpha = 0.18f),
+                                color = Color.White.copy(alpha = 0.16f),
                                 border = BorderStroke(1.dp, Color.White.copy(alpha = 0.32f))
                             ) {
                                 Text(
@@ -213,7 +217,14 @@ fun StudentHomeScreen(
                                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
                                 )
                             }
-                            Row(verticalAlignment = Alignment.CenterVertically) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                AskRiaHeaderChip(
+                                    onClick = onOpenRia,
+                                    compact = false
+                                )
                                 IconButton(
                                     onClick = {
                                         RoseVerseSfx.pop(haptic, motion.soundEnabled)
@@ -240,7 +251,7 @@ fun StudentHomeScreen(
                             }
                         }
 
-                        Spacer(Modifier.height(4.dp))
+                        Spacer(Modifier.height(2.dp))
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically,
@@ -251,20 +262,20 @@ fun StudentHomeScreen(
                                     text = "Hey, $firstName!",
                                     fontFamily = FredokaFontFamily,
                                     fontWeight = FontWeight.Bold,
-                                    fontSize = 28.sp,
-                                    lineHeight = 32.sp,
+                                    fontSize = 27.sp,
+                                    lineHeight = 31.sp,
                                     color = Color.White,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
                                 Text(
                                     text = "Welcome to RoseVerse",
-                                    style = MaterialTheme.typography.bodyLarge,
+                                    style = MaterialTheme.typography.bodyMedium,
                                     color = Color(0xFFFFDAE9)
                                 )
                             }
                             AnimatedRoseMascot(
-                                size = 94.dp,
+                                size = 86.dp,
                                 mood = mascotMoodFromKey(profile.mascotMood),
                                 contentDescriptionText = "RoseVerse Flower Mascot"
                             )
@@ -276,7 +287,7 @@ fun StudentHomeScreen(
                 SpringEntrance(
                     delayMillis = 60,
                     modifier = Modifier
-                        .padding(top = 180.dp, start = 16.dp, end = 16.dp)
+                        .padding(top = 166.dp, start = 16.dp, end = 16.dp)
                         .fillMaxWidth()
                 ) {
                     val featured = spotlights.firstOrNull()
@@ -427,26 +438,16 @@ fun StudentHomeScreen(
             }
         }
 
-        // ===== LATEST UPDATES (with megaphone & red pushpin matching Image 1!) =====
+        // ===== CLASS PULSE (Notice & Roj Rockstar) =====
         item {
             SpringEntrance(delayMillis = 120, modifier = Modifier.padding(horizontal = 16.dp)) {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text("Latest Updates", style = MaterialTheme.typography.titleLarge)
-                        Text(
-                            "See all ›",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.clickable {
-                                RoseVerseSfx.tap(haptic, motion.soundEnabled)
-                                onOpenAnnouncements()
-                            }.padding(4.dp)
-                        )
-                    }
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    RoseSectionHeader(
+                        title = "Class Pulse",
+                        subtitle = "Latest notices & daily stars",
+                        actionLabel = "See all",
+                        onAction = onOpenAnnouncements
+                    )
                     when (announcementsState) {
                         is LoadState.Loading -> ShimmerCardPlaceholder(height = 84.dp)
                         else -> {
@@ -515,376 +516,376 @@ fun StudentHomeScreen(
             }
         }
 
-        // ===== 3 PASTEL QUICK ACTION TILES (Notes Blue, Memories Peach, Events Pink — EXACT Image 1!) =====
-        item {
-            SpringEntrance(delayMillis = 180, modifier = Modifier.padding(horizontal = 16.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    QuickTile3D(
-                        label = "Notes",
-                        sub = "${studyItems.size} files",
-                        icon = Icons.Rounded.AutoStories,
-                        bg = extra.skyContainer,
-                        accent = extra.sky,
-                        onClick = onOpenStudy,
-                        modifier = Modifier.weight(1f)
-                    )
-                    QuickTile3D(
-                        label = "Memories",
-                        sub = "${memories.size} posts",
-                        icon = Icons.Rounded.PhotoLibrary,
-                        bg = extra.peachContainer,
-                        accent = extra.peach,
-                        onClick = onOpenMemories,
-                        modifier = Modifier.weight(1f)
-                    )
-                    QuickTile3D(
-                        label = "Events",
-                        sub = "${events.size} soon",
-                        icon = Icons.Rounded.Event,
-                        bg = MaterialTheme.colorScheme.primaryContainer,
-                        accent = MaterialTheme.colorScheme.primary,
-                        onClick = onOpenEvents,
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-            }
-        }
-
         // ===== ROJ ROCKSTAR (DAILY STAR KIDS) GOLDEN BANNER =====
         item {
             val latestRockstar = rojRockstars.firstOrNull()
-            SpringEntrance(delayMillis = 205, modifier = Modifier.padding(horizontal = 16.dp)) {
+            var rockstarSparkleTrigger by remember { mutableIntStateOf(0) }
+            SpringEntrance(delayMillis = 155, modifier = Modifier.padding(horizontal = 16.dp)) {
                 Surface(
-                    shape = RoundedCornerShape(26.dp),
+                    shape = RoundedCornerShape(24.dp),
                     color = Color.Transparent,
-                    border = BorderStroke(2.dp, Color(0xFFFFD166).copy(alpha = 0.85f)),
+                    border = BorderStroke(1.75.dp, Color(0xFFFFD166).copy(alpha = 0.85f)),
                     shadowElevation = 6.dp,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(26.dp))
+                        .clip(RoundedCornerShape(24.dp))
                         .background(
                             Brush.horizontalGradient(
                                 listOf(Color(0xFF4F3108), Color(0xFF3E1C49), Color(0xFF281948))
                             )
                         )
-                        .shimmerSweep(durationMs = 2600, color = Color(0xFFFFE58F).copy(alpha = 0.25f))
+                        .shimmerSweep(durationMs = 2800, color = Color(0xFFFFE58F).copy(alpha = 0.22f))
                         .clickable {
                             RoseVerseSfx.rockstarFanfare(haptic, motion.soundEnabled)
                             onOpenSpotlight()
                         }
                         .testTag("home_roj_rockstar_card")
                 ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        GlowingIconMedallion(
-                            icon = Icons.Rounded.AutoAwesome,
-                            contentDescription = "Roj Rockstar",
-                            accentColor = Color(0xFFFFD166),
-                            containerTop = Color(0xFF9C6610),
-                            containerBottom = Color(0xFF5A3706),
-                            iconTint = Color(0xFFFFF3B0),
-                            borderColor = Color(0xFFFFE58F),
-                            size = 48.dp,
-                            iconSize = 25.dp,
-                            shape = CircleShape
-                        )
-                        Spacer(Modifier.width(12.dp))
-                        Column(Modifier.weight(1f)) {
-                            Text(
-                                text = "Roj Rockstar • Daily Stars",
-                                fontFamily = BubblegumFontFamily,
-                                fontSize = 19.sp,
-                                color = Color(0xFFFFE58F)
+                    Box {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 13.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            GlowingIconMedallion(
+                                icon = Icons.Rounded.AutoAwesome,
+                                contentDescription = "Roj Rockstar",
+                                accentColor = Color(0xFFFFD166),
+                                containerTop = Color(0xFF9C6610),
+                                containerBottom = Color(0xFF5A3706),
+                                iconTint = Color(0xFFFFF3B0),
+                                borderColor = Color(0xFFFFE58F),
+                                size = 46.dp,
+                                iconSize = 24.dp,
+                                shape = CircleShape
                             )
-                            Text(
-                                text = latestRockstar?.let {
-                                    "${it.studentNames.joinToString(", ")} • ${it.badgeTitle}"
-                                } ?: "Tap to cheer today's shining stars!",
-                                style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-                                color = Color.White,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                            if (latestRockstar != null && latestRockstar.reason.isNotBlank()) {
+                            Spacer(Modifier.width(12.dp))
+                            Column(Modifier.weight(1f)) {
                                 Text(
-                                    text = latestRockstar.reason,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = Color(0xFFEBD9FF),
+                                    text = "Roj Rockstar • Daily Stars",
+                                    fontFamily = BubblegumFontFamily,
+                                    fontSize = 18.sp,
+                                    color = Color(0xFFFFE58F)
+                                )
+                                Text(
+                                    text = latestRockstar?.let {
+                                        "${it.studentNames.joinToString(", ")} • ${it.badgeTitle}"
+                                    } ?: "Tap to cheer today's shining stars!",
+                                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
+                                    color = Color.White,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
+                                if (latestRockstar != null && latestRockstar.reason.isNotBlank()) {
+                                    Text(
+                                        text = latestRockstar.reason,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = Color(0xFFEBD9FF),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                            }
+                            if (latestRockstar != null) {
+                                val liked = latestRockstar.likedByUids.contains(profile.userId)
+                                Surface(
+                                    shape = RoundedCornerShape(50),
+                                    color = if (liked) Color(0xFF6F1F48) else Color(0xFF2D1B4E),
+                                    border = BorderStroke(1.2.dp, Color(0xFFFF82B2)),
+                                    modifier = Modifier.clickable {
+                                        rockstarSparkleTrigger += 1
+                                        RoseVerseSfx.crystalChime(motion.soundEnabled)
+                                        RoseVerseSfx.bubblePopHeavy(haptic, motion.soundEnabled)
+                                        onLikeRojRockstar(latestRockstar.id)
+                                    }
+                                ) {
+                                    Row(
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                    ) {
+                                        Icon(
+                                            if (liked) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+                                            contentDescription = "Cheer Roj Rockstar",
+                                            tint = Color(0xFFFF82B2),
+                                            modifier = Modifier.size(16.dp)
+                                        )
+                                        Text(
+                                            "${latestRockstar.reactionCount}",
+                                            style = MaterialTheme.typography.labelMedium,
+                                            color = Color.White
+                                        )
+                                    }
+                                }
+                            } else {
+                                Icon(Icons.Rounded.ChevronRight, null, tint = Color(0xFFFFE58F))
                             }
                         }
-                        if (latestRockstar != null) {
-                            val liked = latestRockstar.likedByUids.contains(profile.userId)
-                            Surface(
-                                shape = RoundedCornerShape(50),
-                                color = if (liked) Color(0xFF6F1F48) else Color(0xFF2D1B4E),
-                                border = BorderStroke(1.2.dp, Color(0xFFFF82B2)),
-                                modifier = Modifier.clickable {
-                                    RoseVerseSfx.bubblePopHeavy(haptic, motion.soundEnabled)
-                                    onLikeRojRockstar(latestRockstar.id)
+                        SparkleBurstOverlay(
+                            triggerKey = rockstarSparkleTrigger,
+                            accentColor = Color(0xFFFFD166),
+                            modifier = Modifier.matchParentSize()
+                        )
+                    }
+                }
+            }
+        }
+
+        // ===== EXPLORE ROSEVERSE BENTO GRID =====
+        item {
+            SpringEntrance(delayMillis = 190, modifier = Modifier.padding(horizontal = 16.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    RoseSectionHeader(
+                        title = "Explore RoseVerse",
+                        subtitle = "Notes, studios & class spaces"
+                    )
+
+                    // Row 1: 3 Quick Tiles
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        QuickTile3D(
+                            label = "Notes",
+                            sub = "${studyItems.size} files",
+                            icon = Icons.Rounded.AutoStories,
+                            bg = extra.skyContainer,
+                            accent = extra.sky,
+                            onClick = onOpenStudy,
+                            modifier = Modifier.weight(1f)
+                        )
+                        QuickTile3D(
+                            label = "Memories",
+                            sub = "${memories.size} posts",
+                            icon = Icons.Rounded.PhotoLibrary,
+                            bg = extra.peachContainer,
+                            accent = extra.peach,
+                            onClick = onOpenMemories,
+                            modifier = Modifier.weight(1f)
+                        )
+                        QuickTile3D(
+                            label = "Events",
+                            sub = "${events.size} soon",
+                            icon = Icons.Rounded.Event,
+                            bg = MaterialTheme.colorScheme.primaryContainer,
+                            accent = MaterialTheme.colorScheme.primary,
+                            onClick = onOpenEvents,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+
+                    // Row 2: Games & Quiz + Birthday Card
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Surface(
+                            shape = RoundedCornerShape(24.dp),
+                            color = Color.Transparent,
+                            border = BorderStroke(1.75.dp, Color(0xFF4CC9F0).copy(alpha = 0.8f)),
+                            shadowElevation = 6.dp,
+                            modifier = Modifier
+                                .weight(1f)
+                                .clip(RoundedCornerShape(24.dp))
+                                .background(
+                                    Brush.verticalGradient(
+                                        listOf(Color(0xFF1F4F7D), Color(0xFF12304D))
+                                    )
+                                )
+                                .shimmerSweep(durationMs = 3400, color = Color(0xFF8BE9FD).copy(alpha = 0.14f))
+                                .clickable {
+                                    RoseVerseSfx.gameWin(haptic, motion.soundEnabled)
+                                    onOpenGames()
                                 }
+                                .testTag("home_games_arcade_btn")
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(14.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                GlowingIconMedallion(
+                                    icon = Icons.Rounded.SportsEsports,
+                                    contentDescription = "Games & Quiz Arcade",
+                                    accentColor = Color(0xFF4CC9F0),
+                                    containerTop = Color(0xFF3385B8),
+                                    containerBottom = Color(0xFF1A4E75),
+                                    iconTint = Color(0xFFE0F9FF),
+                                    borderColor = Color(0xFF8BE9FD),
+                                    size = 44.dp,
+                                    iconSize = 23.dp
+                                )
+                                Text("Games & Quiz", fontFamily = BubblegumFontFamily, fontSize = 18.sp, color = Color.White, maxLines = 1)
+                                Text("AI Quiz • Puzzles", style = MaterialTheme.typography.labelSmall, color = Color(0xFFB8ECFF), maxLines = 1)
+                            }
+                        }
+
+                        Surface(
+                            shape = RoundedCornerShape(24.dp),
+                            color = Color.Transparent,
+                            border = BorderStroke(1.75.dp, Color(0xFFFF66B2).copy(alpha = 0.8f)),
+                            shadowElevation = 6.dp,
+                            modifier = Modifier
+                                .weight(1f)
+                                .clip(RoundedCornerShape(24.dp))
+                                .background(
+                                    Brush.verticalGradient(
+                                        listOf(Color(0xFF6B2150), Color(0xFF3F1230))
+                                    )
+                                )
+                                .shimmerSweep(durationMs = 3600, color = Color(0xFFFFB2D8).copy(alpha = 0.14f))
+                                .clickable {
+                                    RoseVerseSfx.confettiCannon(haptic, motion.soundEnabled)
+                                    onOpenBirthdayCard()
+                                }
+                                .testTag("home_birthday_card_btn")
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(14.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                GlowingIconMedallion(
+                                    icon = Icons.Rounded.Cake,
+                                    contentDescription = "Birthday Video Card",
+                                    accentColor = Color(0xFFFF66B2),
+                                    containerTop = Color(0xFFA83578),
+                                    containerBottom = Color(0xFF5D1B44),
+                                    iconTint = Color(0xFFFFE5F2),
+                                    borderColor = Color(0xFFFFB2D8),
+                                    size = 44.dp,
+                                    iconSize = 23.dp
+                                )
+                                Text("Birthday Card", fontFamily = BubblegumFontFamily, fontSize = 18.sp, color = Color.White, maxLines = 1)
+                                Text("Animated & Share", style = MaterialTheme.typography.labelSmall, color = Color(0xFFFFD0E8), maxLines = 1)
+                            }
+                        }
+                    }
+
+                    // Row 3: Class Chat & Report Card Bento pair
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Surface(
+                            shape = RoundedCornerShape(24.dp),
+                            color = Color.Transparent,
+                            border = BorderStroke(1.75.dp, Color(0xFFFFA5C7).copy(alpha = 0.8f)),
+                            shadowElevation = 6.dp,
+                            modifier = Modifier
+                                .weight(1f)
+                                .clip(RoundedCornerShape(24.dp))
+                                .background(
+                                    Brush.verticalGradient(
+                                        listOf(Color(0xFF59316B), Color(0xFF361E47))
+                                    )
+                                )
+                                .clickable {
+                                    RoseVerseSfx.bubblePopHeavy(haptic, motion.soundEnabled)
+                                    onOpenChat()
+                                }
+                                .testTag("home_class_chat_btn")
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(14.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                GlowingIconMedallion(
+                                    icon = Icons.Rounded.Chat,
+                                    contentDescription = "Class Chat & Groups",
+                                    accentColor = Color(0xFFFFA5C7),
+                                    containerTop = Color(0xFF8C4580),
+                                    containerBottom = Color(0xFF542859),
+                                    iconTint = Color(0xFFFFEBF3),
+                                    borderColor = Color(0xFFFFCFE2),
+                                    size = 44.dp,
+                                    iconSize = 23.dp
+                                )
+                                Text("Class Chat", fontFamily = BubblegumFontFamily, fontSize = 18.sp, color = Color.White, maxLines = 1)
+                                Text("Groups • Polls", style = MaterialTheme.typography.labelSmall, color = Color(0xFFFFE4EE), maxLines = 1)
+                            }
+                        }
+
+                        Surface(
+                            shape = RoundedCornerShape(24.dp),
+                            color = Color.Transparent,
+                            border = BorderStroke(1.75.dp, extra.gold.copy(alpha = 0.85f)),
+                            shadowElevation = 6.dp,
+                            modifier = Modifier
+                                .weight(1f)
+                                .clip(RoundedCornerShape(24.dp))
+                                .background(
+                                    Brush.verticalGradient(
+                                        listOf(Color(0xFF4C3612), Color(0xFF2B213A))
+                                    )
+                                )
+                                .shimmerSweep(durationMs = 3000, color = Color(0xFFFFE082).copy(alpha = 0.16f))
+                                .clickable {
+                                    RoseVerseSfx.celebrate(haptic, motion.soundEnabled)
+                                    onOpenReports()
+                                }
+                                .testTag("home_report_card")
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(14.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
                                 Row(
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Icon(
-                                        if (liked) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
-                                        contentDescription = "Cheer Roj Rockstar",
-                                        tint = Color(0xFFFF82B2),
-                                        modifier = Modifier.size(16.dp)
+                                    GlowingIconMedallion(
+                                        icon = Icons.Rounded.WorkspacePremium,
+                                        contentDescription = "Monthly Report Card",
+                                        accentColor = extra.gold,
+                                        containerTop = Color(0xFF9C6610),
+                                        containerBottom = Color(0xFF5A3706),
+                                        iconTint = Color(0xFFFFF3B0),
+                                        borderColor = Color(0xFFFFE58F),
+                                        size = 44.dp,
+                                        iconSize = 23.dp
                                     )
-                                    Text(
-                                        "${latestRockstar.reactionCount}",
-                                        style = MaterialTheme.typography.labelMedium,
-                                        color = Color.White
+                                    Image(
+                                        painter = painterResource(R.drawable.ic_golden_trophy_art),
+                                        contentDescription = "Golden Trophy",
+                                        contentScale = ContentScale.Crop,
+                                        modifier = Modifier
+                                            .size(38.dp)
+                                            .graphicsLayer { rotationZ = trophyTilt }
+                                            .clip(RoundedCornerShape(12.dp))
                                     )
                                 }
-                            }
-                        } else {
-                            Icon(Icons.Rounded.ChevronRight, null, tint = Color(0xFFFFE58F))
-                        }
-                    }
-                }
-            }
-        }
-
-        // ===== GAMES & QUIZ ARCADE + BIRTHDAY VIDEO CARD ROW =====
-        item {
-            SpringEntrance(delayMillis = 225, modifier = Modifier.padding(horizontal = 16.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Surface(
-                        shape = RoundedCornerShape(24.dp),
-                        color = Color.Transparent,
-                        border = BorderStroke(1.75.dp, Color(0xFF4CC9F0).copy(alpha = 0.85f)),
-                        shadowElevation = 8.dp,
-                        modifier = Modifier
-                            .weight(1f)
-                            .clip(RoundedCornerShape(24.dp))
-                            .background(
-                                Brush.verticalGradient(
-                                    listOf(Color(0xFF1F4F7D), Color(0xFF12304D))
+                                Text("Report Card", fontFamily = BalooFontFamily, fontWeight = FontWeight.ExtraBold, fontSize = 17.sp, color = Color(0xFFFFE082), maxLines = 1)
+                                Text(
+                                    text = if (reports.isNotEmpty()) "${reports.size} ready" else "Monthly awards",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = Color(0xFFFFEBB0),
+                                    maxLines = 1
                                 )
-                            )
-                            .shimmerSweep(durationMs = 3400, color = Color(0xFF8BE9FD).copy(alpha = 0.16f))
-                            .clickable {
-                                RoseVerseSfx.gameWin(haptic, motion.soundEnabled)
-                                onOpenGames()
                             }
-                            .testTag("home_games_arcade_btn")
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(14.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            GlowingIconMedallion(
-                                icon = Icons.Rounded.SportsEsports,
-                                contentDescription = "Games & Quiz Arcade",
-                                accentColor = Color(0xFF4CC9F0),
-                                containerTop = Color(0xFF3385B8),
-                                containerBottom = Color(0xFF1A4E75),
-                                iconTint = Color(0xFFE0F9FF),
-                                borderColor = Color(0xFF8BE9FD),
-                                size = 46.dp,
-                                iconSize = 24.dp
-                            )
-                            Text("Games & Quiz", fontFamily = BubblegumFontFamily, fontSize = 18.sp, color = Color.White, maxLines = 1)
-                            Text("AI Quiz • Puzzles", style = MaterialTheme.typography.labelSmall, color = Color(0xFFB8ECFF), maxLines = 1)
                         }
                     }
 
-                    Surface(
-                        shape = RoundedCornerShape(24.dp),
-                        color = Color.Transparent,
-                        border = BorderStroke(1.75.dp, Color(0xFFFF66B2).copy(alpha = 0.85f)),
-                        shadowElevation = 8.dp,
-                        modifier = Modifier
-                            .weight(1f)
-                            .clip(RoundedCornerShape(24.dp))
-                            .background(
-                                Brush.verticalGradient(
-                                    listOf(Color(0xFF6B2150), Color(0xFF3F1230))
-                                )
-                            )
-                            .shimmerSweep(durationMs = 3600, color = Color(0xFFFFB2D8).copy(alpha = 0.16f))
-                            .clickable {
-                                RoseVerseSfx.confettiCannon(haptic, motion.soundEnabled)
-                                onOpenBirthdayCard()
-                            }
-                            .testTag("home_birthday_card_btn")
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(14.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            GlowingIconMedallion(
-                                icon = Icons.Rounded.Cake,
-                                contentDescription = "Birthday Video Card",
-                                accentColor = Color(0xFFFF66B2),
-                                containerTop = Color(0xFFA83578),
-                                containerBottom = Color(0xFF5D1B44),
-                                iconTint = Color(0xFFFFE5F2),
-                                borderColor = Color(0xFFFFB2D8),
-                                size = 46.dp,
-                                iconSize = 24.dp
-                            )
-                            Text("Birthday Card", fontFamily = BubblegumFontFamily, fontSize = 18.sp, color = Color.White, maxLines = 1)
-                            Text("Animated & Share", style = MaterialTheme.typography.labelSmall, color = Color(0xFFFFD0E8), maxLines = 1)
-                        }
-                    }
-                }
-            }
-        }
-
-        // ===== CLASS CHAT & GROUPS BANNER =====
-        item {
-            SpringEntrance(delayMillis = 232, modifier = Modifier.padding(horizontal = 16.dp)) {
-                Surface(
-                    shape = RoundedCornerShape(26.dp),
-                    color = Color.Transparent,
-                    border = BorderStroke(2.dp, Color(0xFFFFA5C7).copy(alpha = 0.85f)),
-                    shadowElevation = 6.dp,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(26.dp))
-                        .background(
-                            Brush.horizontalGradient(
-                                listOf(Color(0xFF4F2C58), Color(0xFF3E2960), Color(0xFF56324B))
-                            )
-                        )
-                        .clickable {
-                            RoseVerseSfx.bubblePopHeavy(haptic, motion.soundEnabled)
-                            onOpenChat()
-                        }
-                        .testTag("home_class_chat_btn")
-                ) {
+                    // Row 4: Fun Zone, Time Capsule & Hashtags
                     Row(
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        GlowingIconMedallion(
-                            icon = Icons.Rounded.Chat,
-                            contentDescription = "Class Chat & Groups",
-                            accentColor = Color(0xFFFFA5C7),
-                            containerTop = Color(0xFF8C4580),
-                            containerBottom = Color(0xFF542859),
-                            iconTint = Color(0xFFFFEBF3),
-                            borderColor = Color(0xFFFFCFE2),
-                            size = 48.dp,
-                            iconSize = 24.dp,
-                            shape = CircleShape
-                        )
-                        Spacer(Modifier.width(12.dp))
-                        Column(Modifier.weight(1f)) {
-                            Text(
-                                text = "Class Chat & Groups",
-                                fontFamily = BubblegumFontFamily,
-                                fontSize = 20.sp,
-                                color = Color.White
-                            )
-                            Text(
-                                text = "Notes, Photos, Videos, Audio, Polls & Whispers",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = Color(0xFFFFE4EE),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
-                        Icon(Icons.Rounded.ChevronRight, null, tint = Color(0xFFFFB2CF))
+                        MiniExplorePill("Fun Zone", Icons.Rounded.Celebration, extra.mintContainer, extra.mint, onOpenFunZone, Modifier.weight(1f))
+                        MiniExplorePill("Capsule", Icons.Rounded.HourglassTop, extra.lavenderContainer, extra.lavender, onOpenTimeCapsule, Modifier.weight(1f))
+                        MiniExplorePill("#Tags", Icons.Rounded.Tag, extra.skyContainer, extra.sky, { onOpenHashtags("class7rose") }, Modifier.weight(1f))
                     }
                 }
             }
         }
 
-        // ===== MONTHLY REPORT CARD GOLDEN TROPHY CARD (Exact Image 1!) =====
-        item {
-            SpringEntrance(delayMillis = 240, modifier = Modifier.padding(horizontal = 16.dp)) {
-                Surface(
-                    shape = RoundedCornerShape(26.dp),
-                    color = Color.Transparent,
-                    shadowElevation = 6.dp,
-                    border = BorderStroke(2.dp, extra.gold),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(26.dp))
-                        .background(
-                            Brush.horizontalGradient(
-                                if (extra.isDark) listOf(Color(0xFF3E2D12), Color(0xFF2B213A))
-                                else listOf(Color(0xFFFFF4CC), Color(0xFFFFEAB0), Color(0xFFFFF8E1))
-                            )
-                        )
-                        .shimmerSweep(durationMs = 2800, color = Color.White.copy(alpha = 0.35f))
-                        .clickable {
-                            RoseVerseSfx.celebrate(haptic, motion.soundEnabled)
-                            onOpenReports()
-                        }
-                        .testTag("home_report_card")
-                ) {
-                    Row(
-                        modifier = Modifier.padding(16.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column(Modifier.weight(1f)) {
-                            Text(
-                                text = "Monthly Report Card",
-                                fontFamily = BalooFontFamily,
-                                fontWeight = FontWeight.ExtraBold,
-                                fontSize = 19.sp,
-                                color = if (extra.isDark) Color(0xFFFFE082) else Color(0xFF5D3A00)
-                            )
-                            Text(
-                                text = if (reports.isNotEmpty()) "${reports.size} certificate ready!" else "Your teacher progress card awaits",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = if (extra.isDark) Color(0xFFFFEBB0) else Color(0xFF7D5308)
-                            )
-                            Spacer(Modifier.height(10.dp))
-                            Playful3DButton(
-                                text = "View",
-                                icon = Icons.Rounded.ChevronRight,
-                                containerColor = Color(0xFFD48806),
-                                shadowColor = Color(0xFF8A5400),
-                                contentColor = Color.White,
-                                shimmer = true,
-                                onClick = onOpenReports,
-                                modifier = Modifier.width(124.dp)
-                            )
-                        }
-                        Spacer(Modifier.width(10.dp))
-                        Image(
-                            painter = painterResource(R.drawable.ic_golden_trophy_art),
-                            contentDescription = "Golden Trophy",
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier
-                                .size(82.dp)
-                                .graphicsLayer { rotationZ = trophyTilt }
-                                .clip(RoundedCornerShape(20.dp))
-                        )
-                    }
-                }
-            }
-        }
-
-        // ===== FUN ZONE, TIME CAPSULE & HASHTAGS ROW =====
-        item {
-            SpringEntrance(delayMillis = 300, modifier = Modifier.padding(horizontal = 16.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    MiniExplorePill("Fun Zone", Icons.Rounded.Celebration, extra.mintContainer, extra.mint, onOpenFunZone, Modifier.weight(1f))
-                    MiniExplorePill("Capsule", Icons.Rounded.HourglassTop, extra.lavenderContainer, extra.lavender, onOpenTimeCapsule, Modifier.weight(1f))
-                    MiniExplorePill("#Tags", Icons.Rounded.Tag, extra.skyContainer, extra.sky, { onOpenHashtags("class7rose") }, Modifier.weight(1f))
+        // ===== HIGHLIGHTS HEADER =====
+        if (memories.isNotEmpty() || events.isNotEmpty()) {
+            item {
+                SpringEntrance(delayMillis = 230, modifier = Modifier.padding(horizontal = 16.dp)) {
+                    RoseSectionHeader(
+                        title = "Class Highlights",
+                        actionLabel = "Calendar",
+                        onAction = onOpenEvents
+                    )
                 }
             }
         }

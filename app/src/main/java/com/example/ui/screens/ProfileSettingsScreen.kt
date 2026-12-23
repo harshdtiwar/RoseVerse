@@ -78,8 +78,10 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.material.icons.rounded.Dashboard
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -122,6 +124,7 @@ import com.example.ui.theme.FredokaFontFamily
 import com.example.ui.theme.LocalMotionSettings
 import com.example.ui.theme.RoseVerseSfx
 import com.example.ui.theme.RoseVerseTokens
+import com.example.ui.theme.SpringEntrance
 import com.example.ui.theme.SunburstRaysOverlay
 import com.example.ui.theme.shimmerSweep
 import kotlinx.coroutines.launch
@@ -169,6 +172,7 @@ fun ProfileSettingsScreen(
     val extra = RoseVerseTokens.extra
 
     var uploadingPhoto by remember { mutableStateOf(false) }
+    var selectedSection by remember { mutableIntStateOf(0) }
     var showEditDialog by remember { mutableStateOf(false) }
     var showDeleteConfirm by remember { mutableStateOf(false) }
     var showSafetyReport by remember { mutableStateOf(false) }
@@ -241,6 +245,7 @@ fun ProfileSettingsScreen(
                                 shape = CircleShape,
                                 color = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier
+                                    .minimumInteractiveComponentSize()
                                     .size(38.dp)
                                     .border(2.dp, MaterialTheme.colorScheme.surface, CircleShape)
                                     .clickable {
@@ -356,8 +361,38 @@ fun ProfileSettingsScreen(
             }
         }
 
+        // Segmented Section Switcher (Overview | Customize | Audio & Account)
+        item {
+            val primaryColor = MaterialTheme.colorScheme.primary
+            val sectionTabs = remember(primaryColor, extra.lavender, extra.sky) {
+                listOf(
+                    Triple("Overview", Icons.Rounded.Dashboard, primaryColor),
+                    Triple("Customize", Icons.Rounded.Palette, extra.lavender),
+                    Triple("Audio & Account", Icons.Rounded.GraphicEq, extra.sky)
+                )
+            }
+            LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                contentPadding = PaddingValues(vertical = 2.dp)
+            ) {
+                items(sectionTabs.size) { idx ->
+                    val (label, icon, accent) = sectionTabs[idx]
+                    AnimatedPillTab(
+                        label = label,
+                        icon = icon,
+                        selected = selectedSection == idx,
+                        accentColor = accent,
+                        onClick = { selectedSection = idx },
+                        testTag = "profile_section_tab_$idx"
+                    )
+                }
+            }
+        }
+
+        if (selectedSection == 1) {
         // Rich Profile Customization Card
         item {
+            SpringEntrance(delayMillis = 40) {
             RoseCard(
                 modifier = Modifier.fillMaxWidth(),
                 borderColor = profileAccentColor(profile.profileTheme).copy(alpha = 0.7f),
@@ -471,10 +506,14 @@ fun ProfileSettingsScreen(
                     )
                 }
             }
+            }
+        }
         }
 
+        if (selectedSection == 0) {
         // Balanced 3D Stat Cards
         item {
+            SpringEntrance(delayMillis = 40) {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 RoseCard(
                     modifier = Modifier.weight(1f),
@@ -562,6 +601,7 @@ fun ProfileSettingsScreen(
                     }
                 }
             }
+            }
         }
 
         if (isOwnerAdmin) {
@@ -613,8 +653,22 @@ fun ProfileSettingsScreen(
             }
         }
 
+        // Support, About & Safety
+        item {
+            RoseCard(modifier = Modifier.fillMaxWidth()) {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    SettingsActionRow("About RoseVerse", Icons.Rounded.Info, extra.sky) { showAbout = true }
+                    SettingsActionRow("Help & Support", Icons.Rounded.HelpOutline, extra.lavender) { showHelp = true }
+                    SettingsActionRow("Report a Concern", Icons.Rounded.Report, extra.peach) { showSafetyReport = true }
+                }
+            }
+        }
+        }
+
+        if (selectedSection == 2) {
         // Dedicated Sound Settings Card
         item {
+            SpringEntrance(delayMillis = 40) {
             RoseCard(
                 modifier = Modifier.fillMaxWidth(),
                 borderColor = extra.lavender.copy(alpha = 0.65f),
@@ -711,16 +765,6 @@ fun ProfileSettingsScreen(
                     )
                 }
             }
-        }
-
-        // Support, About & Safety
-        item {
-            RoseCard(modifier = Modifier.fillMaxWidth()) {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    SettingsActionRow("About RoseVerse", Icons.Rounded.Info, extra.sky) { showAbout = true }
-                    SettingsActionRow("Help & Support", Icons.Rounded.HelpOutline, extra.lavender) { showHelp = true }
-                    SettingsActionRow("Report a Concern", Icons.Rounded.Report, extra.peach) { showSafetyReport = true }
-                }
             }
         }
 
@@ -749,6 +793,7 @@ fun ProfileSettingsScreen(
                 modifier = Modifier.fillMaxWidth(),
                 testTag = "delete_account_button"
             )
+        }
         }
     }
 

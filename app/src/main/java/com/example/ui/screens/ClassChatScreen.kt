@@ -107,9 +107,13 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import kotlin.math.cos
 import kotlin.math.sin
+import com.example.R
+import com.example.ui.components.AnimatedPillTab
 import com.example.ui.components.AnimatedRoseMascot
 import com.example.ui.components.MascotMood
 import com.example.ui.components.RoseCard
+import com.example.ui.components.RoseEmptyState
+import com.example.ui.components.RoseSectionHeader
 import com.example.ui.components.RoseTopBar
 import com.example.ui.theme.BackdropStyle
 import com.example.ui.theme.BubblegumFontFamily
@@ -117,6 +121,7 @@ import com.example.ui.theme.ConfettiBurstOverlay
 import com.example.ui.theme.CosmicVideoBackdrop
 import com.example.ui.theme.LocalMotionSettings
 import com.example.ui.theme.RoseVerseSfx
+import com.example.ui.theme.SpringEntrance
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -264,67 +269,90 @@ private fun ChatGroupsListView(
                 }
             )
 
-            LazyColumn(
-                contentPadding = PaddingValues(16.dp, 8.dp, 16.dp, 100.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier.fillMaxSize()
-            ) {
-                items(groups, key = { it.id }) { group ->
-                    val palette = paletteForTheme(group.themeKey)
-                    val timeStr = if (group.lastMessageAtMs > 0L) {
-                        SimpleDateFormat("hh:mm a", Locale.getDefault()).format(Date(group.lastMessageAtMs))
-                    } else ""
-                    RoseCard(
-                        containerColor = Color(0xFF332347),
-                        borderColor = palette.accent.copy(alpha = 0.65f),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable {
-                                RoseVerseSfx.pop(haptic, motion.soundEnabled)
-                                onOpenGroup(group)
-                            }
-                            .testTag("chat_group_card_${group.id}")
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            GroupAvatarBadge(group = group, sizeDp = 54)
-                            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Text(
-                                        group.name,
-                                        style = MaterialTheme.typography.titleMedium,
-                                        color = Color.White,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                        modifier = Modifier.weight(1f)
-                                    )
-                                    if (timeStr.isNotBlank()) {
-                                        Text(timeStr, style = MaterialTheme.typography.labelSmall, color = palette.accent)
-                                    }
+            if (groups.isEmpty()) {
+                Box(
+                    modifier = Modifier.fillMaxSize().padding(bottom = 72.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    RoseEmptyState(
+                        title = "No chat rooms yet",
+                        subtitle = "Create a group to share study notes, polls, and friendly class chatter!",
+                        illustrationRes = R.drawable.img_rose_mascot,
+                        actionLabel = "Create Group",
+                        onAction = onCreateGroup
+                    )
+                }
+            } else {
+                LazyColumn(
+                    contentPadding = PaddingValues(16.dp, 8.dp, 16.dp, 100.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    item {
+                        RoseSectionHeader(
+                            title = "Class Rooms",
+                            subtitle = "${groups.size} active ${if (groups.size == 1) "room" else "rooms"} • Long-press any message to react"
+                        )
+                    }
+                    items(groups, key = { it.id }) { group ->
+                        val palette = paletteForTheme(group.themeKey)
+                        val timeStr = if (group.lastMessageAtMs > 0L) {
+                            SimpleDateFormat("hh:mm a", Locale.getDefault()).format(Date(group.lastMessageAtMs))
+                        } else ""
+                        SpringEntrance(delayMillis = 35) {
+                        RoseCard(
+                            containerColor = Color(0xFF332347),
+                            borderColor = palette.accent.copy(alpha = 0.65f),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable {
+                                    RoseVerseSfx.pop(haptic, motion.soundEnabled)
+                                    onOpenGroup(group)
                                 }
-                                Text(
-                                    group.lastMessagePreview.ifBlank { group.description.ifBlank { "Tap to chat!" } },
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = Color(0xFFE6DCFF),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                                Text(
-                                    if (group.isDefaultClassGroup) "Class 7 – Rose • Everyone"
-                                    else "${group.memberUids.size.coerceAtLeast(1)} members",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = Color(0xFFCBBCEB)
-                                )
+                                .testTag("chat_group_card_${group.id}")
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                GroupAvatarBadge(group = group, sizeDp = 54)
+                                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Text(
+                                            group.name,
+                                            style = MaterialTheme.typography.titleMedium,
+                                            color = Color.White,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                        if (timeStr.isNotBlank()) {
+                                            Text(timeStr, style = MaterialTheme.typography.labelSmall, color = palette.accent)
+                                        }
+                                    }
+                                    Text(
+                                        group.lastMessagePreview.ifBlank { group.description.ifBlank { "Tap to chat!" } },
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = Color(0xFFE6DCFF),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                    Text(
+                                        if (group.isDefaultClassGroup) "Class 7 – Rose • Everyone"
+                                        else "${group.memberUids.size.coerceAtLeast(1)} members",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = Color(0xFFCBBCEB)
+                                    )
+                                }
+                                IconButton(onClick = { onEditGroup(group) }) {
+                                    Icon(Icons.Rounded.Edit, contentDescription = "Edit group", tint = palette.accent)
+                                }
                             }
-                            IconButton(onClick = { onEditGroup(group) }) {
-                                Icon(Icons.Rounded.Edit, contentDescription = "Edit group", tint = palette.accent)
-                            }
+                        }
                         }
                     }
                 }
@@ -639,18 +667,51 @@ private fun ChatConversationView(
             ) {
                 if (visibleMessages.isEmpty()) {
                     item {
-                        Box(Modifier.fillMaxWidth().padding(vertical = 48.dp), contentAlignment = Alignment.Center) {
-                            Surface(
-                                shape = RoundedCornerShape(22.dp),
-                                color = Color(0xFF332347).copy(0.92f),
-                                border = BorderStroke(1.dp, palette.accent.copy(0.45f))
+                        SpringEntrance(delayMillis = 40) {
+                            RoseCard(
+                                containerColor = Color(0xFF2B1D47),
+                                borderColor = palette.accent.copy(alpha = 0.55f),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 24.dp, horizontal = 6.dp)
                             ) {
-                                Text(
-                                    "Welcome to ${group.name}! Say hi, drop a note, share media, or start a poll.",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = Color(0xFFEDE0F7),
-                                    modifier = Modifier.padding(16.dp)
-                                )
+                                Column(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
+                                    AnimatedRoseMascot(
+                                        size = 86.dp,
+                                        mood = MascotMood.CHAT,
+                                        contentDescriptionText = "Welcome to ${group.name}"
+                                    )
+                                    Text(
+                                        "Welcome to ${group.name}!",
+                                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold),
+                                        color = Color.White
+                                    )
+                                    Text(
+                                        "Break the ice with a quick message, drop study notes, or start a poll.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = Color(0xFFDCD1F5)
+                                    )
+                                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        val starters = listOf("Hey everyone!", "Anyone need notes?", "Ready for quiz!")
+                                        items(starters.size) { idx ->
+                                            val starter = starters[idx]
+                                            AnimatedPillTab(
+                                                label = starter,
+                                                icon = Icons.Rounded.AutoAwesome,
+                                                selected = false,
+                                                accentColor = palette.accent,
+                                                onClick = {
+                                                    RoseVerseSfx.pop(haptic, motion.soundEnabled)
+                                                    onSendMessage("text", starter, "", "", null, "", false, "", "", "")
+                                                }
+                                            )
+                                        }
+                                    }
+                                }
                             }
                         }
                     }

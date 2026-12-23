@@ -7,7 +7,6 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,8 +20,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
@@ -44,18 +43,17 @@ import androidx.compose.material.icons.rounded.SportsSoccer
 import androidx.compose.material.icons.rounded.WorkspacePremium
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -82,6 +80,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.minimumInteractiveComponentSize
 import com.example.ui.components.AnimatedPillTab
 import com.example.ui.components.HashtagChipsRow
 import com.example.ui.components.MentionHashtagText
@@ -95,6 +95,7 @@ import com.example.ui.components.ShimmerCardPlaceholder
 import com.example.ui.theme.LocalMotionSettings
 import com.example.ui.theme.RoseVerseSfx
 import com.example.ui.theme.RoseVerseTokens
+import com.example.ui.theme.SparkleBurstOverlay
 import com.example.ui.theme.SpringEntrance
 import com.example.ui.theme.shimmerSweep
 import kotlinx.coroutines.launch
@@ -147,15 +148,13 @@ fun MemoriesScreen(
                 subtitle = if (isTeacher) "Class 7 – Rose Scrapbook" else "Relive & submit our favourite moments"
             )
 
-            // Glossy 3D Pill Filter Tabs with Vector Icons
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState())
-                    .padding(horizontal = 16.dp, vertical = 6.dp),
+            // Edge-to-edge scrolling glossy 3D Pill Filter Tabs
+            LazyRow(
+                modifier = Modifier.fillMaxWidth(),
+                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                MEMORY_CATEGORIES.forEach { cat ->
+                items(MEMORY_CATEGORIES) { cat ->
                     val active = selectedCategory == cat
                     val (catIcon, catColor) = memoryCategoryStyle(cat, extra.lavender)
                     AnimatedPillTab(
@@ -183,22 +182,27 @@ fun MemoriesScreen(
                         selectedCategory == "All" || it.category.equals(selectedCategory, ignoreCase = true)
                     }
                     if (filtered.isEmpty()) {
-                        RoseEmptyState(
-                            title = "No memories here yet!",
-                            subtitle = if (isTeacher) {
-                                "Tap + to upload class photos and special moments to the scrapbook."
-                            } else {
-                                "Share your favourite Class 7 – Rose photos for teacher approval!"
-                            },
-                            illustrationRes = R.drawable.img_rose_mascot,
-                            actionLabel = if (isTeacher) "Add Memory" else "Submit Memory",
-                            actionIcon = Icons.Rounded.AddPhotoAlternate,
-                            accentColor = MaterialTheme.colorScheme.primary,
-                            shadowColor = extra.roseDeep,
-                            onAction = {
-                                if (isTeacher) onTeacherCreateMemory() else showStudentSubmit = true
-                            }
-                        )
+                        Box(
+                            modifier = Modifier.fillMaxSize().padding(bottom = 72.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            RoseEmptyState(
+                                title = "No memories here yet!",
+                                subtitle = if (isTeacher) {
+                                    "Tap + to upload class photos and special moments to the scrapbook."
+                                } else {
+                                    "Share your favourite Class 7 – Rose photos for teacher approval!"
+                                },
+                                illustrationRes = R.drawable.img_rose_mascot,
+                                actionLabel = if (isTeacher) "Add Memory" else "Submit Memory",
+                                actionIcon = Icons.Rounded.AddPhotoAlternate,
+                                accentColor = MaterialTheme.colorScheme.primary,
+                                shadowColor = extra.roseDeep,
+                                onAction = {
+                                    if (isTeacher) onTeacherCreateMemory() else showStudentSubmit = true
+                                }
+                            )
+                        }
                     } else {
                         LazyColumn(
                             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 110.dp),
@@ -255,9 +259,11 @@ private fun MemoryScrapbookCard(
     val motion = LocalMotionSettings.current
     val scope = rememberCoroutineScope()
     val heartScale = remember { Animatable(1f) }
+    var likeSparkleTrigger by remember { mutableIntStateOf(0) }
     var showDeleteConfirm by remember { mutableStateOf(false) }
 
     RoseCard(modifier = Modifier.fillMaxWidth()) {
+        Box {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (memory.mediaData.isNotBlank()) {
                 Box(modifier = Modifier.fillMaxWidth()) {
@@ -340,8 +346,11 @@ private fun MemoryScrapbookCard(
                             if (isLiked) Color(0xFFFF82B2) else extra.cardBorder
                         ),
                         modifier = Modifier
+                            .minimumInteractiveComponentSize()
                             .graphicsLayer { scaleX = heartScale.value; scaleY = heartScale.value }
                             .clickable {
+                                likeSparkleTrigger += 1
+                                RoseVerseSfx.crystalChime(motion.soundEnabled)
                                 RoseVerseSfx.heart(haptic, motion.soundEnabled)
                                 scope.launch {
                                     heartScale.snapTo(1.32f)
@@ -380,6 +389,12 @@ private fun MemoryScrapbookCard(
                     }
                 }
             }
+        }
+        SparkleBurstOverlay(
+            triggerKey = likeSparkleTrigger,
+            accentColor = Color(0xFFFF82B2),
+            modifier = Modifier.matchParentSize()
+        )
         }
     }
 
@@ -439,12 +454,17 @@ private fun StudentMemorySubmitDialog(
                     minLines = 2,
                     modifier = Modifier.fillMaxWidth()
                 )
-                Row(
-                    modifier = Modifier.horizontalScroll(rememberScrollState()),
+                LazyRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    MEMORY_CATEGORIES.filter { it != "All" }.forEach { cat ->
-                        FilterChip(selected = category == cat, onClick = { category = cat }, label = { Text(cat) })
+                    items(MEMORY_CATEGORIES.filter { it != "All" }) { cat ->
+                        val (_, col) = memoryCategoryStyle(cat, RoseVerseTokens.extra.lavender)
+                        AnimatedPillTab(
+                            label = cat,
+                            selected = category == cat,
+                            accentColor = col,
+                            onClick = { category = cat }
+                        )
                     }
                 }
                 if (mediaData != null) {

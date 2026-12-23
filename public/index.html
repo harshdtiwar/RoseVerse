@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Fredoka:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <style>
     :root {
       --bg: #1c122b;
@@ -427,30 +428,177 @@
       .main-area { padding: 14px 14px 132px; }
     }
 
-    /* ---- Glossy 3D Cards ---- */
+    /* ---- Liquid Glass 3D Tactile Cards & Magnetic Tilt ---- */
+    .tilt-3d {
+      --rx: 0deg;
+      --ry: 0deg;
+      --tz: 0px;
+      --mx: 50%;
+      --my: 50%;
+      --glare: 0;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transform: perspective(980px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(var(--tz));
+      transition: transform 0.24s var(--smooth), border-color 0.22s ease, box-shadow 0.24s ease;
+    }
+    .tilt-3d.is-tilting { transition: transform 0.06s linear; }
+    .tilt-3d::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        340px circle at var(--mx) var(--my),
+        rgba(255, 255, 255, calc(0.24 * var(--glare))),
+        rgba(255, 175, 224, calc(0.11 * var(--glare))) 36%,
+        transparent 70%
+      );
+      pointer-events: none;
+      z-index: 2;
+      transition: opacity 0.2s ease;
+    }
+    .tilt-3d > * { position: relative; z-index: 1; }
+
     .card {
       position: relative;
-      background: linear-gradient(180deg, rgba(72, 50, 100, 0.94) 0%, rgba(46, 30, 68, 0.96) 100%);
-      border: 1.5px solid var(--border-soft); border-radius: var(--radius); padding: 18px;
-      box-shadow: 0 12px 28px rgba(10, 4, 22, 0.36), inset 0 1.5px 0 rgba(255, 255, 255, 0.14);
-      transition: transform 0.22s var(--spring), border-color 0.2s ease, box-shadow 0.22s ease;
+      overflow: hidden;
+      background: linear-gradient(165deg, rgba(64, 42, 94, 0.72) 0%, rgba(34, 21, 56, 0.80) 100%);
+      backdrop-filter: blur(22px) saturate(138%);
+      -webkit-backdrop-filter: blur(22px) saturate(138%);
+      border: 1.5px solid rgba(232, 214, 255, 0.24);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow:
+        0 18px 42px rgba(8, 3, 20, 0.48),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.22),
+        inset 0 -1px 0 rgba(255, 140, 204, 0.10);
+      transition: transform 0.24s var(--spring), border-color 0.2s ease, box-shadow 0.24s ease;
     }
     .card-click { cursor: pointer; }
-    .card-click:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(10, 4, 22, 0.44), inset 0 1.5px 0 rgba(255, 255, 255, 0.22); }
-    .card-click:active { transform: translateY(1px) scale(0.985); }
-    .card-rose { background: linear-gradient(160deg, rgba(104, 46, 86, 0.92), rgba(56, 28, 60, 0.96)); border-color: rgba(255, 132, 192, 0.6); }
-    .card-gold { background: linear-gradient(155deg, #5d4019 0%, #372512 100%); border-color: rgba(255, 217, 116, 0.72); box-shadow: 0 12px 30px rgba(96, 62, 10, 0.32), inset 0 1.5px 0 rgba(255,244,196,0.28); }
-    .card-lilac { background: linear-gradient(160deg, rgba(84, 54, 130, 0.92), rgba(46, 29, 78, 0.96)); border-color: rgba(200, 175, 255, 0.58); }
-    .card-sage { background: linear-gradient(160deg, rgba(38, 92, 74, 0.92), rgba(26, 56, 49, 0.96)); border-color: rgba(123, 224, 180, 0.58); }
-    .card-peach { background: linear-gradient(160deg, rgba(114, 60, 48, 0.92), rgba(62, 33, 38, 0.96)); border-color: rgba(255, 174, 143, 0.58); }
-    .card-blue { background: linear-gradient(160deg, rgba(44, 68, 122, 0.92), rgba(29, 41, 78, 0.96)); border-color: rgba(142, 197, 255, 0.58); }
+    .card-click:hover { border-color: rgba(255, 188, 226, 0.56); box-shadow: 0 22px 48px rgba(8, 3, 20, 0.56), inset 0 1.5px 0 rgba(255, 255, 255, 0.30); }
+    .card-click:active { transform: scale(0.985) !important; }
+    .card-rose { background: linear-gradient(155deg, rgba(104, 40, 84, 0.76), rgba(48, 22, 54, 0.84)); border-color: rgba(255, 144, 202, 0.52); }
+    .card-gold { background: linear-gradient(155deg, rgba(98, 66, 22, 0.78), rgba(48, 30, 14, 0.86)); border-color: rgba(255, 217, 116, 0.64); box-shadow: 0 18px 40px rgba(80, 48, 6, 0.36), inset 0 1.5px 0 rgba(255,244,196,0.28); }
+    .card-lilac { background: linear-gradient(155deg, rgba(78, 48, 128, 0.74), rgba(38, 24, 68, 0.84)); border-color: rgba(200, 175, 255, 0.50); }
+    .card-sage { background: linear-gradient(155deg, rgba(34, 88, 70, 0.76), rgba(20, 48, 42, 0.84)); border-color: rgba(123, 224, 180, 0.50); }
+    .card-peach { background: linear-gradient(155deg, rgba(108, 54, 42, 0.76), rgba(54, 26, 32, 0.84)); border-color: rgba(255, 174, 143, 0.50); }
+    .card-blue { background: linear-gradient(155deg, rgba(38, 62, 116, 0.76), rgba(22, 34, 68, 0.84)); border-color: rgba(142, 197, 255, 0.50); }
+
+    /* ---- Hero Glass Stage & Bento Numbered Cards ---- */
+    .hero-glass-stage {
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      padding: 24px 22px 20px;
+      background: linear-gradient(155deg, rgba(78, 50, 116, 0.66) 0%, rgba(34, 20, 56, 0.82) 100%);
+      backdrop-filter: blur(26px) saturate(145%);
+      -webkit-backdrop-filter: blur(26px) saturate(145%);
+      border: 1.5px solid rgba(255, 214, 238, 0.28);
+      box-shadow:
+        0 26px 60px rgba(8, 2, 20, 0.55),
+        inset 0 2px 0 rgba(255, 255, 255, 0.26),
+        inset 0 -1px 0 rgba(255, 136, 198, 0.16);
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rose-bright);
+    }
+    .hero-headline {
+      font-family: var(--font-head);
+      font-size: clamp(28px, 4.6vw, 40px);
+      font-weight: 700;
+      line-height: 1.08;
+      margin-top: 8px;
+      background: linear-gradient(180deg, #ffffff 18%, #f8c6e4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-subcopy {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 15px;
+      max-width: 560px;
+      margin: 10px 0 18px;
+    }
+    .hero-footer-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      flex-wrap: wrap;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
+    @media (min-width: 820px) {
+      .bento-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .bento-card {
+      position: relative;
+      overflow: hidden;
+      text-align: left;
+      border-radius: 26px;
+      padding: 16px 16px 15px;
+      min-height: 148px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(160deg, rgba(64, 42, 96, 0.68) 0%, rgba(28, 17, 46, 0.84) 100%);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1.5px solid rgba(235, 218, 255, 0.22);
+      box-shadow: 0 16px 34px rgba(8, 2, 18, 0.45), inset 0 1.5px 0 rgba(255, 255, 255, 0.22);
+    }
+    .bento-card:hover { border-color: rgba(255, 174, 218, 0.56); }
+    .bento-card:active { transform: scale(0.975) !important; }
+    .bento-num {
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: rgba(240, 224, 250, 0.58);
+    }
+    .bento-title {
+      font-family: var(--font-head);
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+    }
+    .bento-sub {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(235, 218, 255, 0.68);
+      margin-top: 2px;
+    }
 
     /* ---- Stat 3D Cards ---- */
     .stat-card {
       position: relative; overflow: hidden;
       border-radius: 22px; padding: 16px 14px;
       display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
-      box-shadow: 0 6px 0 rgba(12, 4, 24, 0.55), 0 14px 26px rgba(10, 4, 22, 0.32), inset 0 1.5px 0 rgba(255,255,255,0.22);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 12px 26px rgba(10, 4, 22, 0.36), inset 0 1.5px 0 rgba(255,255,255,0.24);
       transition: transform 0.22s var(--spring);
     }
     .stat-card:hover { transform: translateY(-3px); }
@@ -463,7 +611,7 @@
       border-radius: 22px; padding: 15px 14px;
       display: flex; flex-direction: column; gap: 9px;
       border: 1.6px solid rgba(255,255,255,0.22);
-      box-shadow: 0 5px 0 rgba(14, 6, 26, 0.6), 0 12px 22px rgba(10, 4, 22, 0.28), inset 0 1.5px 0 rgba(255,255,255,0.24);
+      box-shadow: 0 12px 26px rgba(10, 4, 22, 0.34), inset 0 1.5px 0 rgba(255,255,255,0.24);
       transition: transform 0.22s var(--spring), box-shadow 0.16s ease, border-color 0.2s ease;
     }
     .tile-3d::after {
@@ -471,10 +619,10 @@
       background: linear-gradient(90deg, transparent, rgba(255,255,255,0.16), transparent);
       transform: translateX(-160%) skewX(-18deg); pointer-events: none;
     }
-    .tile-3d:hover { transform: translateY(-4px) scale(1.02); border-color: rgba(255,255,255,0.44); }
+    .tile-3d:hover { border-color: rgba(255,255,255,0.48); }
     .tile-3d:hover::after { animation: shimmerSweep 0.95s ease; }
     .tile-3d:hover .medallion { transform: scale(1.12) rotate(-4deg); }
-    .tile-3d:active { transform: translateY(3px) scale(0.97); box-shadow: 0 2px 0 rgba(14, 6, 26, 0.6); }
+    .tile-3d:active { transform: scale(0.97) !important; }
     .tile-title { font-family: var(--font-ui); font-weight: 800; font-size: 15px; line-height: 1.15; color: #fff; }
     .tile-sub { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.72); }
 
@@ -484,15 +632,15 @@
     .subject-card {
       position: relative; overflow: hidden; border-radius: 20px; padding: 13px 13px;
       display: flex; align-items: center; gap: 10px; text-align: left;
-      border: 1.6px solid rgba(255,255,255,0.2);
-      box-shadow: 0 5px 0 rgba(14, 6, 26, 0.55), inset 0 1.5px 0 rgba(255,255,255,0.26);
+      border: 1.6px solid rgba(255,255,255,0.22);
+      box-shadow: 0 10px 24px rgba(10, 4, 22, 0.34), inset 0 1.5px 0 rgba(255,255,255,0.26);
       transition: transform 0.22s var(--spring), box-shadow 0.16s ease, border-color 0.2s ease;
     }
-    .subject-card:hover { transform: translateY(-3px) scale(1.02); }
-    .subject-card:active { transform: translateY(3px) scale(0.97); box-shadow: 0 2px 0 rgba(14, 6, 26, 0.55); }
+    .subject-card:hover { border-color: rgba(255,255,255,0.48); }
+    .subject-card:active { transform: scale(0.97) !important; }
     .subject-card.selected {
       border-color: #fff;
-      box-shadow: 0 0 0 2.5px rgba(255,255,255,0.45), 0 6px 0 rgba(14, 6, 26, 0.55), 0 14px 26px rgba(123, 224, 180, 0.26);
+      box-shadow: 0 0 0 2.5px rgba(255,255,255,0.45), 0 14px 28px rgba(123, 224, 180, 0.28);
     }
 
     /* ---- Glossy 3D Buttons ---- */
@@ -681,31 +829,89 @@
       box-shadow: 0 12px 28px rgba(80, 52, 8, 0.28), inset 0 1.5px 0 rgba(255,240,185,0.26);
     }
 
-    /* ---- Sleek Floating Ask Riya Pill ---- */
-    .riya-fab {
-      position: fixed; right: 18px; bottom: 88px; z-index: 80; overflow: hidden;
-      display: inline-flex; align-items: center; gap: 9px;
-      padding: 9px 18px 9px 10px; border-radius: 999px; min-height: 50px;
-      background: linear-gradient(135deg, #2c194a 0%, #4e2a84 55%, #6e2d74 100%);
-      color: #fff; font-family: var(--font-ui); font-weight: 800; font-size: 14.5px; letter-spacing: 0.01em;
-      border: 1.8px solid rgba(214, 186, 255, 0.72);
-      animation: fabFloat 3.6s ease-in-out infinite;
+    /* ---- Header Ask Riya Pill & Floating Lo-Fi Focus Bar ---- */
+    .riya-header-chip {
+      position: relative; overflow: hidden;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px 6px 7px; border-radius: 999px; min-height: 44px;
+      background: linear-gradient(135deg, rgba(83, 51, 153, 0.88), rgba(51, 31, 99, 0.92));
+      color: #fff; font-family: var(--font-ui); font-weight: 800; font-size: 13.5px;
+      border: 1.5px solid rgba(208, 180, 255, 0.65);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 20px rgba(12, 4, 30, 0.38), inset 0 1px 0 rgba(255,255,255,0.24);
       transition: transform 0.2s var(--spring), border-color 0.2s ease;
     }
-    .riya-fab::after {
+    .riya-header-chip::after {
       content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 42%;
       background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
       animation: shimmerSweep 4.2s ease-in-out infinite; pointer-events: none;
     }
-    .riya-fab:hover { border-color: #ffd974; transform: scale(1.06) translateY(-3px); }
-    .riya-fab:active { transform: scale(0.95); }
+    .riya-header-chip:hover { border-color: #ffd974; transform: translateY(-2px) scale(1.03); }
+    .riya-header-chip:active { transform: scale(0.96); }
     .riya-fab-orb {
-      width: 30px; height: 30px; border-radius: 50%;
+      width: 28px; height: 28px; border-radius: 50%;
       display: inline-flex; align-items: center; justify-content: center;
       background: linear-gradient(180deg, #ffe28c, #e5a324); color: #362004;
       box-shadow: 0 0 12px rgba(255, 217, 116, 0.65);
     }
-    @media (min-width: 881px) { .riya-fab { bottom: 26px; right: 26px; } }
+
+    .lofi-pill {
+      position: fixed; left: 16px; bottom: 86px; z-index: 82;
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 8px 14px 8px 10px; border-radius: 999px; min-height: 44px;
+      background: linear-gradient(180deg, rgba(44, 28, 68, 0.88), rgba(22, 13, 38, 0.94));
+      border: 1.4px solid rgba(212, 188, 255, 0.32);
+      backdrop-filter: blur(18px);
+      color: var(--text-muted); font-family: var(--font-ui); font-weight: 700; font-size: 13px;
+      box-shadow: 0 12px 28px rgba(6, 2, 16, 0.48), inset 0 1px 0 rgba(255,255,255,0.16);
+      transition: transform 0.2s var(--spring), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .lofi-pill:hover { transform: translateY(-2px); border-color: var(--sage); color: #fff; }
+    .lofi-pill.playing {
+      border-color: rgba(123, 224, 180, 0.78);
+      color: #eafff5;
+      box-shadow: 0 0 22px rgba(123, 224, 180, 0.32), 0 12px 28px rgba(6, 2, 16, 0.5);
+    }
+    .lofi-dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: #80709e;
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .lofi-pill.playing .lofi-dot {
+      background: #7be0b4;
+      box-shadow: 0 0 10px #7be0b4;
+      animation: haloBreath 1.8s ease-in-out infinite;
+    }
+    @media (min-width: 881px) { .lofi-pill { left: 280px; bottom: 24px; } }
+
+    /* ---- 3D Cutscene & Portal Warp Stage ---- */
+    #portal-cutscene-hud {
+      position: fixed; inset: 0; z-index: 1450; pointer-events: none;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity 0.22s ease;
+    }
+    #portal-cutscene-hud.active { opacity: 1; }
+    .portal-ring-3d {
+      width: min(360px, 80vw); height: min(360px, 80vw); border-radius: 50%;
+      border: 3px solid rgba(255, 198, 228, 0.72);
+      box-shadow: 0 0 70px rgba(255, 119, 183, 0.52), inset 0 0 60px rgba(200, 175, 255, 0.38);
+      display: flex; align-items: center; justify-content: center;
+      transform: scale(0.45);
+      transition: transform 0.52s cubic-bezier(.16, 1, .3, 1);
+      background: radial-gradient(circle, rgba(255, 220, 240, 0.16), transparent 66%);
+      backdrop-filter: blur(6px);
+    }
+    #portal-cutscene-hud.active .portal-ring-3d { transform: scale(1.25); }
+    .portal-label {
+      font-family: var(--font-head); font-size: 20px; font-weight: 700; color: #fff;
+      padding: 8px 18px; border-radius: 999px;
+      background: rgba(24, 14, 42, 0.72);
+      border: 1.5px solid rgba(255, 255, 255, 0.34);
+      letter-spacing: 0.04em;
+    }
+    #cutscene-3d-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0;
+    }
 
     .avatar { border-radius: 50%; object-fit: cover; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-head); font-weight: 700; background: linear-gradient(135deg, #ff88be, #b492ff); color: #241336; flex-shrink: 0; box-shadow: 0 6px 16px rgba(0,0,0,0.28); }
     .toggle-switch {
@@ -744,6 +950,7 @@
 <body>
   <canvas id="ambient-canvas"></canvas>
   <canvas id="fx-canvas"></canvas>
+  <div id="portal-cutscene-hud"><div class="portal-ring-3d"><span class="portal-label" id="portal-cutscene-label">RoseVerse</span></div></div>
   <div id="toast" role="status" aria-live="polite"></div>
   <div id="app-root"></div>
 
@@ -861,6 +1068,7 @@
         authMode: 'welcome',
         showPw: false,
         tab: 'home',
+        profileTab: 'overview',
         activeGroupId: 'class_7_rose_main',
         mobileChatInConvo: false,
         memoryCat: 'All',
@@ -870,7 +1078,11 @@
         showAttachDock: false,
         quizIdx: 0, quizScore: 0, quizDone: false, quizPicked: null,
         modal: null,
-        riyaOpen: false
+        riyaOpen: false,
+        lofiPlaying: false,
+        portalBoost: 0,
+        bdayTheme: 'cosmic',
+        bdayCustomWish: ''
       };
 
       function loadState() {
@@ -976,9 +1188,83 @@
         pageFlip() { if (!this.ok('ui')) return; tone(420, 250, 0.1, this.v('ui') * 0.7, 'triangle'); },
         whisper() { if (!this.ok('ui')) return; const v = this.v('ui'); tone(480, 720, 0.08, v * 0.55, 'sine', 0); tone(640, 440, 0.12, v * 0.45, 'sine', 0.07); },
         secretBloom() { if (!this.ok('celeb')) return; const v = this.v('celeb'); [587, 740, 880, 1175].forEach((f, i) => tone(f, f * 1.04, 0.3, v * 0.75, 'sine', i * 0.08)); },
+        portalWarp() { if (!this.ok('ui')) return; const v = this.v('ui'); tone(220, 620, 0.24, v * 0.55, 'sine', 0); tone(440, 880, 0.26, v * 0.45, 'triangle', 0.05); },
+        crystalChime() { if (!this.ok('ui')) return; const v = this.v('ui'); tone(740, 1108, 0.14, v * 0.42, 'sine', 0); },
+        bdaySong() {
+          if (!this.ok('celeb')) return;
+          const v = this.v('celeb') * 0.85;
+          const notes = [
+            [261.6, 0], [261.6, 0.26], [293.7, 0.52], [261.6, 0.92], [349.2, 1.32], [329.6, 1.72],
+            [261.6, 2.3], [261.6, 2.56], [293.7, 2.82], [261.6, 3.22], [392.0, 3.62], [349.2, 4.02]
+          ];
+          notes.forEach(([f, d]) => tone(f, f, 0.28, v, 'triangle', d));
+        },
         chime() { if (!this.ok('notif')) return; const v = this.v('notif'); tone(660, 660, 0.18, v, 'sine', 0); tone(880, 880, 0.25, v * 0.9, 'sine', 0.12); },
         celebrate() { if (!this.ok('celeb')) return; const v = this.v('celeb'); [523, 659, 784, 1046].forEach((f, i) => tone(f, f, 0.24, v, 'triangle', i * 0.09)); },
         error() { if (!this.ok('ui')) return; tone(280, 200, 0.16, this.v('ui') * 0.7, 'triangle'); }
+      };
+
+      /* ---- Lo-Fi Focus Ambient Chord Synthesizer ---- */
+      const lofiPlayer = {
+        timer: null,
+        step: 0,
+        lastBeatAt: 0,
+        chords: [
+          [261.63, 329.63, 392.0, 493.88, 587.33],
+          [220.0, 261.63, 329.63, 392.0, 493.88],
+          [174.61, 220.0, 261.63, 329.63, 392.0],
+          [196.0, 246.94, 293.66, 329.63, 440.0]
+        ],
+        playChord() {
+          if (!ui.lofiPlaying) return;
+          const ctx = getAudio(); if (!ctx) return;
+          this.lastBeatAt = performance.now();
+          const notes = this.chords[this.step % this.chords.length];
+          this.step++;
+          try {
+            const t0 = ctx.currentTime;
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(760, t0);
+            filter.connect(ctx.destination);
+            notes.forEach((freq, idx) => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = idx === 0 ? 'triangle' : 'sine';
+              osc.frequency.setValueAtTime(freq, t0 + idx * 0.06);
+              g.gain.setValueAtTime(0.0001, t0 + idx * 0.06);
+              g.gain.linearRampToValueAtTime(idx === 0 ? 0.045 : 0.024, t0 + idx * 0.06 + 0.25);
+              g.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.45);
+              osc.connect(g); g.connect(filter);
+              osc.start(t0 + idx * 0.06);
+              osc.stop(t0 + 2.55);
+            });
+          } catch (e) {}
+        },
+        toggle() {
+          ui.lofiPlaying = !ui.lofiPlaying;
+          if (ui.lofiPlaying) {
+            this.playChord();
+            clearInterval(this.timer);
+            this.timer = setInterval(() => this.playChord(), 2500);
+            toast('Lo-Fi Focus Mode on');
+          } else {
+            clearInterval(this.timer);
+            this.timer = null;
+            toast('Lo-Fi Focus paused');
+          }
+          const pill = document.getElementById('lofi-pill-btn');
+          if (pill) {
+            pill.classList.toggle('playing', ui.lofiPlaying);
+            const lbl = pill.querySelector('.lofi-state');
+            if (lbl) lbl.textContent = ui.lofiPlaying ? 'Playing' : 'Lo-Fi Focus';
+          }
+        },
+        beatPulse() {
+          if (!ui.lofiPlaying) return 0;
+          const dt = (performance.now() - this.lastBeatAt) / 2500;
+          return Math.max(0, 1 - dt) * 0.45;
+        }
       };
 
       /* Voice pronunciation: RIA -> "Riya" */
@@ -1063,9 +1349,212 @@
           </span>`;
       }
 
-      /* ---- Ambient Falling Petals & Stars ---- */
+      /* ---- Interactive Three.js 3D Cosmos + 2D Graceful Fallback ---- */
+      let pointerParallax = { x: 0, y: 0, tx: 0, ty: 0 };
+      window.addEventListener('pointermove', (e) => {
+        pointerParallax.tx = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+        pointerParallax.ty = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+      }, { passive: true });
+
+      let portalHudTimer = null;
+      function triggerPortalWarp(label) {
+        if (state.prefs.reducedMotion) return;
+        ui.portalBoost = 1.0;
+        sfx.portalWarp();
+        const hud = document.getElementById('portal-cutscene-hud');
+        const lbl = document.getElementById('portal-cutscene-label');
+        if (lbl) lbl.textContent = label || 'RoseVerse';
+        if (hud) {
+          hud.classList.add('active');
+          clearTimeout(portalHudTimer);
+          portalHudTimer = setTimeout(() => hud.classList.remove('active'), 520);
+        }
+      }
+
+      const TAB_3D_PALETTES = {
+        home: 0xff88be,
+        chat: 0xff77b7,
+        spotlight: 0xffd87a,
+        memories: 0xff9ec4,
+        study: 0x7be0b4,
+        reports: 0x8ec5ff,
+        fun: 0xc8afff,
+        events: 0xffae8f,
+        roster: 0xb5c7ff,
+        profile: 0xff88be
+      };
+
       function initAmbientCanvas() {
         const c = document.getElementById('ambient-canvas'); if (!c) return;
+        if (typeof THREE !== 'undefined') {
+          try {
+            const renderer = new THREE.WebGLRenderer({ canvas: c, alpha: true, antialias: true, powerPreference: 'high-performance' });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            renderer.setSize(window.innerWidth, window.innerHeight);
+
+            const scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x1b0f2c, 0.018);
+
+            const camera = new THREE.PerspectiveCamera(56, window.innerWidth / Math.max(1, window.innerHeight), 0.1, 180);
+            camera.position.set(0, 0, 26);
+
+            scene.add(new THREE.AmbientLight(0xd9b8ff, 0.85));
+            const keyLight = new THREE.PointLight(0xff88be, 2.8, 90);
+            keyLight.position.set(12, 10, 18);
+            scene.add(keyLight);
+            const rimLight = new THREE.PointLight(0xffd87a, 2.0, 90);
+            rimLight.position.set(-14, -8, 12);
+            scene.add(rimLight);
+
+            const starCount = 650;
+            const starPos = new Float32Array(starCount * 3);
+            const starCols = new Float32Array(starCount * 3);
+            const starPalette = [new THREE.Color('#fff5fb'), new THREE.Color('#ff9ec4'), new THREE.Color('#cbb2ff'), new THREE.Color('#ffd87a'), new THREE.Color('#8fd9b6')];
+            for (let i = 0; i < starCount; i++) {
+              starPos[i * 3] = (Math.random() - 0.5) * 90;
+              starPos[i * 3 + 1] = (Math.random() - 0.5) * 65;
+              starPos[i * 3 + 2] = (Math.random() - 0.5) * 80 - 15;
+              const col = starPalette[i % starPalette.length];
+              starCols[i * 3] = col.r; starCols[i * 3 + 1] = col.g; starCols[i * 3 + 2] = col.b;
+            }
+            const starGeo = new THREE.BufferGeometry();
+            starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+            starGeo.setAttribute('color', new THREE.BufferAttribute(starCols, 3));
+            const starMat = new THREE.PointsMaterial({ size: 0.34, vertexColors: true, transparent: true, opacity: 0.86, blending: THREE.AdditiveBlending });
+            const starField = new THREE.Points(starGeo, starMat);
+            scene.add(starField);
+
+            const rings = [];
+            [
+              { r: 9.2, t: 0.09, col: 0xff88be, op: 0.30, rx: 1.08, ry: 0.42 },
+              { r: 12.6, t: 0.07, col: 0xcbb2ff, op: 0.22, rx: -0.78, ry: 0.65 },
+              { r: 15.8, t: 0.06, col: 0xffd87a, op: 0.18, rx: 0.45, ry: -0.82 }
+            ].forEach(cfg => {
+              const mesh = new THREE.Mesh(
+                new THREE.TorusGeometry(cfg.r, cfg.t, 14, 96),
+                new THREE.MeshBasicMaterial({ color: cfg.col, transparent: true, opacity: cfg.op, blending: THREE.AdditiveBlending })
+              );
+              mesh.rotation.set(cfg.rx, cfg.ry, 0);
+              scene.add(mesh);
+              rings.push(mesh);
+            });
+
+            const crystals = [];
+            const crystalGeos = [new THREE.IcosahedronGeometry(1, 0), new THREE.OctahedronGeometry(1, 0)];
+            const crystalCols = [0xff88be, 0xcbb2ff, 0xffd87a, 0x8fd9b6];
+            for (let i = 0; i < 16; i++) {
+              const col = crystalCols[i % crystalCols.length];
+              const g = crystalGeos[i % crystalGeos.length];
+              const mat = new THREE.MeshStandardMaterial({
+                color: col, emissive: col, emissiveIntensity: 0.28,
+                roughness: 0.22, metalness: 0.35, transparent: true, opacity: 0.52
+              });
+              const mesh = new THREE.Mesh(g, mat);
+              const wire = new THREE.LineSegments(
+                new THREE.WireframeGeometry(g),
+                new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.24 })
+              );
+              mesh.add(wire);
+              const sc = 0.55 + Math.random() * 0.9;
+              mesh.scale.setScalar(sc);
+              mesh.position.set((Math.random() - 0.5) * 34, (Math.random() - 0.5) * 22, -6 - Math.random() * 20);
+              mesh.userData = {
+                baseY: mesh.position.y,
+                phase: Math.random() * 6.28,
+                rx: (Math.random() - 0.5) * 0.012,
+                ry: (Math.random() - 0.5) * 0.015,
+                baseScale: sc
+              };
+              scene.add(mesh);
+              crystals.push(mesh);
+            }
+
+            const petals = [];
+            const petalGeo = new THREE.CircleGeometry(0.42, 10);
+            for (let i = 0; i < 24; i++) {
+              const p = new THREE.Mesh(
+                petalGeo,
+                new THREE.MeshBasicMaterial({ color: i % 2 ? 0xff9ec4 : 0xffcfe4, side: THREE.DoubleSide, transparent: true, opacity: 0.36 })
+              );
+              p.scale.set(1, 0.62, 1);
+              p.position.set((Math.random() - 0.5) * 32, (Math.random() - 0.5) * 24, (Math.random() - 0.5) * 14);
+              p.userData = { vy: 0.02 + Math.random() * 0.03, vx: (Math.random() - 0.5) * 0.012, vr: (Math.random() - 0.5) * 0.025, ph: Math.random() * 6.28 };
+              scene.add(p);
+              petals.push(p);
+            }
+
+            window.addEventListener('resize', () => {
+              camera.aspect = window.innerWidth / Math.max(1, window.innerHeight);
+              camera.updateProjectionMatrix();
+              renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            const targetColor = new THREE.Color(0xff88be);
+            let t = 0;
+            function loop3D() {
+              const calm = state.prefs.reducedMotion;
+              t += calm ? 0.002 : 0.016;
+              ui.portalBoost *= 0.91;
+              if (ui.portalBoost < 0.005) ui.portalBoost = 0;
+
+              pointerParallax.x += (pointerParallax.tx - pointerParallax.x) * 0.06;
+              pointerParallax.y += (pointerParallax.ty - pointerParallax.y) * 0.06;
+
+              const scrollNorm = (window.scrollY || 0) * 0.003;
+              const beat = lofiPlayer.beatPulse();
+
+              targetColor.setHex(TAB_3D_PALETTES[ui.tab] || 0xff88be);
+              keyLight.color.lerp(targetColor, 0.06);
+              keyLight.intensity = 2.6 + beat * 1.4 + ui.portalBoost * 2.5;
+
+              camera.position.x = pointerParallax.x * 2.2;
+              camera.position.y = -pointerParallax.y * 1.4 - scrollNorm;
+              camera.fov = 56 + ui.portalBoost * 16;
+              camera.updateProjectionMatrix();
+              camera.lookAt(0, -scrollNorm * 0.5, -4);
+
+              const posAttr = starGeo.getAttribute('position');
+              const speedZ = calm ? 0.01 : (0.045 + ui.portalBoost * 1.45);
+              for (let i = 0; i < starCount; i++) {
+                let z = posAttr.getZ(i) + speedZ;
+                if (z > 24) z = -55;
+                posAttr.setZ(i, z);
+              }
+              posAttr.needsUpdate = true;
+              starField.rotation.z = t * 0.02;
+
+              rings.forEach((r, idx) => {
+                r.rotation.z += (calm ? 0.0006 : 0.0028) * (idx % 2 === 0 ? 1 : -1) * (1 + ui.portalBoost * 5);
+                r.rotation.x += calm ? 0 : 0.0009 * (idx + 1);
+                r.scale.setScalar(1 + beat * 0.06 + ui.portalBoost * 0.25);
+              });
+
+              crystals.forEach(cr => {
+                const u = cr.userData;
+                cr.rotation.x += u.rx * (calm ? 0.2 : 1 + ui.portalBoost * 4);
+                cr.rotation.y += u.ry * (calm ? 0.2 : 1 + ui.portalBoost * 4);
+                cr.position.y = u.baseY + Math.sin(t + u.phase) * (calm ? 0.15 : 0.65);
+                cr.scale.setScalar(u.baseScale * (1 + beat * 0.14));
+              });
+
+              if (!calm) {
+                petals.forEach(p => {
+                  const u = p.userData;
+                  p.position.y -= u.vy * (1 + ui.portalBoost * 3);
+                  p.position.x += u.vx + Math.sin(t + u.ph) * 0.012;
+                  p.rotation.x += u.vr; p.rotation.z += u.vr * 0.8;
+                  if (p.position.y < -14) { p.position.y = 14; p.position.x = (Math.random() - 0.5) * 32; }
+                });
+              }
+
+              renderer.render(scene, camera);
+              requestAnimationFrame(loop3D);
+            }
+            requestAnimationFrame(loop3D);
+            return;
+          } catch (err) {}
+        }
+
         const ctx = c.getContext('2d');
         const stars = Array.from({ length: 52 }, () => ({ x: Math.random(), y: Math.random(), r: 0.9 + Math.random() * 1.9, p: Math.random() * 6.28, s: 0.5 + Math.random() * 1.2 }));
         const petals = Array.from({ length: 14 }, () => ({ x: Math.random(), y: Math.random(), sz: 6 + Math.random() * 7, vy: 0.00034 + Math.random() * 0.00045, vx: (Math.random() - 0.5) * 0.00022, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.016, col: Math.random() > 0.5 ? '#ff9ec4' : '#ffc2db' }));
@@ -1102,6 +1591,132 @@
           requestAnimationFrame(loop);
         }
         requestAnimationFrame(loop);
+      }
+
+      /* ---- Three.js 3D Garden Door Cutscene Stage ---- */
+      let cutscene3dRaf = null, cutscene3dRenderer = null;
+      function mountCutscene3D() {
+        cancelAnimationFrame(cutscene3dRaf);
+        if (cutscene3dRenderer) { try { cutscene3dRenderer.dispose(); } catch (e) {} cutscene3dRenderer = null; }
+        const c = document.getElementById('cutscene-3d-canvas');
+        if (!c || typeof THREE === 'undefined') return;
+        try {
+          const rect = c.getBoundingClientRect();
+          const w = Math.max(240, rect.width || 360), h = Math.max(220, rect.height || 300);
+          const renderer = new THREE.WebGLRenderer({ canvas: c, alpha: true, antialias: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(w, h, false);
+          cutscene3dRenderer = renderer;
+
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(50, w / h, 0.1, 80);
+          camera.position.set(0, 0.2, 11);
+
+          scene.add(new THREE.AmbientLight(0xffe6f4, 0.95));
+          const sunLight = new THREE.PointLight(0xffd87a, 3.2, 40);
+          sunLight.position.set(0, 1.5, 4);
+          scene.add(sunLight);
+
+          const haloRing = new THREE.Mesh(
+            new THREE.TorusGeometry(2.6, 0.11, 14, 72),
+            new THREE.MeshBasicMaterial({ color: 0xffd87a, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending })
+          );
+          haloRing.position.z = -1.5;
+          scene.add(haloRing);
+
+          const innerRing = new THREE.Mesh(
+            new THREE.TorusGeometry(1.9, 0.07, 12, 64),
+            new THREE.MeshBasicMaterial({ color: 0xff94cc, transparent: true, opacity: 0.65, blending: THREE.AdditiveBlending })
+          );
+          innerRing.position.z = -1.2;
+          scene.add(innerRing);
+
+          const gems = [];
+          const gemGeo = new THREE.OctahedronGeometry(0.32, 0);
+          for (let i = 0; i < 12; i++) {
+            const ang = (i / 12) * Math.PI * 2;
+            const g = new THREE.Mesh(
+              gemGeo,
+              new THREE.MeshStandardMaterial({ color: i % 2 ? 0xff88be : 0xffd87a, emissive: i % 2 ? 0xff88be : 0xffd87a, emissiveIntensity: 0.35, roughness: 0.2, metalness: 0.4 })
+            );
+            g.position.set(Math.cos(ang) * 3.4, Math.sin(ang) * 2.4, (Math.random() - 0.5) * 2.5);
+            g.userData = { ang, radX: 3.2 + (i % 3) * 0.45, radY: 2.2 + (i % 2) * 0.45, ph: i * 0.7 };
+            scene.add(g);
+            gems.push(g);
+          }
+
+          let t = 0;
+          function tick3D() {
+            const canvasNow = document.getElementById('cutscene-3d-canvas');
+            if (!canvasNow) return;
+            t += state.prefs.reducedMotion ? 0.004 : 0.02;
+            const targetZ = ui.cutsceneOpen ? (9.2 - ui.cutsceneStep * 0.7) : 11.4;
+            camera.position.z += (targetZ - camera.position.z) * 0.06;
+            camera.position.x = pointerParallax.x * 0.9;
+            camera.position.y = -pointerParallax.y * 0.6;
+            camera.lookAt(0, 0, -1);
+
+            haloRing.rotation.z = t * 0.6;
+            haloRing.rotation.y = Math.sin(t * 0.4) * 0.25;
+            innerRing.rotation.z = -t * 0.85;
+            innerRing.rotation.x = Math.cos(t * 0.5) * 0.22;
+            gems.forEach(g => {
+              const u = g.userData;
+              g.position.x = Math.cos(u.ang + t * 0.4) * u.radX;
+              g.position.y = Math.sin(u.ang + t * 0.4) * u.radY + Math.sin(t * 2 + u.ph) * 0.16;
+              g.rotation.x += 0.025; g.rotation.y += 0.03;
+            });
+            renderer.render(scene, camera);
+            cutscene3dRaf = requestAnimationFrame(tick3D);
+          }
+          cutscene3dRaf = requestAnimationFrame(tick3D);
+        } catch (e) {}
+      }
+
+      /* ---- Magnetic Cursor/Touch 3D Tilt & Specular Glare Controller ---- */
+      function initTactile3DTilt() {
+        function resetEl(el) {
+          if (!el) return;
+          el.classList.remove('is-tilting');
+          el.style.setProperty('--rx', '0deg');
+          el.style.setProperty('--ry', '0deg');
+          el.style.setProperty('--tz', '0px');
+          el.style.setProperty('--glare', '0');
+        }
+        function applyTilt(el, cx, cy) {
+          if (!el || state.prefs.reducedMotion) return;
+          const r = el.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          const px = Math.min(1, Math.max(0, (cx - r.left) / r.width));
+          const py = Math.min(1, Math.max(0, (cy - r.top) / r.height));
+          const rx = ((0.5 - py) * 14).toFixed(2) + 'deg';
+          const ry = ((px - 0.5) * 14).toFixed(2) + 'deg';
+          el.classList.add('is-tilting');
+          el.style.setProperty('--rx', rx);
+          el.style.setProperty('--ry', ry);
+          el.style.setProperty('--tz', '10px');
+          el.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+          el.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+          el.style.setProperty('--glare', '1');
+        }
+        document.addEventListener('pointermove', (e) => {
+          const el = e.target.closest && e.target.closest('.tilt-3d');
+          document.querySelectorAll('.tilt-3d.is-tilting').forEach(prev => { if (prev !== el) resetEl(prev); });
+          if (el) applyTilt(el, e.clientX, e.clientY);
+        }, { passive: true });
+        document.addEventListener('pointerdown', (e) => {
+          const el = e.target.closest && e.target.closest('.tilt-3d');
+          if (el) applyTilt(el, e.clientX, e.clientY);
+        }, { passive: true });
+        ['pointerup', 'pointercancel'].forEach(ev => {
+          document.addEventListener(ev, () => {
+            document.querySelectorAll('.tilt-3d.is-tilting').forEach(resetEl);
+          }, { passive: true });
+        });
+        document.addEventListener('pointerout', (e) => {
+          const el = e.target.closest && e.target.closest('.tilt-3d');
+          if (el && (!e.relatedTarget || !el.contains(e.relatedTarget))) resetEl(el);
+        }, { passive: true });
       }
 
       /* ---- VFX Bursts ---- */
@@ -1278,6 +1893,7 @@
               <button class="top-pill" data-act="skip-cutscene"><span>Skip</span>${ico('arrowRight', 15)}</button>
             </div>
             <div class="cottage-stage ${ui.cutsceneOpen ? 'open' : ''}">
+              <canvas id="cutscene-3d-canvas"></canvas>
               <div class="cottage-wall"></div>
               <div class="cottage-arch">
                 <div class="cutscene-mascot">${renderMascot(st.mood, 134, st.wink)}</div>
@@ -1332,19 +1948,19 @@
                 <div style="color:var(--text-muted);font-family:var(--font-body);font-weight:700;margin-top:4px;font-size:15px;">Our Little Universe</div>
               </div>
               <div class="role-grid stagger-1">
-                <button class="role-card student" data-act="auth-mode" data-mode="student">
+                <button class="role-card tilt-3d student" data-act="auth-mode" data-mode="student">
                   ${medallion('cap', '#fff', '#ff8dc4', '#c9387b', 60, true)}
                   <span>Continue<br/>as Student</span>
                   <span class="role-sub">Notes, Chat &amp; Fun</span>
                 </button>
-                <button class="role-card teacher" data-act="auth-mode" data-mode="teacher">
+                <button class="role-card tilt-3d teacher" data-act="auth-mode" data-mode="teacher">
                   ${medallion('book', '#fff', '#a682ff', '#5c36c2', 60, true)}
                   <span>Continue<br/>as Teacher</span>
                   <span class="role-sub">Studio &amp; Reports</span>
                 </button>
               </div>
               <div class="or-line">or</div>
-              <form id="login-form" class="login-box stagger-2">
+              <form id="login-form" class="login-box tilt-3d stagger-2">
                 <div style="text-align:center;font-family:var(--font-ui);font-weight:800;font-size:16px;color:#fff;margin-bottom:2px;">Login to your account</div>
                 <div class="input-icon-wrap">
                   <span class="in-ico">${ico('mail', 18)}</span>
@@ -1365,7 +1981,7 @@
                 <div class="col stagger-3" style="width:100%;gap:8px;">
                   <div class="muted" style="text-align:left;font-weight:700;padding-left:4px;">Quick switch saved accounts</div>
                   ${state.users.map(u => `
-                    <button class="card card-click" data-act="switch-user" data-uid="${esc(u.id)}" style="padding:11px 14px;display:flex;align-items:center;gap:12px;width:100%;text-align:left;">
+                    <button class="card card-click tilt-3d" data-act="switch-user" data-uid="${esc(u.id)}" style="padding:11px 14px;display:flex;align-items:center;gap:12px;width:100%;text-align:left;">
                       ${renderAvatar(u, 42, (FRAME_COLORS[u.avatarFrame] || FRAME_COLORS.rose).hex)}
                       <div style="flex:1;min-width:0;">
                         <div style="font-family:var(--font-ui);font-weight:800;">${esc(u.name)}</div>
@@ -1400,17 +2016,38 @@
                 </h1>
                 <div class="page-sub">${isT ? 'Manage Class 7 – Rose, celebrate stars & approve moments' : 'Welcome back to Our Little Universe'}</div>
               </div>
-              <div class="row">
+              <div class="row-wrap">
+                <button class="riya-header-chip" data-act="open-riya">
+                  <span class="riya-fab-orb">${ico('sparkles', 15)}</span>
+                  <span>Ask Riya</span>
+                </button>
                 <button class="ico-btn" data-act="open-notifs" aria-label="Notifications" style="position:relative;">
                   ${ico('bell', 20)}
                   ${unread ? `<span style="position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;border-radius:999px;background:linear-gradient(180deg,#ff6c9e,#d42f6d);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px;border:1.5px solid #fff;">${unread}</span>` : ''}
                 </button>
-                <div class="sunburst-wrap" style="--sb-col:rgba(255,172,216,0.22);">${renderMascot(user.mascotMood || (isT ? 'bookworm' : 'happy'), 74)}</div>
+                <div class="sunburst-wrap" style="--sb-col:rgba(255,172,216,0.22);">${renderMascot(user.mascotMood || (isT ? 'bookworm' : 'happy'), 66)}</div>
               </div>
             </div>
 
+            <section class="hero-glass-stage tilt-3d mb-2 stagger-1">
+              <div class="row-between" style="flex-wrap:wrap;gap:10px;">
+                <span class="hero-kicker">${ico('sparkles', 13)}<span>CLASS 7 – ROSE • 3D INTERACTIVE UNIVERSE</span></span>
+                <button class="chip" data-act="replay-cutscene" style="min-height:36px;padding:5px 12px;font-size:12px;">${ico('door', 14)}<span>3D Intro</span></button>
+              </div>
+              <h2 class="hero-headline">${isT ? 'Classroom studio in liquid glass.' : 'Our little universe in glass.'}</h2>
+              <p class="hero-subcopy">${isT ? 'Publish announcements, award Roj Rockstars, craft monthly report cards, and moderate memories inside a living 3D cosmos.' : 'Jump into class chat & private whispers, explore study notes, seal time capsule wishes, and celebrate friends in 3D.'}</p>
+              <div class="row-wrap" style="gap:12px;">
+                <button class="btn-3d btn-shimmer ${isT ? 'btn-gold' : ''}" data-act="go-tab" data-tab="chat">${ico('chat', 17)}<span>Open Class Chat</span></button>
+                <button class="chip" data-act="modal-how-it-works"><span>How it works</span>${ico('arrowRight', 15)}</button>
+              </div>
+              <div class="hero-footer-strip">
+                <span>${esc(user.name)} • ${isT ? 'TEACHER' : 'STUDENT'}</span>
+                <span>THREE.JS 3D • LO-FI • BENTO UX</span>
+              </div>
+            </section>
+
             ${bdayTeachers.map(t => `
-              <div class="card card-gold row-between mb-2 stagger-1" style="flex-wrap:wrap;gap:14px;">
+              <div class="card card-gold tilt-3d row-between mb-2 stagger-1" style="flex-wrap:wrap;gap:14px;">
                 <div class="row" style="gap:14px;">
                   ${medallion('crown', '#3a2204', '#ffe89e', '#e5a424', 52, true)}
                   <div>
@@ -1423,7 +2060,7 @@
               </div>`).join('')}
 
             ${bdayStudents.length ? `
-              <div class="card card-rose row-between mb-2 stagger-1" style="flex-wrap:wrap;gap:14px;">
+              <div class="card card-rose tilt-3d row-between mb-2 stagger-1" style="flex-wrap:wrap;gap:14px;">
                 <div class="row" style="gap:14px;">
                   ${medallion('cake', '#fff', '#ff8cc4', '#cc387d', 52, true)}
                   <div>
@@ -1435,7 +2072,7 @@
               </div>` : ''}
 
             ${isT ? `
-              <div class="card card-lilac mb-2 col stagger-1">
+              <div class="card card-lilac tilt-3d mb-2 col stagger-1">
                 <div class="row" style="gap:12px;">
                   ${medallion('sparkles', '#fff', '#9f78ff', '#5e34c4', 44, false)}
                   <div>
@@ -1453,7 +2090,7 @@
                 </div>
               </div>
               ${(pendingSubs.length || pendingApp.length) ? `
-                <div class="card card-peach mb-2 col stagger-2">
+                <div class="card card-peach tilt-3d mb-2 col stagger-2">
                   <div class="row" style="gap:10px;">
                     ${medallion('shield', '#fff', '#ffab85', '#c8542e', 38, false)}
                     <h3 class="font-head" style="color:var(--peach);">Pending Approvals (${pendingSubs.length + pendingApp.length})</h3>
@@ -1477,44 +2114,60 @@
                 </div>` : ''}
             ` : ''}
 
-            <div class="grid-3 grid-3-keep mb-2 stagger-2">
-              <div class="stat-card card-rose">
+            <div class="bento-grid mb-2 stagger-2">
+              <button class="bento-card tilt-3d" data-act="go-tab" data-tab="chat">
+                <div class="row-between"><span class="bento-num">01</span>${medallion('chat', '#fff', '#ff8bc2', '#c9387d', 36, false)}</div>
+                <div><div class="bento-title">Class Chat</div><div class="bento-sub">WHISPERS &amp; POLLS</div></div>
+              </button>
+              <button class="bento-card tilt-3d" data-act="go-tab" data-tab="spotlight">
+                <div class="row-between"><span class="bento-num">02</span>${medallion('star', '#3a2204', '#ffe896', '#e09d1f', 36, false)}</div>
+                <div><div class="bento-title">Spotlights</div><div class="bento-sub">ROJ ROCKSTARS</div></div>
+              </button>
+              <button class="bento-card tilt-3d" data-act="go-tab" data-tab="study">
+                <div class="row-between"><span class="bento-num">03</span>${medallion('book', '#082419', '#82edc0', '#259e6d', 36, false)}</div>
+                <div><div class="bento-title">Study Zone</div><div class="bento-sub">${state.studyMaterials.length} NOTES SAVED</div></div>
+              </button>
+              <button class="bento-card tilt-3d" data-act="go-tab" data-tab="memories">
+                <div class="row-between"><span class="bento-num">04</span>${medallion('camera', '#fff', '#ff8bc4', '#c9387c', 36, false)}</div>
+                <div><div class="bento-title">Memories</div><div class="bento-sub">${state.memories.length} SCRAPBOOK</div></div>
+              </button>
+              <button class="bento-card tilt-3d" data-act="go-tab" data-tab="fun">
+                <div class="row-between"><span class="bento-num">05</span>${medallion('gamepad', '#fff', '#ff9c78', '#c94c2c', 36, false)}</div>
+                <div><div class="bento-title">Fun Arcade</div><div class="bento-sub">QUIZ &amp; STREAKS</div></div>
+              </button>
+              <button class="bento-card tilt-3d" data-act="open-bday-card" data-teacher="1" data-name="Dear Teacher">
+                <div class="row-between"><span class="bento-num">06</span>${medallion('crown', '#3a2204', '#ffe896', '#e09d1f', 36, false)}</div>
+                <div><div class="bento-title">Birthday Studio</div><div class="bento-sub">3D CARDS &amp; PNG</div></div>
+              </button>
+            </div>
+
+            <div class="grid-3 grid-3-keep mb-2 stagger-3">
+              <div class="stat-card card-rose tilt-3d">
                 ${medallion('megaphone', '#fff', '#ff8bc2', '#c8357c', 36, true)}
                 <div class="stat-num" style="color:var(--rose-bright);">${state.announcements.length}</div>
                 <div class="stat-label">Notices</div>
               </div>
-              <div class="stat-card card-gold">
+              <div class="stat-card card-gold tilt-3d">
                 ${medallion('star', '#3a2204', '#ffe896', '#e09d1f', 36, true)}
                 <div class="stat-num" style="color:var(--gold);">${state.rojRockstars.length}</div>
                 <div class="stat-label">Rockstars</div>
               </div>
-              <div class="stat-card card-sage">
+              <div class="stat-card card-sage tilt-3d">
                 ${medallion('camera', '#072418', '#8af0c4', '#2ea474', 36, true)}
                 <div class="stat-num" style="color:var(--sage);">${state.memories.length}</div>
                 <div class="stat-label">Memories</div>
               </div>
             </div>
 
-            <div class="card card-rose mb-2 row-between stagger-3" style="flex-wrap:wrap;gap:14px;">
-              <div class="row" style="gap:14px;">
-                ${medallion('chat', '#fff', '#ff8bc2', '#c9387d', 52, false)}
-                <div>
-                  <h3 class="font-head" style="color:#fff;">Class Chat &amp; Private Whispers</h3>
-                  <div class="muted">Groups, notes, media, polls, reactions &amp; <b style="color:var(--rose-bright);">/whisper</b></div>
-                </div>
-              </div>
-              <button class="btn-3d btn-shimmer" data-act="go-tab" data-tab="chat">${ico('chat', 17)}<span>Open Chat</span></button>
-            </div>
-
             <div class="grid-2 mb-2 stagger-3">
-              <div class="card card-gold col">
+              <div class="card card-gold tilt-3d col">
                 <div class="row-between">
                   <div class="row">${medallion('star', '#3a2204', '#ffe896', '#e09d1f', 38, true)}<h3 class="font-head" style="color:var(--gold);">Roj Rockstar</h3></div>
                   <button class="chip" data-act="go-tab" data-tab="spotlight" style="min-height:36px;padding:4px 12px;font-size:12.5px;">See All</button>
                 </div>
                 ${latestRock ? `<div><div style="font-family:var(--font-ui);font-weight:800;font-size:18px;color:#fff;">${esc(latestRock.badge)}</div><div style="color:var(--gold);font-weight:700;">${esc(latestRock.names)}</div><div class="muted mt-1">${esc(latestRock.reason)}</div></div>` : `<div class="muted">No daily star awarded yet.</div>`}
               </div>
-              <div class="card card-rose col">
+              <div class="card card-rose tilt-3d col">
                 <div class="row-between">
                   <div class="row">${medallion('sparkles', '#fff', '#ff92c8', '#c6347a', 38, true)}<h3 class="font-head" style="color:var(--rose-bright);">Rose Spotlight</h3></div>
                   <button class="chip" data-act="go-tab" data-tab="spotlight" style="min-height:36px;padding:4px 12px;font-size:12.5px;">See All</button>
@@ -1523,18 +2176,13 @@
               </div>
             </div>
 
-            <div class="grid-4 grid-tiles mb-2 stagger-4">
-              <button class="tile-3d" style="background:linear-gradient(155deg,#8d4634,#4e2629);" data-act="go-tab" data-tab="fun">${medallion('gamepad', '#fff', '#ff9c78', '#c94c2c', 44, false)}<div><div class="tile-title">Fun &amp; Quiz</div><div class="tile-sub">Play &amp; streaks</div></div></button>
-              <button class="tile-3d" style="background:linear-gradient(155deg,#78531b,#452e10);" data-act="open-bday-card" data-teacher="1" data-name="Dear Teacher">${medallion('crown', '#3a2204', '#ffe896', '#e09d1f', 44, false)}<div><div class="tile-title">Birthday Card</div><div class="tile-sub">Royal &amp; PNG</div></div></button>
-              <button class="tile-3d" style="background:linear-gradient(155deg,#2c5499,#1b3161);" data-act="go-tab" data-tab="reports">${medallion('report', '#fff', '#79bcff', '#2e6ec9', 44, false)}<div><div class="tile-title">Report Cards</div><div class="tile-sub">Monthly praise</div></div></button>
-              <button class="tile-3d" style="background:linear-gradient(155deg,#1d6b52,#134237);" data-act="go-tab" data-tab="study">${medallion('book', '#082419', '#82edc0', '#259e6d', 44, false)}<div><div class="tile-title">Study Zone</div><div class="tile-sub">Notes &amp; saves</div></div></button>
-              <button class="tile-3d" style="background:linear-gradient(155deg,#523196,#2f1d5c);" data-act="go-tab" data-tab="events">${medallion('hourglass', '#fff', '#b592ff', '#6a3ed4', 44, false)}<div><div class="tile-title">Time Capsule</div><div class="tile-sub">Future letters</div></div></button>
-              <button class="tile-3d" style="background:linear-gradient(155deg,#8c2e60,#4d1b3c);" data-act="go-tab" data-tab="memories">${medallion('camera', '#fff', '#ff8bc4', '#c9387c', 44, false)}<div><div class="tile-title">Memories</div><div class="tile-sub">Scrapbook</div></div></button>
-              <button class="tile-3d" style="background:linear-gradient(155deg,#78452a,#47251c);" data-act="modal-appreciation">${medallion('heartFill', '#fff', '#ff9ab0', '#d13d6c', 44, false)}<div><div class="tile-title">Appreciate</div><div class="tile-sub">Send kindness</div></div></button>
-              <button class="tile-3d" style="background:linear-gradient(155deg,#3e236f,#261647);" data-act="open-riya">${medallion('sparkles', '#362004', '#ffe590', '#e09d1f', 44, false)}<div><div class="tile-title">Ask Riya</div><div class="tile-sub">Voice helper</div></div></button>
+            <div class="grid-3 mb-2 stagger-4">
+              <button class="tile-3d tilt-3d" style="background:linear-gradient(155deg,#2c5499,#1b3161);" data-act="go-tab" data-tab="reports">${medallion('report', '#fff', '#79bcff', '#2e6ec9', 40, false)}<div><div class="tile-title">Report Cards</div><div class="tile-sub">Monthly praise</div></div></button>
+              <button class="tile-3d tilt-3d" style="background:linear-gradient(155deg,#523196,#2f1d5c);" data-act="go-tab" data-tab="events">${medallion('hourglass', '#fff', '#b592ff', '#6a3ed4', 40, false)}<div><div class="tile-title">Time Capsule</div><div class="tile-sub">Future letters</div></div></button>
+              <button class="tile-3d tilt-3d" style="background:linear-gradient(155deg,#78452a,#47251c);" data-act="modal-appreciation">${medallion('heartFill', '#fff', '#ff9ab0', '#d13d6c', 40, false)}<div><div class="tile-title">Appreciate</div><div class="tile-sub">Send kindness</div></div></button>
             </div>
 
-            <div class="card col stagger-5">
+            <div class="card tilt-3d col stagger-5">
               <div class="row-between">
                 <div class="row">${medallion('megaphone', '#fff', '#ff8bc2', '#c8357c', 40, false)}<h3 class="font-head">Announcements</h3></div>
                 ${isT ? `<button class="btn-3d btn-sm" data-act="modal-announcement">${ico('plus', 16)}<span>New</span></button>` : ''}
@@ -1565,7 +2213,7 @@
               </div>
             </div>
             <div class="grid-2 stagger-1">
-              <div class="card card-gold col">
+              <div class="card card-gold tilt-3d col">
                 <div class="row">${medallion('star', '#3a2204', '#ffe896', '#e09d1f', 42, true)}<h3 class="font-head" style="color:var(--gold);">Daily Roj Rockstars</h3></div>
                 ${state.rojRockstars.length ? state.rojRockstars.map(r => `
                   <div class="setting-row" style="align-items:flex-start;background:rgba(0,0,0,0.22);border-color:rgba(255,217,116,0.25);">
@@ -1573,7 +2221,7 @@
                     ${isT ? `<button class="ico-btn danger" data-act="del-rock" data-id="${esc(r.id)}" aria-label="Delete">${ico('trash', 17)}</button>` : ''}
                   </div>`).join('') : emptyStage('No Daily Stars Yet', 'Award a Roj Rockstar badge to celebrate today\'s classroom hero!', 'celebrate', 'rgba(255,217,116,0.24)', isT ? `<button class="btn-3d btn-gold btn-sm" data-act="modal-rockstar">${ico('star', 15)}<span>Award Star</span></button>` : '')}
               </div>
-              <div class="card card-rose col">
+              <div class="card card-rose tilt-3d col">
                 <div class="row">${medallion('sparkles', '#fff', '#ff92c8', '#c6347a', 42, true)}<h3 class="font-head" style="color:var(--rose-bright);">Rose Spotlights</h3></div>
                 ${state.spotlights.length ? state.spotlights.map(s => `
                   <div class="setting-row" style="align-items:flex-start;">
@@ -1582,7 +2230,7 @@
                   </div>`).join('') : emptyStage('No Spotlights Yet', 'Star of the Week spotlights will shine under the golden halo here.', 'happy', 'rgba(255,148,204,0.24)', isT ? `<button class="btn-3d btn-sm" data-act="modal-spotlight">${ico('sparkles', 15)}<span>Add Spotlight</span></button>` : '')}
               </div>
             </div>
-            <div class="card card-lilac col stagger-2">
+            <div class="card card-lilac tilt-3d col stagger-2">
               <div class="row">${medallion('heartFill', '#fff', '#b592ff', '#6a3ed4', 42, true)}<h3 class="font-head" style="color:var(--lilac);">Kindness &amp; Appreciation Wall</h3></div>
               ${apps.length ? apps.map(a => `
                 <div class="setting-row" style="flex-wrap:wrap;">
@@ -1604,7 +2252,7 @@
               ${isT ? `<button class="btn-3d btn-gold btn-shimmer" data-act="modal-report">${ico('plus', 17)}<span>Create Report</span></button>` : ''}
             </div>
             ${list.length ? `<div class="grid-2 stagger-1">${list.map(r => `
-              <div class="report-sheet col">
+              <div class="report-sheet tilt-3d col">
                 <div class="row-between">
                   <div>
                     <div class="tag-pill" style="background:rgba(255,217,116,0.22);color:var(--gold);">${ico('crown', 13)}<span>${esc(r.monthLabel)}</span></div>
@@ -1754,7 +2402,7 @@
             ${list.length ? `<div class="grid-2 stagger-2">${list.map(m => {
               const liked = (m.likes || []).includes(user.id);
               const canDel = isT || m.authorUid === user.id;
-              return `<div class="card card-rose col">
+              return `<div class="card card-rose tilt-3d col">
                 ${m.media ? `<img src="${esc(m.media)}" alt="${esc(m.caption)}" style="width:100%;max-height:240px;object-fit:cover;border-radius:16px;border:1px solid rgba(255,255,255,0.16);"/>` : ''}
                 <div class="row-between"><span class="tag-pill" style="background:rgba(255,119,183,0.22);color:var(--rose-bright);">${ico(memCatIcon(m.category), 13)}<span>${esc(m.category)}</span></span><span class="muted">${fmtDate(m.at)}</span></div>
                 <div style="font-weight:700;font-size:15.5px;">${esc(m.caption)}</div>
@@ -1780,7 +2428,7 @@
                 const sm = subjMeta(s);
                 const sel = ui.studySubject === s;
                 const count = state.studyMaterials.filter(x => x.subject === s).length;
-                return `<button class="subject-card ${sel ? 'selected' : ''}" style="background:${sm.card};" data-act="study-sub" data-sub="${esc(sel ? 'All' : s)}">
+                return `<button class="subject-card tilt-3d ${sel ? 'selected' : ''}" style="background:${sm.card};" data-act="study-sub" data-sub="${esc(sel ? 'All' : s)}">
                   ${medallion(sm.icon, sm.col, sm.top, sm.bot, 40, false)}
                   <div style="min-width:0;flex:1;">
                     <div style="font-family:var(--font-ui);font-weight:800;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(s)}</div>
@@ -1793,7 +2441,7 @@
             ${list.length ? `<div class="grid-2 stagger-2">${list.map(s => {
               const saved = state.bookmarks.includes(s.id);
               const sm = subjMeta(s.subject);
-              return `<div class="card card-sage col">
+              return `<div class="card card-sage tilt-3d col">
                 <div class="row-between" style="flex-wrap:wrap;">
                   <span class="tag-pill" style="background:rgba(123,224,180,0.2);color:var(--sage);">${ico(sm.icon, 13)}<span>${esc(s.subject)}</span></span>
                   <div class="row">
@@ -1859,7 +2507,7 @@
               ${isT ? `<div class="row-wrap"><button class="chip" data-act="modal-capsule-cfg">${ico('settings', 15)}<span>Opening Date</span></button><button class="btn-3d btn-gold btn-sm" data-act="modal-event">${ico('plus', 16)}<span>Add Event</span></button></div>` : ''}
             </div>
             <div class="grid-2 stagger-1">
-              <div class="card card-gold col">
+              <div class="card card-gold tilt-3d col">
                 <div class="row-between">
                   <div class="row">${medallion('hourglass', '#3a2204', '#ffe896', '#e09d1f', 44, false)}<h3 class="font-head" style="color:var(--gold);">${esc(state.capsuleTitle)}</h3></div>
                   <span class="stat-num" style="color:var(--gold);">${daysLeft}d</span>
@@ -1870,7 +2518,7 @@
                   <div><strong>${esc(e.title)}</strong> <span class="muted">by ${esc(e.authorName)}</span><div class="muted row" style="gap:5px;margin-top:2px;">${daysLeft > 0 ? ico('lock', 13) + '<span>Sealed until ' + fmtDate(state.capsuleDate) + '</span>' : '<span>' + esc(e.message) + '</span>'}</div></div>
                 </div>`).join('')}
               </div>
-              <div class="card card-lilac col">
+              <div class="card card-lilac tilt-3d col">
                 <div class="row">${medallion('calendar', '#fff', '#a682ff', '#5e34c4', 44, false)}<h3 class="font-head" style="color:var(--lilac);">Upcoming Events</h3></div>
                 ${state.events.length ? state.events.map(ev => `<div class="setting-row"><div><div style="font-family:var(--font-ui);font-weight:800;">${esc(ev.title)}</div><div class="muted">${fmtDate(ev.date)} • ${esc(ev.category)}</div></div>${isT ? `<button class="ico-btn danger" data-act="del-event" data-id="${esc(ev.id)}" aria-label="Delete event">${ico('trash', 17)}</button>` : ''}</div>`).join('') : emptyStage('No Events Scheduled', 'Add upcoming school trips, quizzes, and celebrations here!', 'guide', 'rgba(181,146,255,0.24)', isT ? `<button class="btn-3d btn-lilac btn-sm" data-act="modal-event">${ico('plus', 15)}<span>Add Event</span></button>` : '')}
               </div>
@@ -1888,7 +2536,7 @@
             </div>
             <div class="grid-2 stagger-1">${state.users.map(u => {
               const fc = (FRAME_COLORS[u.avatarFrame] || FRAME_COLORS.rose).hex;
-              return `<div class="card row" style="border-color:${fc};">${renderAvatar(u, 54, fc)}<div style="flex:1;min-width:0;">
+              return `<div class="card tilt-3d row" style="border-color:${fc};">${renderAvatar(u, 54, fc)}<div style="flex:1;min-width:0;">
                 <div style="font-family:var(--font-ui);font-weight:800;font-size:16px;">${esc(u.name)} ${u.id === user.id ? '<span class="muted">(You)</span>' : ''}</div>
                 <div class="muted row" style="gap:5px;">${u.role === 'teacher' ? `<span class="row" style="gap:3px;color:var(--gold);">${ico('crown', 13)}<span>Teacher</span></span>` : `<span class="row" style="gap:3px;">${ico('cap', 13)}<span>Student</span></span>`}${u.statusTag ? ' • ' + esc(u.statusTag) : ''}</div>
                 ${u.bio ? `<div class="muted" style="font-size:12px;">${esc(u.bio)}</div>` : ''}
@@ -1897,7 +2545,7 @@
           </div>`;
       }
 
-      /* ---- Profile & Settings ---- */
+      /* ---- Profile & Settings (Clean Segmented Tabs) ---- */
       function renderProfile(user) {
         const fc = (FRAME_COLORS[user.avatarFrame] || FRAME_COLORS.rose).hex;
         const ac = (ACCENT_THEMES[user.profileTheme] || ACCENT_THEMES.rose).hex;
@@ -1905,92 +2553,105 @@
         const mySpot = state.spotlights.length + state.rojRockstars.length;
         const myRep = isT ? state.reports.length : state.reports.filter(r => r.shared && (r.studentUid === user.id || r.studentName.toLowerCase() === user.name.toLowerCase())).length;
         const mySaved = state.bookmarks.length;
+        const pTab = ui.profileTab || 'overview';
         return `
           <div class="view-enter col">
             <div class="page-header">
-              <div><h1 class="page-title">Profile &amp; Settings</h1><div class="page-sub">Customize your RoseVerse experience</div></div>
-              <button class="chip" data-act="replay-cutscene">${ico('door', 16)}<span>Replay Door Cutscene</span></button>
+              <div><h1 class="page-title">Profile &amp; Studio</h1><div class="page-sub">Customize your RoseVerse experience</div></div>
+              <div class="row-wrap">
+                <button class="riya-header-chip" data-act="open-riya"><span class="riya-fab-orb">${ico('sparkles', 14)}</span><span>Ask Riya</span></button>
+                <button class="chip" data-act="replay-cutscene">${ico('door', 16)}<span>3D Intro</span></button>
+              </div>
             </div>
-            <div class="card col stagger-1" style="border-color:${ac};align-items:center;text-align:center;overflow:hidden;">
-              <div class="row" style="gap:22px;padding:8px 0;">
-                ${renderAvatar(user, 96, fc)}
-                <div class="sunburst-wrap" style="--sb-col:rgba(255,172,216,0.28);padding:10px;border-radius:26px;background:rgba(255,255,255,0.08);border:2px solid ${fc};">
-                  <span class="sunburst-rays"></span>
-                  ${renderMascot(user.mascotMood || 'happy', 80)}
+
+            <div class="scroll-row stagger-1" style="margin-bottom:2px;">
+              <button class="chip ${pTab === 'overview' ? 'selected' : ''}" data-act="profile-tab" data-ptab="overview">${ico('user', 15)}<span>Overview</span></button>
+              <button class="chip ${pTab === 'customize' ? 'selected' : ''}" data-act="profile-tab" data-ptab="customize">${ico('palette', 15)}<span>Customize</span></button>
+              <button class="chip ${pTab === 'audio' ? 'selected' : ''}" data-act="profile-tab" data-ptab="audio">${ico('volume', 15)}<span>Audio &amp; Tools</span></button>
+            </div>
+
+            ${pTab === 'overview' ? `
+              <div class="card tilt-3d col stagger-1" style="border-color:${ac};align-items:center;text-align:center;overflow:hidden;">
+                <div class="row" style="gap:22px;padding:8px 0;">
+                  ${renderAvatar(user, 96, fc)}
+                  <div class="sunburst-wrap" style="--sb-col:rgba(255,172,216,0.28);padding:10px;border-radius:26px;background:rgba(255,255,255,0.08);border:2px solid ${fc};">
+                    <span class="sunburst-rays"></span>
+                    ${renderMascot(user.mascotMood || 'happy', 80)}
+                  </div>
+                </div>
+                <h2 class="font-head" style="font-size:29px;">${esc(user.name)}</h2>
+                ${user.nickname ? `<div style="color:${fc};font-family:var(--font-ui);font-weight:800;">"${esc(user.nickname)}"</div>` : ''}
+                <div class="row-wrap" style="justify-content:center;">
+                  <span class="tag-pill" style="background:${isT ? 'rgba(255,217,116,0.24)' : 'rgba(255,119,183,0.24)'};color:${isT ? 'var(--gold)' : 'var(--rose-bright)'};">${ico(isT ? 'crown' : 'cap', 13)}<span>${isT ? 'Teacher' : 'Student'}</span></span>
+                  ${user.statusTag ? `<span class="tag-pill" style="background:rgba(200,175,255,0.24);color:var(--lilac);">${ico('sparkles', 12)}<span>${esc(user.statusTag)}</span></span>` : ''}
+                </div>
+                ${user.bio ? `<p style="margin:0;color:var(--text-muted);max-width:460px;font-weight:600;">${esc(user.bio)}</p>` : ''}
+                <div class="muted">${[user.subject && 'Loves ' + user.subject, user.hobbies].filter(Boolean).join(' • ') || 'Tap Edit to add your favourite subject & hobbies'}</div>
+                ${user.dob ? `<div class="muted row" style="font-size:12px;gap:5px;">${ico('cake', 13)}<span>DOB (private to you): ${esc(user.dob)}</span></div>` : ''}
+                <div class="row-wrap" style="justify-content:center;margin-top:4px;">
+                  <label class="btn-3d btn-shimmer" style="cursor:pointer;">${ico('camera', 17)}<span>Upload Photo</span><input type="file" accept="image/*" id="avatar-file-input" hidden/></label>
+                  <button class="btn-3d btn-lilac" data-act="modal-edit-profile">${ico('edit', 17)}<span>Edit Profile</span></button>
                 </div>
               </div>
-              <h2 class="font-head" style="font-size:29px;">${esc(user.name)}</h2>
-              ${user.nickname ? `<div style="color:${fc};font-family:var(--font-ui);font-weight:800;">"${esc(user.nickname)}"</div>` : ''}
-              <div class="row-wrap" style="justify-content:center;">
-                <span class="tag-pill" style="background:${isT ? 'rgba(255,217,116,0.24)' : 'rgba(255,119,183,0.24)'};color:${isT ? 'var(--gold)' : 'var(--rose-bright)'};">${ico(isT ? 'crown' : 'cap', 13)}<span>${isT ? 'Teacher' : 'Student'}</span></span>
-                ${user.statusTag ? `<span class="tag-pill" style="background:rgba(200,175,255,0.24);color:var(--lilac);">${ico('sparkles', 12)}<span>${esc(user.statusTag)}</span></span>` : ''}
-              </div>
-              ${user.bio ? `<p style="margin:0;color:var(--text-muted);max-width:460px;font-weight:600;">${esc(user.bio)}</p>` : ''}
-              <div class="muted">${[user.subject && 'Loves ' + user.subject, user.hobbies].filter(Boolean).join(' • ') || 'Tap Edit to add your favourite subject & hobbies'}</div>
-              ${user.dob ? `<div class="muted row" style="font-size:12px;gap:5px;">${ico('cake', 13)}<span>DOB (private to you): ${esc(user.dob)}</span></div>` : ''}
-              <div class="row-wrap" style="justify-content:center;margin-top:4px;">
-                <label class="btn-3d btn-shimmer" style="cursor:pointer;">${ico('camera', 17)}<span>Upload Photo</span><input type="file" accept="image/*" id="avatar-file-input" hidden/></label>
-                <button class="btn-3d btn-lilac" data-act="modal-edit-profile">${ico('edit', 17)}<span>Edit Profile</span></button>
-              </div>
-            </div>
 
-            <div class="grid-3 grid-3-keep stagger-2">
-              <div class="stat-card card-gold">
-                ${medallion('star', '#3a2204', '#ffe896', '#e09d1f', 36, true)}
-                <div class="stat-num" style="color:var(--gold);">${mySpot}</div>
-                <div class="stat-label">Spotlights</div>
+              <div class="grid-3 grid-3-keep stagger-2">
+                <div class="stat-card card-gold tilt-3d">
+                  ${medallion('star', '#3a2204', '#ffe896', '#e09d1f', 36, true)}
+                  <div class="stat-num" style="color:var(--gold);">${mySpot}</div>
+                  <div class="stat-label">Spotlights</div>
+                </div>
+                <div class="stat-card card-blue tilt-3d">
+                  ${medallion('report', '#fff', '#79bcff', '#2e6ec9', 36, true)}
+                  <div class="stat-num" style="color:var(--sky);">${myRep}</div>
+                  <div class="stat-label">Reports</div>
+                </div>
+                <div class="stat-card card-sage tilt-3d">
+                  ${medallion('bookmarkFill', '#072418', '#8af0c4', '#2ea474', 36, true)}
+                  <div class="stat-num" style="color:var(--sage);">${mySaved}</div>
+                  <div class="stat-label">Saved</div>
+                </div>
               </div>
-              <div class="stat-card card-blue">
-                ${medallion('report', '#fff', '#79bcff', '#2e6ec9', 36, true)}
-                <div class="stat-num" style="color:var(--sky);">${myRep}</div>
-                <div class="stat-label">Reports</div>
-              </div>
-              <div class="stat-card card-sage">
-                ${medallion('bookmarkFill', '#072418', '#8af0c4', '#2ea474', 36, true)}
-                <div class="stat-num" style="color:var(--sage);">${mySaved}</div>
-                <div class="stat-label">Saved</div>
-              </div>
-            </div>
 
-            <div class="card col stagger-3" style="border-color:${ac};">
-              <div class="row">${medallion('palette', '#fff', '#ff8bc4', '#c9387c', 40, false)}<h3 class="font-head">Customize Profile</h3></div>
-              <div><div class="label">Companion Mood</div><div class="scroll-row">${MASCOT_MOODS.map(m => `<button class="chip ${user.mascotMood === m.key ? 'selected' : ''}" data-act="set-mood" data-val="${m.key}">${ico(moodIconName(m.key), 15)}<span>${m.label}</span></button>`).join('')}</div></div>
-              <div><div class="label">Avatar Frame</div><div class="scroll-row">${Object.entries(FRAME_COLORS).map(([k, v]) => `<button class="chip ${user.avatarFrame === k ? 'selected' : ''}" data-act="set-frame" data-val="${k}"><span style="width:13px;height:13px;border-radius:50%;background:${v.hex};border:1.5px solid #fff;box-shadow:0 0 6px ${v.hex};"></span><span>${v.label}</span></button>`).join('')}</div></div>
-              <div><div class="label">Status Chip</div><div class="scroll-row">${STATUS_TAGS.map(t => `<button class="chip ${user.statusTag === t ? 'selected' : ''}" data-act="set-status" data-val="${esc(t)}">${ico('sparkles', 13)}<span>${esc(t)}</span></button>`).join('')}</div></div>
-              <div><div class="label">Card Accent Theme</div><div class="scroll-row">${Object.entries(ACCENT_THEMES).map(([k, v]) => `<button class="chip ${user.profileTheme === k ? 'selected' : ''}" data-act="set-theme" data-val="${k}"><span style="width:13px;height:13px;border-radius:50%;background:${v.hex};border:1.5px solid #fff;box-shadow:0 0 6px ${v.hex};"></span><span>${v.label}</span></button>`).join('')}</div></div>
-              ${renderToggleRow('cake', 'Show My Birthday Banner', 'Let Class 7 – Rose celebrate your special day', user.showBirthdayBanner !== false, 'toggle-bday')}
-            </div>
-
-            <div class="card card-lilac col stagger-4">
-              <div class="row">${medallion('volume', '#fff', '#9f78ff', '#5e34c4', 40, false)}<h3 class="font-head">Sound Settings &amp; Volumes</h3></div>
-              ${renderToggleRow('volume', 'Master Sound Effects', 'Cute pops, chimes & flourishes', state.prefs.soundEnabled, 'toggle-sound')}
-              ${renderToggleRow('sparkles', 'UI Sounds', 'Buttons, tabs & card taps', state.prefs.uiSounds, 'toggle-ui-sfx')}
-              <input type="range" min="0" max="1" step="0.05" value="${state.prefs.uiVolume}" data-vol="uiVolume" aria-label="UI volume"/>
-              ${renderToggleRow('bell', 'Notification Sounds', 'Gentle chimes for updates', state.prefs.notifSounds, 'toggle-notif-sfx')}
-              <input type="range" min="0" max="1" step="0.05" value="${state.prefs.notifVolume}" data-vol="notifVolume" aria-label="Notification volume"/>
-              ${renderToggleRow('trophy', 'Celebration Sounds', 'Birthdays, blooms & sparkles', state.prefs.celebSounds, 'toggle-celeb-sfx')}
-              <input type="range" min="0" max="1" step="0.05" value="${state.prefs.celebVolume}" data-vol="celebVolume" aria-label="Celebration volume"/>
-              <div class="row-wrap">
-                <button class="chip" data-act="preview-ui">${ico('play', 14)}<span>Preview UI</span></button>
-                <button class="chip" data-act="preview-celeb">${ico('sparkles', 14)}<span>Preview Sparkle</span></button>
+              <div class="row stagger-3" style="gap:10px;flex-wrap:wrap;">
+                <button class="btn-3d btn-lilac" style="flex:1;" data-act="logout">${ico('logout', 17)}<span>Log Out</span></button>
+                <button class="btn-3d btn-danger" style="flex:1;" data-act="delete-account">${ico('trash', 17)}<span>Delete Account</span></button>
               </div>
-              <div class="divider"></div>
-              ${renderToggleRow('motion', 'Reduced Motion', 'Calm down floating petals & animations', state.prefs.reducedMotion, 'toggle-motion')}
-            </div>
-
-            <div class="card col stagger-5">
-              <div class="row">${medallion('save', '#fff', '#79bcff', '#2e6ec9', 40, false)}<h3 class="font-head">Backup &amp; Teacher Tools</h3></div>
-              <div class="row-wrap">
-                <button class="btn-3d btn-sky btn-sm" data-act="export-json">${ico('download', 16)}<span>Export Backup JSON</span></button>
-                <label class="chip" style="cursor:pointer;">${ico('upload', 15)}<span>Import Backup JSON</span><input type="file" accept="application/json" id="import-json-input" hidden/></label>
-                ${isT ? `<button class="btn-3d btn-gold btn-sm" data-act="modal-codes">${ico('key', 16)}<span>Teacher Access Codes</span></button>` : ''}
+            ` : pTab === 'customize' ? `
+              <div class="card tilt-3d col stagger-1" style="border-color:${ac};">
+                <div class="row">${medallion('palette', '#fff', '#ff8bc4', '#c9387c', 40, false)}<h3 class="font-head">Customize Profile</h3></div>
+                <div><div class="label">Companion Mood</div><div class="scroll-row">${MASCOT_MOODS.map(m => `<button class="chip ${user.mascotMood === m.key ? 'selected' : ''}" data-act="set-mood" data-val="${m.key}">${ico(moodIconName(m.key), 15)}<span>${m.label}</span></button>`).join('')}</div></div>
+                <div><div class="label">Avatar Frame</div><div class="scroll-row">${Object.entries(FRAME_COLORS).map(([k, v]) => `<button class="chip ${user.avatarFrame === k ? 'selected' : ''}" data-act="set-frame" data-val="${k}"><span style="width:13px;height:13px;border-radius:50%;background:${v.hex};border:1.5px solid #fff;box-shadow:0 0 6px ${v.hex};"></span><span>${v.label}</span></button>`).join('')}</div></div>
+                <div><div class="label">Status Chip</div><div class="scroll-row">${STATUS_TAGS.map(t => `<button class="chip ${user.statusTag === t ? 'selected' : ''}" data-act="set-status" data-val="${esc(t)}">${ico('sparkles', 13)}<span>${esc(t)}</span></button>`).join('')}</div></div>
+                <div><div class="label">Card Accent Theme</div><div class="scroll-row">${Object.entries(ACCENT_THEMES).map(([k, v]) => `<button class="chip ${user.profileTheme === k ? 'selected' : ''}" data-act="set-theme" data-val="${k}"><span style="width:13px;height:13px;border-radius:50%;background:${v.hex};border:1.5px solid #fff;box-shadow:0 0 6px ${v.hex};"></span><span>${v.label}</span></button>`).join('')}</div></div>
+                ${renderToggleRow('cake', 'Show My Birthday Banner', 'Let Class 7 – Rose celebrate your special day', user.showBirthdayBanner !== false, 'toggle-bday')}
               </div>
-            </div>
+            ` : `
+              <div class="card card-lilac tilt-3d col stagger-1">
+                <div class="row">${medallion('volume', '#fff', '#9f78ff', '#5e34c4', 40, false)}<h3 class="font-head">Sound Settings &amp; Volumes</h3></div>
+                ${renderToggleRow('volume', 'Master Sound Effects', 'Cute pops, chimes & flourishes', state.prefs.soundEnabled, 'toggle-sound')}
+                ${renderToggleRow('sparkles', 'UI Sounds', 'Buttons, tabs & card taps', state.prefs.uiSounds, 'toggle-ui-sfx')}
+                <input type="range" min="0" max="1" step="0.05" value="${state.prefs.uiVolume}" data-vol="uiVolume" aria-label="UI volume"/>
+                ${renderToggleRow('bell', 'Notification Sounds', 'Gentle chimes for updates', state.prefs.notifSounds, 'toggle-notif-sfx')}
+                <input type="range" min="0" max="1" step="0.05" value="${state.prefs.notifVolume}" data-vol="notifVolume" aria-label="Notification volume"/>
+                ${renderToggleRow('trophy', 'Celebration Sounds', 'Birthdays, blooms & sparkles', state.prefs.celebSounds, 'toggle-celeb-sfx')}
+                <input type="range" min="0" max="1" step="0.05" value="${state.prefs.celebVolume}" data-vol="celebVolume" aria-label="Celebration volume"/>
+                <div class="row-wrap">
+                  <button class="chip" data-act="preview-ui">${ico('play', 14)}<span>Preview UI</span></button>
+                  <button class="chip" data-act="preview-celeb">${ico('sparkles', 14)}<span>Preview Sparkle</span></button>
+                </div>
+                <div class="divider"></div>
+                ${renderToggleRow('motion', 'Reduced Motion', 'Calm down 3D tilt, particles & portal warps', state.prefs.reducedMotion, 'toggle-motion')}
+              </div>
 
-            <div class="row stagger-6" style="gap:10px;flex-wrap:wrap;">
-              <button class="btn-3d btn-lilac" style="flex:1;" data-act="logout">${ico('logout', 17)}<span>Log Out</span></button>
-              <button class="btn-3d btn-danger" style="flex:1;" data-act="delete-account">${ico('trash', 17)}<span>Delete Account</span></button>
-            </div>
+              <div class="card tilt-3d col stagger-2">
+                <div class="row">${medallion('save', '#fff', '#79bcff', '#2e6ec9', 40, false)}<h3 class="font-head">Backup &amp; Teacher Tools</h3></div>
+                <div class="row-wrap">
+                  <button class="btn-3d btn-sky btn-sm" data-act="export-json">${ico('download', 16)}<span>Export Backup JSON</span></button>
+                  <label class="chip" style="cursor:pointer;">${ico('upload', 15)}<span>Import Backup JSON</span><input type="file" accept="application/json" id="import-json-input" hidden/></label>
+                  ${isT ? `<button class="btn-3d btn-gold btn-sm" data-act="modal-codes">${ico('key', 16)}<span>Teacher Access Codes</span></button>` : ''}
+                </div>
+              </div>
+            `}
           </div>`;
       }
 
@@ -2168,16 +2829,40 @@
           body = `<form id="modal-form" class="col"><input class="input" name="name" placeholder="Classmate Name" required/><select class="select" name="role"><option value="student">Student</option><option value="teacher">Teacher</option></select><input class="input" name="dob" placeholder="DOB (optional, DD/MM/YYYY)"/><button class="btn-3d btn-shimmer" type="submit">${ico('plus', 17)}<span>Add to Class</span></button></form>`;
         } else if (m.type === 'bday-card') {
           const isT = m.isTeacher;
-          title = isT ? 'Royal Teacher Birthday Card' : 'Birthday Celebration Card';
-          const wish = isT ? `Happy Birthday, ${m.name}! Thank you for lighting up Class 7 – Rose with kindness, patience, and wisdom every day.` : `Happy Birthday, ${m.name}! Wishing you laughter, cake, and wonderful memories in Class 7 – Rose!`;
-          body = `<div class="card ${isT ? 'card-gold' : 'card-rose'}" style="text-align:center;">
-            <div class="sunburst-wrap" style="--sb-col:${isT ? 'rgba(255,217,116,0.32)' : 'rgba(255,148,204,0.32)'};margin:0 auto;">${renderMascot('celebrate', 96)}</div>
-            <div class="row" style="justify-content:center;gap:8px;margin-top:8px;color:${isT ? 'var(--gold)' : 'var(--rose-bright)'};">${ico(isT ? 'crown' : 'cake', 24)}<h2 class="font-head">Happy Birthday, ${esc(m.name)}!</h2></div>
-            <p style="font-weight:600;color:#fff;">${esc(wish)}</p>
+          const th = ui.bdayTheme || (isT ? 'gold' : 'rose');
+          const themeClass = th === 'gold' ? 'card-gold' : th === 'sage' ? 'card-sage' : th === 'lilac' ? 'card-lilac' : 'card-rose';
+          title = '3D Birthday Card Studio';
+          const defaultWish = isT ? `Happy Birthday, ${m.name}! Thank you for lighting up Class 7 – Rose with kindness, patience, and wisdom every day.` : `Happy Birthday, ${m.name}! Wishing you laughter, cake, and wonderful memories in Class 7 – Rose!`;
+          const wish = ui.bdayCustomWish || defaultWish;
+          body = `<div class="col">
             <div class="row-wrap" style="justify-content:center;">
-              <button class="btn-3d ${isT ? 'btn-gold' : ''}" data-act="copy-text" data-text="${esc(wish)}">${ico('copy', 16)}<span>Copy Wish</span></button>
-              <button class="btn-3d btn-lilac" data-act="dl-bday" data-name="${esc(m.name)}" data-teacher="${isT ? '1' : '0'}" data-wish="${esc(wish)}">${ico('download', 16)}<span>Save PNG Card</span></button>
+              <button class="chip ${!isT ? 'selected' : ''}" data-act="bday-role" data-teacher="0">${ico('cake', 14)}<span>Student Card</span></button>
+              <button class="chip ${isT ? 'selected' : ''}" data-act="bday-role" data-teacher="1">${ico('crown', 14)}<span>Royal Teacher</span></button>
             </div>
+            <div class="row-wrap" style="justify-content:center;">
+              ${[['rose', 'Rose'], ['gold', 'Royal Gold'], ['lilac', 'Cosmic'], ['sage', 'Mint']].map(([k, lbl]) => `<button class="chip ${th === k ? 'selected' : ''}" data-act="bday-theme" data-val="${k}" style="min-height:36px;padding:4px 12px;font-size:12px;">${lbl}</button>`).join('')}
+            </div>
+            <div class="card ${themeClass} tilt-3d" style="text-align:center;">
+              <div class="sunburst-wrap" style="--sb-col:${isT ? 'rgba(255,217,116,0.34)' : 'rgba(255,148,204,0.34)'};margin:0 auto;">${renderMascot('celebrate', 88)}</div>
+              <div class="row" style="justify-content:center;gap:8px;margin-top:8px;color:${isT ? 'var(--gold)' : 'var(--rose-bright)'};">${ico(isT ? 'crown' : 'cake', 22)}<h2 class="font-head">Happy Birthday, ${esc(m.name)}!</h2></div>
+              <p style="font-weight:600;color:#fff;margin-top:6px;">${esc(wish)}</p>
+            </div>
+            <input class="input" id="bday-name-input" value="${esc(m.name)}" placeholder="Recipient name..."/>
+            <textarea class="textarea" id="bday-wish-input" placeholder="Customize birthday wish...">${esc(wish)}</textarea>
+            <div class="row-wrap" style="justify-content:center;">
+              <button class="btn-3d btn-sage btn-sm" data-act="bday-song">${ico('music', 15)}<span>Play Song</span></button>
+              <button class="btn-3d btn-sky btn-sm" data-act="speak-riya" data-text="${esc(wish)}">${ico('volume', 15)}<span>Speak</span></button>
+              <button class="btn-3d ${isT ? 'btn-gold' : ''} btn-sm" data-act="copy-text" data-text="${esc(wish)}">${ico('copy', 15)}<span>Copy</span></button>
+              <button class="btn-3d btn-lilac btn-sm" data-act="dl-bday" data-name="${esc(m.name)}" data-teacher="${isT ? '1' : '0'}" data-wish="${esc(wish)}">${ico('download', 15)}<span>Save PNG</span></button>
+            </div>
+          </div>`;
+        } else if (m.type === 'how-it-works') {
+          title = 'How RoseVerse 3D Works';
+          body = `<div class="col">
+            <div class="card card-rose tilt-3d"><div style="font-family:var(--font-ui);font-weight:800;color:#fff;">1. Living 3D Cosmos &amp; Portal Warps</div><div class="muted mt-1">Tilt your pointer or touch cards across Home, Study, and Spotlights to bend liquid glass. Switching sections warps the Three.js starfield!</div></div>
+            <div class="card card-lilac tilt-3d"><div style="font-family:var(--font-ui);font-weight:800;color:#fff;">2. Private Whispers &amp; Riya Voice</div><div class="muted mt-1">Type <b>/whisper</b> in Class Chat to pick a classmate, or tap <b>Ask Riya</b> anytime to search notices, notes, and hear answers read aloud.</div></div>
+            <div class="card card-gold tilt-3d"><div style="font-family:var(--font-ui);font-weight:800;color:#fff;">3. Teacher Studio &amp; Lo-Fi Focus</div><div class="muted mt-1">Teachers unlock Quick Create, Pending Approvals, Roj Rockstars &amp; Report Cards (default code: <b>ROSE7</b>). Toggle <b>Lo-Fi Focus</b> bottom-left while studying!</div></div>
+            <button class="btn-3d btn-shimmer" data-act="close-modal">${ico('check', 17)}<span>Got It!</span></button>
           </div>`;
         } else if (m.type === 'notifs') {
           title = 'Notifications';
@@ -2201,6 +2886,7 @@
         }
         if (!state.cutsceneSeen) {
           root.innerHTML = renderCutscene();
+          mountCutscene3D();
           if (!ui.cutsceneOpen) {
             setTimeout(() => {
               ui.cutsceneOpen = true; sfx.doorOpen();
@@ -2234,11 +2920,12 @@
             <aside class="side-rail">
               <div class="brand-lockup">${renderMascot(user.mascotMood || 'happy', 44)}<div><div class="brand-title">RoseVerse</div><div class="brand-sub">${user.role === 'teacher' ? 'Teacher Studio' : 'Class 7 – Rose'}</div></div></div>
               ${tabs.map(t => `<button class="nav-btn ${ui.tab === t.id ? 'active' : ''}" data-act="go-tab" data-tab="${t.id}"><span class="nav-ico">${ico(t.icon, 18)}</span><span>${t.label}</span>${t.id === 'home' && unread ? `<span class="nav-badge">${unread}</span>` : ''}</button>`).join('')}
+              <div style="margin-top:auto;padding-top:10px;"><button class="riya-header-chip" style="width:100%;justify-content:center;" data-act="open-riya"><span class="riya-fab-orb">${ico('sparkles', 14)}</span><span>Ask Riya</span></button></div>
             </aside>
             <main class="main-area">${viewHtml}</main>
           </div>
           <nav class="bottom-nav">${mobileTabs.map(t => `<button class="nav-btn ${ui.tab === t.id ? 'active' : ''}" data-act="go-tab" data-tab="${t.id}"><span class="nav-ico">${ico(t.icon, 19)}</span><span>${t.label}</span></button>`).join('')}</nav>
-          <button class="riya-fab" data-act="open-riya"><span class="riya-fab-orb">${ico('sparkles', 16)}</span><span>Ask Riya</span></button>
+          <button id="lofi-pill-btn" class="lofi-pill ${ui.lofiPlaying ? 'playing' : ''}" data-act="toggle-lofi" aria-label="Toggle Lo-Fi Focus music"><span class="lofi-dot"></span><span class="lofi-state">${ui.lofiPlaying ? 'Playing' : 'Lo-Fi Focus'}</span></button>
           ${renderModal()}
           ${renderRiyaDrawer()}`;
         const cb = document.getElementById('chat-messages-box'); if (cb) cb.scrollTop = cb.scrollHeight;
@@ -2253,17 +2940,25 @@
         const act = el.getAttribute('data-act'), user = currentUser();
 
         if (act === 'dismiss-splash') { clearTimeout(splashTimer); splashTimer = null; ui.splashDone = true; render(); }
-        else if (act === 'skip-cutscene') { state.cutsceneSeen = true; saveState(); sfx.magicPortal(); render(); }
+        else if (act === 'skip-cutscene') { state.cutsceneSeen = true; saveState(); triggerPortalWarp('Welcome to RoseVerse'); render(); }
         else if (act === 'cutscene-next') {
-          if (ui.cutsceneStep < 2) { ui.cutsceneStep++; sfx.pageFlip(); render(); }
-          else { state.cutsceneSeen = true; saveState(); sfx.magicPortal(); triggerFx('petals'); render(); }
+          if (ui.cutsceneStep < 2) { ui.cutsceneStep++; sfx.crystalChime(); render(); }
+          else { state.cutsceneSeen = true; saveState(); triggerPortalWarp('Class 7 – Rose'); triggerFx('petals'); render(); }
         } else if (act === 'replay-cutscene') { state.cutsceneSeen = false; ui.cutsceneStep = 0; ui.cutsceneOpen = false; ui.splashDone = true; saveState(); render(); }
         else if (act === 'auth-mode') { ui.authMode = el.getAttribute('data-mode'); sfx.pop(); render(); }
         else if (act === 'auth-back') { ui.authMode = 'welcome'; sfx.pop(); render(); }
         else if (act === 'toggle-pw') { ui.showPw = !ui.showPw; render(); }
         else if (act === 'forgot-pw') { toast('Accounts are saved in this browser — tap New Account or Quick Switch below.'); }
-        else if (act === 'switch-user') { state.currentUserId = el.getAttribute('data-uid'); saveState(); sfx.magicPortal(); ui.tab = 'home'; render(); }
-        else if (act === 'go-tab') { ui.tab = el.getAttribute('data-tab'); sfx.nav(); render(); }
+        else if (act === 'switch-user') { state.currentUserId = el.getAttribute('data-uid'); saveState(); triggerPortalWarp('RoseVerse'); ui.tab = 'home'; render(); }
+        else if (act === 'go-tab') {
+          const nextTab = el.getAttribute('data-tab');
+          const tabNames = { home: 'Home Universe', chat: 'Class Chat', spotlight: 'Spotlights', memories: 'Memories', study: 'Study Zone', reports: 'Report Cards', fun: 'Fun Arcade', events: 'Time Capsule', roster: 'Class Directory', profile: 'Profile Studio' };
+          if (nextTab !== ui.tab) { ui.tab = nextTab; triggerPortalWarp(tabNames[nextTab] || 'RoseVerse'); }
+          else sfx.nav();
+          render();
+        }
+        else if (act === 'profile-tab') { ui.profileTab = el.getAttribute('data-ptab') || 'overview'; sfx.pop(); render(); }
+        else if (act === 'toggle-lofi') { lofiPlayer.toggle(); }
         else if (act === 'open-group') { ui.activeGroupId = el.getAttribute('data-id'); ui.mobileChatInConvo = true; sfx.pop(); render(); }
         else if (act === 'chat-back') { ui.mobileChatInConvo = false; render(); }
         else if (act === 'toggle-attach') { ui.showAttachDock = !ui.showAttachDock; sfx.pop(); render(); }
@@ -2324,13 +3019,16 @@
         else if (act === 'delete-account' && user) { state.users = state.users.filter(u => u.id !== user.id); state.currentUserId = null; ui.authMode = 'welcome'; saveState(); toast('Account deleted.'); render(); }
         else if (act === 'open-riya') { ui.riyaOpen = true; sfx.pop(); render(); }
         else if (act === 'close-riya') { ui.riyaOpen = false; render(); }
-        else if (act === 'speak-riya') { speakRiya(el.getAttribute('data-text')); }
+        else if (act === 'speak-riya') { const bw = document.getElementById('bday-wish-input'); speakRiya(bw ? bw.value : el.getAttribute('data-text')); }
         else if (act === 'close-modal') { ui.modal = null; render(); }
         else if (act === 'open-notifs') { ui.modal = { type: 'notifs' }; sfx.pop(); render(); }
         else if (act === 'mark-notifs-read') { state.notifications.forEach(n => n.read = true); saveState(); render(); }
-        else if (act === 'open-bday-card') { ui.modal = { type: 'bday-card', isTeacher: el.getAttribute('data-teacher') === '1', name: el.getAttribute('data-name') || 'Friend' }; triggerFx('petals'); sfx.celebrate(); render(); }
-        else if (act === 'dl-bday') { downloadBirthdayPng(el.getAttribute('data-name'), el.getAttribute('data-teacher') === '1', el.getAttribute('data-wish')); }
-        else if (act === 'copy-text') { navigator.clipboard && navigator.clipboard.writeText(el.getAttribute('data-text')).catch(() => {}); toast('Copied!'); }
+        else if (act === 'open-bday-card') { ui.bdayCustomWish = ''; ui.bdayTheme = el.getAttribute('data-teacher') === '1' ? 'gold' : 'rose'; ui.modal = { type: 'bday-card', isTeacher: el.getAttribute('data-teacher') === '1', name: el.getAttribute('data-name') || 'Friend' }; triggerFx('petals'); sfx.celebrate(); render(); }
+        else if (act === 'bday-role' && ui.modal && ui.modal.type === 'bday-card') { ui.modal.isTeacher = el.getAttribute('data-teacher') === '1'; ui.bdayTheme = ui.modal.isTeacher ? 'gold' : 'rose'; sfx.pop(); render(); }
+        else if (act === 'bday-theme' && ui.modal && ui.modal.type === 'bday-card') { ui.bdayTheme = el.getAttribute('data-val'); sfx.crystalChime(); render(); }
+        else if (act === 'bday-song') { sfx.bdaySong(); triggerFx('confetti'); toast('Playing Birthday Melody!'); }
+        else if (act === 'dl-bday') { const bn = document.getElementById('bday-name-input'), bw = document.getElementById('bday-wish-input'); downloadBirthdayPng(bn ? (bn.value || 'Friend') : el.getAttribute('data-name'), el.getAttribute('data-teacher') === '1', bw ? bw.value : el.getAttribute('data-wish')); }
+        else if (act === 'copy-text') { const bw = document.getElementById('bday-wish-input'); const txt = bw ? bw.value : el.getAttribute('data-text'); navigator.clipboard && navigator.clipboard.writeText(txt).catch(() => {}); toast('Copied!'); }
         else if (act.startsWith('modal-')) { ui.modal = { type: act.slice(6), id: el.getAttribute('data-id') }; sfx.pop(); render(); }
       });
 
@@ -2343,6 +3041,16 @@
             const pos = e.target.selectionStart; render();
             const ci = document.getElementById('chat-input'); if (ci) { ci.focus(); ci.setSelectionRange(pos, pos); }
           }
+        }
+        if (e.target.id === 'bday-name-input' && ui.modal && ui.modal.type === 'bday-card') {
+          ui.modal.name = e.target.value || 'Friend';
+          const h2 = document.querySelector('.modal h2.font-head');
+          if (h2 && h2.textContent.startsWith('Happy Birthday')) h2.textContent = 'Happy Birthday, ' + ui.modal.name + '!';
+        }
+        if (e.target.id === 'bday-wish-input' && ui.modal && ui.modal.type === 'bday-card') {
+          ui.bdayCustomWish = e.target.value;
+          const p = document.querySelector('.modal .card p');
+          if (p) p.textContent = ui.bdayCustomWish;
         }
         const volKey = e.target.getAttribute('data-vol');
         if (volKey) { state.prefs[volKey] = parseFloat(e.target.value); saveState(); }
@@ -2465,6 +3173,7 @@
       });
 
       initAmbientCanvas();
+      initTactile3DTilt();
       render();
     })();
   </script>

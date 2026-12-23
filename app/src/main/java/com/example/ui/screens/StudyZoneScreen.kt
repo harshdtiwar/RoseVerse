@@ -9,7 +9,6 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -26,8 +25,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -45,7 +44,6 @@ import androidx.compose.material.icons.rounded.Science
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -80,10 +78,13 @@ import com.example.data.LoadState
 import com.example.data.STUDY_SUBJECTS
 import com.example.data.StudyMaterial
 import androidx.compose.ui.graphics.graphicsLayer
+import com.example.ui.components.AnimatedPillTab
+import com.example.ui.components.AskRiaHeaderChip
 import com.example.ui.components.GlowingIconMedallion
 import com.example.ui.components.RoseCard
 import com.example.ui.components.RoseEmptyState
 import com.example.ui.components.RoseErrorState
+import com.example.ui.components.RoseSectionHeader
 import com.example.ui.components.RoseTopBar
 import com.example.ui.components.ShimmerCardPlaceholder
 import com.example.ui.theme.BalooFontFamily
@@ -124,11 +125,14 @@ fun StudyZoneScreen(
                         RoseVerseSfx.pop(haptic, motion.soundEnabled)
                         showAddDialog = true
                     },
+                    shape = CircleShape,
                     containerColor = extra.sky,
                     contentColor = Color.White,
-                    modifier = Modifier.padding(bottom = if (onBack == null) 14.dp else 8.dp)
+                    modifier = Modifier
+                        .padding(bottom = if (onBack == null) 14.dp else 8.dp)
+                        .border(2.dp, Color.White.copy(alpha = 0.45f), CircleShape)
                 ) {
-                    Icon(Icons.Rounded.Add, "Add study note")
+                    Icon(Icons.Rounded.Add, "Add study note", modifier = Modifier.size(26.dp))
                 }
             }
         }
@@ -139,7 +143,17 @@ fun StudyZoneScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item {
-                RoseTopBar(title = "Study Zone", subtitle = "Class 7 – Rose Notes & Exam Prep", onBack = onBack)
+                RoseTopBar(
+                    title = "Study Zone",
+                    subtitle = "Class 7 – Rose Notes & Exam Prep",
+                    onBack = onBack,
+                    actions = {
+                        AskRiaHeaderChip(
+                            onClick = onOpenRia,
+                            compact = true
+                        )
+                    }
+                )
             }
 
             // Rounded pill search bar matching Image 1 panel 9!
@@ -267,73 +281,62 @@ fun StudyZoneScreen(
                 }
             }
 
-            // EXAM PREP — Ask RIA Banner matching Image 1 panel 9!
+            // Sleek compact Exam Prep prompt strip
             item {
-                SpringEntrance(delayMillis = 150, modifier = Modifier.padding(horizontal = 16.dp)) {
+                SpringEntrance(delayMillis = 120, modifier = Modifier.padding(horizontal = 16.dp)) {
                     Surface(
-                        shape = RoundedCornerShape(24.dp),
+                        shape = RoundedCornerShape(20.dp),
                         color = Color.Transparent,
-                        shadowElevation = 6.dp,
-                        border = BorderStroke(1.5.dp, Color.White.copy(alpha = 0.7f)),
+                        border = BorderStroke(1.25.dp, extra.lavender.copy(alpha = 0.65f)),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(24.dp))
-                            .background(Brush.horizontalGradient(listOf(Color(0xFF7B57D1), Color(0xFFB388FF))))
-                            .shimmerSweep(durationMs = 2900, color = Color.White.copy(alpha = 0.25f))
+                            .clip(RoundedCornerShape(20.dp))
+                            .background(Brush.horizontalGradient(listOf(Color(0xFF472A7E), Color(0xFF2D1B54))))
+                            .shimmerSweep(durationMs = 3100, color = Color.White.copy(alpha = 0.18f))
                             .clickable {
                                 RoseVerseSfx.sparkle(motion.soundEnabled)
                                 onOpenRia()
                             }
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Column(Modifier.weight(1f)) {
-                                Text(
-                                    "Exam Prep with RIA!",
-                                    fontFamily = BalooFontFamily,
-                                    fontWeight = FontWeight.ExtraBold,
-                                    fontSize = 19.sp,
-                                    color = Color.White
-                                )
-                                Text(
-                                    "Be Ready for Exams — Tap to quiz or ask doubts!",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = Color(0xFFEDE6FF)
-                                )
-                            }
-                            Spacer(Modifier.width(10.dp))
                             Image(
                                 painter = painterResource(R.drawable.img_ria_avatar),
                                 contentDescription = "RIA AI Helper",
                                 contentScale = ContentScale.Crop,
-                                modifier = Modifier.size(64.dp).clip(CircleShape)
+                                modifier = Modifier.size(38.dp).clip(CircleShape)
                             )
+                            Spacer(Modifier.width(10.dp))
+                            Column(Modifier.weight(1f)) {
+                                Text(
+                                    "Exam Prep with RIA",
+                                    fontFamily = BalooFontFamily,
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 15.sp,
+                                    color = Color.White
+                                )
+                                Text(
+                                    "Tap to quiz yourself or ask chapter doubts",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = Color(0xFFDDD1FF)
+                                )
+                            }
+                            Icon(Icons.Rounded.AutoAwesome, null, tint = extra.gold, modifier = Modifier.size(18.dp))
                         }
                     }
                 }
             }
 
             item {
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        if (selectedSubject == "All") "Recent Files" else "$selectedSubject Notes",
-                        style = MaterialTheme.typography.titleLarge
-                    )
-                    if (selectedSubject != "All") {
-                        Text(
-                            "Show All",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.clickable { selectedSubject = "All" }
-                        )
-                    }
-                }
+                RoseSectionHeader(
+                    title = if (selectedSubject == "All") "Recent Files" else "$selectedSubject Notes",
+                    actionLabel = if (selectedSubject != "All") "Show All" else null,
+                    accentColor = extra.sky,
+                    onAction = if (selectedSubject != "All") ({ selectedSubject = "All" }) else null,
+                    modifier = Modifier.padding(horizontal = 16.dp)
+                )
             }
 
             when (materialsState) {
@@ -420,9 +423,14 @@ fun StudyZoneScreen(
             title = { Text("Publish Study Material") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Row(modifier = Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        STUDY_SUBJECTS.forEach { s ->
-                            FilterChip(selected = subject == s, onClick = { subject = s }, label = { Text(s) })
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        items(STUDY_SUBJECTS) { s ->
+                            AnimatedPillTab(
+                                label = s,
+                                selected = subject == s,
+                                accentColor = extra.sky,
+                                onClick = { subject = s }
+                            )
                         }
                     }
                     OutlinedTextField(value = title, onValueChange = { title = it }, label = { Text("Title") }, singleLine = true, modifier = Modifier.fillMaxWidth())
