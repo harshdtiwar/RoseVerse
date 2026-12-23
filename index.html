@@ -959,33 +959,8 @@
       'use strict';
 
       const STORAGE_KEY = 'roseverse_web_v2';
-      const DEFAULT_TEACHER_CODE = 'ROSE7';
+      const DEFAULT_TEACHER_CODE = 'NamasteBacho';
 
-      const MASCOT_MOODS = [
-        { key: 'happy', label: 'Happy Bloom', emoji: '🌸' },
-        { key: 'bookworm', label: 'Bookworm', emoji: '🤓' },
-        { key: 'wave', label: 'Friendly Wave', emoji: '👋' },
-        { key: 'guide', label: 'Garden Guide', emoji: '✨' },
-        { key: 'celebrate', label: 'Cheer Star', emoji: '🎉' },
-        { key: 'think', label: 'Thinking', emoji: '💭' },
-        { key: 'chat', label: 'Chat Buddy', emoji: '💬' }
-      ];
-      const FRAME_COLORS = {
-        rose: { label: 'Rose Glow', hex: '#ff88be' },
-        gold: { label: 'Butter Gold', hex: '#ffd87a' },
-        lilac: { label: 'Soft Lilac', hex: '#cbb2ff' },
-        peach: { label: 'Peach Bloom', hex: '#ffb599' },
-        sage: { label: 'Mint Leaf', hex: '#8fd9b6' },
-        cream: { label: 'Cream Pearl', hex: '#fff1e6' }
-      };
-      const ACCENT_THEMES = {
-        rose: { label: 'Rose', hex: '#ff88be' },
-        lavender: { label: 'Lavender', hex: '#cbb2ff' },
-        gold: { label: 'Gold', hex: '#ffd87a' },
-        peach: { label: 'Peach', hex: '#ffb599' },
-        sage: { label: 'Sage', hex: '#8fd9b6' }
-      };
-      const STATUS_TAGS = ['Studying', 'Happy', 'Quiz Time', 'Art Mode', 'Chilling', 'Need Notes'];
       const STUDY_SUBJECTS = ['All', 'Mathematics', 'Science', 'English', 'Hindi', 'Social Science', 'Others'];
       const MEMORY_CATS = ['All', 'Trips', 'Events', 'Activities', 'Birthdays', 'Sports', 'Fun'];
       const ROJ_BADGES = ['Roj Rockstar', 'Homework Hero', 'Super Helper', 'Kindness Champ', 'Quiz Wizard', 'Creative Spark', 'Neat Notebook', 'Active Speaker'];
@@ -1030,7 +1005,7 @@
             soundEnabled: true, uiSounds: true, notifSounds: true, celebSounds: true,
             uiVolume: 0.78, notifVolume: 0.78, celebVolume: 0.88, reducedMotion: false
           },
-          teacherCodes: [{ hash: simpleHash(DEFAULT_TEACHER_CODE), rawHint: 'ROSE7', label: 'Class 7 Rose Default', active: true }],
+          teacherCodes: [{ hash: simpleHash(DEFAULT_TEACHER_CODE), label: 'Class 7 Rose Teacher', active: true }],
           users: [],
           announcements: [],
           memories: [],
@@ -1055,9 +1030,133 @@
           chatMessages: [],
           riyaMessages: [{
             id: 'riya_welcome', role: 'riya',
-            text: "Hi! I'm Riya, your cozy RoseVerse helper. Ask me about announcements, study notes, report cards, Roj Rockstars, events, or app features!"
+            text: "Hi! I'm RIA, your Class 7 – Rose study & classroom assistant. Ask me about notices, study notes, report cards, birthdays, math & science questions, or a quick riddle!"
           }]
         };
+      }
+
+      function migrateTeacherCodes(codes) {
+        const legacyHash = simpleHash('ROSE7');
+        const targetHash = simpleHash(DEFAULT_TEACHER_CODE);
+        const list = Array.isArray(codes) ? codes.map(c => {
+          if (c && (c.hash === legacyHash || c.rawHint === 'ROSE7')) {
+            return { hash: targetHash, label: 'Class 7 Rose Teacher', active: true };
+          }
+          const copy = Object.assign({}, c);
+          delete copy.rawHint;
+          return copy;
+        }) : [];
+        if (!list.some(c => c && c.hash === targetHash)) {
+          list.unshift({ hash: targetHash, label: 'Class 7 Rose Teacher', active: true });
+        }
+        return list;
+      }
+
+      const rvDatastore = {
+        dbName: 'roseverse_datastore',
+        db: null,
+        open() {
+          if (this.db) return Promise.resolve(this.db);
+          if (!('indexedDB' in window)) return Promise.resolve(null);
+          return new Promise((resolve) => {
+            try {
+              const req = indexedDB.open(this.dbName, 1);
+              req.onupgradeneeded = () => {
+                const db = req.result;
+                if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+                if (!db.objectStoreNames.contains('photos')) db.createObjectStore('photos');
+              };
+              req.onsuccess = () => { this.db = req.result; resolve(this.db); };
+              req.onerror = () => resolve(null);
+            } catch (e) { resolve(null); }
+          });
+        },
+        async put(store, key, val) {
+          const db = await this.open(); if (!db) return;
+          try {
+            await new Promise((res) => {
+              const tx = db.transaction(store, 'readwrite');
+              if (val == null || val === '') tx.objectStore(store).delete(key);
+              else tx.objectStore(store).put(val, key);
+              tx.oncomplete = res; tx.onerror = res;
+            });
+          } catch (e) {}
+        },
+        async get(store, key) {
+          const db = await this.open(); if (!db) return null;
+          try {
+            return await new Promise((res) => {
+              const tx = db.transaction(store, 'readonly');
+              const r = tx.objectStore(store).get(key);
+              r.onsuccess = () => res(r.result || null);
+              r.onerror = () => res(null);
+            });
+          } catch (e) { return null; }
+        },
+        syncState(st) {
+          try {
+            const payload = JSON.stringify(st);
+            this.put('kv', STORAGE_KEY, payload);
+            if (st && Array.isArray(st.users)) {
+              st.users.forEach(u => { if (u && u.id) this.put('photos', u.id, u.photo || ''); });
+            }
+          } catch (e) {}
+        },
+        savePhoto(userId, dataUrl) {
+          if (userId) this.put('photos', userId, dataUrl || '');
+        },
+        async hydrate() {
+          try {
+            const rawIdb = await this.get('kv', STORAGE_KEY);
+            let changed = false;
+            if (rawIdb && (!localStorage.getItem(STORAGE_KEY) || (state.users.length === 0))) {
+              const parsed = JSON.parse(rawIdb);
+              const base = defaultState();
+              state = Object.assign(base, parsed, {
+                prefs: Object.assign(base.prefs, parsed.prefs || {}),
+                teacherCodes: migrateTeacherCodes(parsed.teacherCodes)
+              });
+              changed = true;
+            }
+            if (Array.isArray(state.users)) {
+              for (const u of state.users) {
+                if (u && u.id && !u.photo) {
+                  const p = await this.get('photos', u.id);
+                  if (p) { u.photo = p; changed = true; }
+                }
+              }
+            }
+            if (changed) {
+              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+              render();
+            }
+          } catch (e) {}
+        }
+      };
+
+      function compressAvatar(file, cb) {
+        const reader = new FileReader();
+        reader.onerror = () => toast('Could not read photo.');
+        reader.onload = () => {
+          const rawUrl = reader.result;
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const maxSide = 360;
+              const scale = Math.min(1, maxSide / Math.max(img.width || 1, img.height || 1));
+              const w = Math.max(1, Math.round(img.width * scale));
+              const h = Math.max(1, Math.round(img.height * scale));
+              const canvas = document.createElement('canvas');
+              canvas.width = w; canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              cb(canvas.toDataURL('image/jpeg', 0.84));
+            } catch (err) { cb(rawUrl); }
+          };
+          img.onerror = () => cb(rawUrl);
+          img.src = rawUrl;
+        };
+        reader.readAsDataURL(file);
       }
 
       let state = loadState();
@@ -1091,13 +1190,21 @@
           if (!raw) return defaultState();
           const parsed = JSON.parse(raw);
           const base = defaultState();
-          return Object.assign(base, parsed, { prefs: Object.assign(base.prefs, parsed.prefs || {}) });
+          const merged = Object.assign(base, parsed, {
+            prefs: Object.assign(base.prefs, parsed.prefs || {}),
+            teacherCodes: migrateTeacherCodes(parsed.teacherCodes)
+          });
+          if (Array.isArray(merged.riyaMessages) && merged.riyaMessages[0] && merged.riyaMessages[0].id === 'riya_welcome') {
+            merged.riyaMessages[0].text = base.riyaMessages[0].text;
+          }
+          return merged;
         } catch (e) { return defaultState(); }
       }
 
       function saveState() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-        catch (e) { toast('Something went wrong'); }
+        catch (e) { toast('Local browser quota full — saved to Datastore.'); }
+        rvDatastore.syncState(state);
       }
 
       function uid(p) { return (p || 'id') + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7); }
@@ -1848,9 +1955,6 @@
           ${btnHtml || ''}
         </div>`;
       }
-      function moodIconName(k) {
-        return ({ happy: 'flower', bookworm: 'book', wave: 'wave', guide: 'sparkles', celebrate: 'trophy', think: 'think', chat: 'chat' })[k] || 'sparkles';
-      }
       function memCatIcon(c) {
         return ({ All: 'grid', Trips: 'bus', Events: 'calendar', Activities: 'activity', Birthdays: 'cake', Sports: 'trophy', Fun: 'gamepad' })[c] || 'camera';
       }
@@ -1882,7 +1986,7 @@
       function renderCutscene() {
         const steps = [
           { badgeIcon: 'sparkles', badge: 'OPENING THE GARDEN DOOR', title: "Hi there! I'm Bloom!", body: "Step through our rose-garden cottage doors into Class 7 – Rose's cozy little universe.", btn: 'Walk Inside', mood: 'wave', wink: true },
-          { badgeIcon: 'book', badge: 'YOUR SMART GUIDE', title: 'Learn, Chat & Play!', body: 'Read class notes, ask Riya for step-by-step explanations, share memories, and enjoy quizzes & polls together.', btn: 'Show Me More', mood: 'bookworm', wink: false },
+          { badgeIcon: 'book', badge: 'YOUR SMART GUIDE', title: 'Learn, Chat & Play!', body: 'Read class notes, ask RIA for step-by-step explanations, share memories, and enjoy quizzes & polls together.', btn: 'Show Me More', mood: 'bookworm', wink: false },
           { badgeIcon: 'flower', badge: 'WELCOME HOME', title: 'Ready to Shine!', body: "Everything you love about Class 7 – Rose is waiting inside. Let's make today magical!", btn: 'Enter RoseVerse', mood: 'celebrate', wink: false }
         ];
         const st = steps[ui.cutsceneStep] || steps[0];
@@ -1928,10 +2032,8 @@
                   <div><label class="label">${isT ? 'Teacher Name' : 'Full Name'}</label><input class="input" name="name" required placeholder="${isT ? 'e.g. Ms. Sharma' : 'e.g. Aarav Verma'}"/></div>
                   <div><label class="label">Email Address</label><input class="input" type="email" name="email" required placeholder="you@school.edu"/></div>
                   <div><label class="label">Password</label><input class="input" type="password" name="password" required minlength="4" placeholder="Create a password"/></div>
-                  ${isT ? `<div><label class="label">Teacher Secret Code</label><input class="input" name="code" required placeholder="Enter code (default: ROSE7)"/></div>` : ''}
-                  <div><label class="label">Date of Birth (private to you)</label><input class="input" name="dob" placeholder="DD/MM/YYYY"/></div>
-                  <div><label class="label">Favourite Subject</label><input class="input" name="subject" placeholder="e.g. Science"/></div>
-                  <div><label class="label">Hobbies</label><input class="input" name="hobbies" placeholder="e.g. Drawing, Music, Cricket"/></div>
+                  ${isT ? `<div><label class="label">Teacher Login Code</label><input class="input" name="code" required placeholder="Enter teacher code"/></div>` : ''}
+                  <div><label class="label">Date of Birth (DOB)</label><input class="input" name="dob" placeholder="DD/MM/YYYY"/></div>
                   <button type="submit" class="btn-3d btn-shimmer ${isT ? 'btn-gold' : ''}" style="width:100%;">${ico(isT ? 'crown' : 'sparkles', 18)}<span>${isT ? 'Open Teacher Studio' : 'Create Account'}</span></button>
                   <button type="button" class="btn-3d btn-ghost" style="width:100%;" data-act="auth-back">${ico('arrowLeft', 18)}<span>Back</span></button>
                 </form>
@@ -1977,20 +2079,6 @@
                   <button type="button" data-act="auth-mode" data-mode="student" style="min-height:36px;color:var(--rose-bright);font-weight:800;padding:0 4px;">New Account?</button>
                 </div>
               </form>
-              ${state.users.length ? `
-                <div class="col stagger-3" style="width:100%;gap:8px;">
-                  <div class="muted" style="text-align:left;font-weight:700;padding-left:4px;">Quick switch saved accounts</div>
-                  ${state.users.map(u => `
-                    <button class="card card-click tilt-3d" data-act="switch-user" data-uid="${esc(u.id)}" style="padding:11px 14px;display:flex;align-items:center;gap:12px;width:100%;text-align:left;">
-                      ${renderAvatar(u, 42, (FRAME_COLORS[u.avatarFrame] || FRAME_COLORS.rose).hex)}
-                      <div style="flex:1;min-width:0;">
-                        <div style="font-family:var(--font-ui);font-weight:800;">${esc(u.name)}</div>
-                        <div class="muted row" style="gap:4px;">${u.role === 'teacher' ? ico('crown', 13) + '<span>Teacher</span>' : ico('cap', 13) + '<span>Student</span>'}</div>
-                      </div>
-                      <span style="color:var(--rose-bright);">${ico('arrowRight', 18)}</span>
-                    </button>
-                  `).join('')}
-                </div>` : ''}
               <button class="chip" data-act="replay-cutscene">${ico('door', 16)}<span>Replay Door Cutscene</span></button>
             </div>
           </div>`;
@@ -1999,8 +2087,8 @@
       /* ---- Home (Student & Full Teacher Studio) ---- */
       function renderHome(user) {
         const isT = user.role === 'teacher';
-        const bdayTeachers = state.users.filter(u => u.role === 'teacher' && u.showBirthdayBanner !== false && isBirthdayToday(u.dob));
-        const bdayStudents = state.users.filter(u => u.role !== 'teacher' && u.showBirthdayBanner !== false && isBirthdayToday(u.dob));
+        const bdayTeachers = state.users.filter(u => u.role === 'teacher' && isBirthdayToday(u.dob));
+        const bdayStudents = state.users.filter(u => u.role !== 'teacher' && isBirthdayToday(u.dob));
         const latestRock = state.rojRockstars[0];
         const latestSpot = state.spotlights[0];
         const pendingSubs = state.memorySubmissions.filter(x => x.status === 'pending');
@@ -2019,13 +2107,13 @@
               <div class="row-wrap">
                 <button class="riya-header-chip" data-act="open-riya">
                   <span class="riya-fab-orb">${ico('sparkles', 15)}</span>
-                  <span>Ask Riya</span>
+                  <span>Ask RIA</span>
                 </button>
                 <button class="ico-btn" data-act="open-notifs" aria-label="Notifications" style="position:relative;">
                   ${ico('bell', 20)}
                   ${unread ? `<span style="position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;border-radius:999px;background:linear-gradient(180deg,#ff6c9e,#d42f6d);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px;border:1.5px solid #fff;">${unread}</span>` : ''}
                 </button>
-                <div class="sunburst-wrap" style="--sb-col:rgba(255,172,216,0.22);">${renderMascot(user.mascotMood || (isT ? 'bookworm' : 'happy'), 66)}</div>
+                <div class="sunburst-wrap" style="--sb-col:rgba(255,172,216,0.22);">${renderMascot(isT ? 'bookworm' : 'happy', 66)}</div>
               </div>
             </div>
 
@@ -2453,7 +2541,7 @@
                 ${s.description ? `<p class="muted" style="margin:0;">${esc(s.description)}</p>` : ''}
                 ${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener" class="row" style="color:var(--sky);font-weight:800;text-decoration:none;gap:5px;"><span>Open Resource</span>${ico('external', 15)}</a>` : ''}
               </div>`;
-            }).join('')}</div>` : emptyStage('No Study Notes Here Yet', 'Ask Riya for quick step-by-step help or wait for your teacher to share notes!', 'bookworm', 'rgba(123,224,180,0.24)', `<button class="btn-3d btn-lilac btn-shimmer" data-act="open-riya">${ico('sparkles', 17)}<span>Ask Riya</span></button>`)}
+            }).join('')}</div>` : emptyStage('No Study Notes Here Yet', 'Ask RIA for quick step-by-step help or wait for your teacher to share notes!', 'bookworm', 'rgba(123,224,180,0.24)', `<button class="btn-3d btn-lilac btn-shimmer" data-act="open-riya">${ico('sparkles', 17)}<span>Ask RIA</span></button>`)}
           </div>`;
       }
 
@@ -2535,20 +2623,19 @@
               <button class="btn-3d btn-shimmer" data-act="modal-add-member">${ico('plus', 17)}<span>Add Classmate</span></button>
             </div>
             <div class="grid-2 stagger-1">${state.users.map(u => {
-              const fc = (FRAME_COLORS[u.avatarFrame] || FRAME_COLORS.rose).hex;
+              const fc = u.role === 'teacher' ? '#ffd87a' : '#ff88be';
               return `<div class="card tilt-3d row" style="border-color:${fc};">${renderAvatar(u, 54, fc)}<div style="flex:1;min-width:0;">
                 <div style="font-family:var(--font-ui);font-weight:800;font-size:16px;">${esc(u.name)} ${u.id === user.id ? '<span class="muted">(You)</span>' : ''}</div>
-                <div class="muted row" style="gap:5px;">${u.role === 'teacher' ? `<span class="row" style="gap:3px;color:var(--gold);">${ico('crown', 13)}<span>Teacher</span></span>` : `<span class="row" style="gap:3px;">${ico('cap', 13)}<span>Student</span></span>`}${u.statusTag ? ' • ' + esc(u.statusTag) : ''}</div>
+                <div class="muted row" style="gap:5px;">${u.role === 'teacher' ? `<span class="row" style="gap:3px;color:var(--gold);">${ico('crown', 13)}<span>Teacher</span></span>` : `<span class="row" style="gap:3px;">${ico('cap', 13)}<span>Student</span></span>`}</div>
                 ${u.bio ? `<div class="muted" style="font-size:12px;">${esc(u.bio)}</div>` : ''}
-              </div>${renderMascot(u.mascotMood || 'happy', 46)}</div>`;
+              </div>${renderMascot(u.role === 'teacher' ? 'bookworm' : 'happy', 46)}</div>`;
             }).join('')}</div>
           </div>`;
       }
 
-      /* ---- Profile & Settings (Clean Segmented Tabs) ---- */
+      /* ---- Profile & Settings (Name, Bio, DOB & Custom Photo via Datastore) ---- */
       function renderProfile(user) {
-        const fc = (FRAME_COLORS[user.avatarFrame] || FRAME_COLORS.rose).hex;
-        const ac = (ACCENT_THEMES[user.profileTheme] || ACCENT_THEMES.rose).hex;
+        const fc = user.role === 'teacher' ? '#ffd87a' : '#ff88be';
         const isT = user.role === 'teacher';
         const mySpot = state.spotlights.length + state.rojRockstars.length;
         const myRep = isT ? state.reports.length : state.reports.filter(r => r.shared && (r.studentUid === user.id || r.studentName.toLowerCase() === user.name.toLowerCase())).length;
@@ -2557,40 +2644,34 @@
         return `
           <div class="view-enter col">
             <div class="page-header">
-              <div><h1 class="page-title">Profile &amp; Studio</h1><div class="page-sub">Customize your RoseVerse experience</div></div>
+              <div><h1 class="page-title">Profile &amp; Studio</h1><div class="page-sub">Name, Bio, DOB &amp; Custom Profile Photo</div></div>
               <div class="row-wrap">
-                <button class="riya-header-chip" data-act="open-riya"><span class="riya-fab-orb">${ico('sparkles', 14)}</span><span>Ask Riya</span></button>
+                <button class="riya-header-chip" data-act="open-riya"><span class="riya-fab-orb">${ico('sparkles', 14)}</span><span>Ask RIA</span></button>
                 <button class="chip" data-act="replay-cutscene">${ico('door', 16)}<span>3D Intro</span></button>
               </div>
             </div>
 
             <div class="scroll-row stagger-1" style="margin-bottom:2px;">
               <button class="chip ${pTab === 'overview' ? 'selected' : ''}" data-act="profile-tab" data-ptab="overview">${ico('user', 15)}<span>Overview</span></button>
-              <button class="chip ${pTab === 'customize' ? 'selected' : ''}" data-act="profile-tab" data-ptab="customize">${ico('palette', 15)}<span>Customize</span></button>
+              <button class="chip ${pTab === 'customize' ? 'selected' : ''}" data-act="profile-tab" data-ptab="customize">${ico('edit', 15)}<span>Edit Profile</span></button>
               <button class="chip ${pTab === 'audio' ? 'selected' : ''}" data-act="profile-tab" data-ptab="audio">${ico('volume', 15)}<span>Audio &amp; Tools</span></button>
             </div>
 
             ${pTab === 'overview' ? `
-              <div class="card tilt-3d col stagger-1" style="border-color:${ac};align-items:center;text-align:center;overflow:hidden;">
+              <div class="card tilt-3d col stagger-1" style="border-color:${fc};align-items:center;text-align:center;overflow:hidden;">
                 <div class="row" style="gap:22px;padding:8px 0;">
                   ${renderAvatar(user, 96, fc)}
-                  <div class="sunburst-wrap" style="--sb-col:rgba(255,172,216,0.28);padding:10px;border-radius:26px;background:rgba(255,255,255,0.08);border:2px solid ${fc};">
-                    <span class="sunburst-rays"></span>
-                    ${renderMascot(user.mascotMood || 'happy', 80)}
-                  </div>
                 </div>
                 <h2 class="font-head" style="font-size:29px;">${esc(user.name)}</h2>
-                ${user.nickname ? `<div style="color:${fc};font-family:var(--font-ui);font-weight:800;">"${esc(user.nickname)}"</div>` : ''}
                 <div class="row-wrap" style="justify-content:center;">
                   <span class="tag-pill" style="background:${isT ? 'rgba(255,217,116,0.24)' : 'rgba(255,119,183,0.24)'};color:${isT ? 'var(--gold)' : 'var(--rose-bright)'};">${ico(isT ? 'crown' : 'cap', 13)}<span>${isT ? 'Teacher' : 'Student'}</span></span>
-                  ${user.statusTag ? `<span class="tag-pill" style="background:rgba(200,175,255,0.24);color:var(--lilac);">${ico('sparkles', 12)}<span>${esc(user.statusTag)}</span></span>` : ''}
                 </div>
-                ${user.bio ? `<p style="margin:0;color:var(--text-muted);max-width:460px;font-weight:600;">${esc(user.bio)}</p>` : ''}
-                <div class="muted">${[user.subject && 'Loves ' + user.subject, user.hobbies].filter(Boolean).join(' • ') || 'Tap Edit to add your favourite subject & hobbies'}</div>
-                ${user.dob ? `<div class="muted row" style="font-size:12px;gap:5px;">${ico('cake', 13)}<span>DOB (private to you): ${esc(user.dob)}</span></div>` : ''}
+                ${user.bio ? `<p style="margin:0;color:var(--text-muted);max-width:460px;font-weight:600;">${esc(user.bio)}</p>` : `<div class="muted">No bio added yet — tap Edit Profile to add one.</div>`}
+                ${user.dob ? `<div class="muted row" style="font-size:12px;gap:5px;">${ico('cake', 13)}<span>DOB: ${esc(user.dob)}</span></div>` : ''}
                 <div class="row-wrap" style="justify-content:center;margin-top:4px;">
-                  <label class="btn-3d btn-shimmer" style="cursor:pointer;">${ico('camera', 17)}<span>Upload Photo</span><input type="file" accept="image/*" id="avatar-file-input" hidden/></label>
-                  <button class="btn-3d btn-lilac" data-act="modal-edit-profile">${ico('edit', 17)}<span>Edit Profile</span></button>
+                  <label class="btn-3d btn-shimmer" style="cursor:pointer;">${ico('camera', 17)}<span>${user.photo ? 'Change Photo' : 'Upload Photo'}</span><input type="file" accept="image/*" id="avatar-file-input" hidden/></label>
+                  ${user.photo ? `<button class="btn-3d btn-danger" data-act="remove-photo">${ico('trash', 17)}<span>Remove Photo</span></button>` : ''}
+                  <button class="btn-3d btn-lilac" data-act="modal-edit-profile">${ico('edit', 17)}<span>Edit Name, Bio &amp; DOB</span></button>
                 </div>
               </div>
 
@@ -2617,13 +2698,21 @@
                 <button class="btn-3d btn-danger" style="flex:1;" data-act="delete-account">${ico('trash', 17)}<span>Delete Account</span></button>
               </div>
             ` : pTab === 'customize' ? `
-              <div class="card tilt-3d col stagger-1" style="border-color:${ac};">
-                <div class="row">${medallion('palette', '#fff', '#ff8bc4', '#c9387c', 40, false)}<h3 class="font-head">Customize Profile</h3></div>
-                <div><div class="label">Companion Mood</div><div class="scroll-row">${MASCOT_MOODS.map(m => `<button class="chip ${user.mascotMood === m.key ? 'selected' : ''}" data-act="set-mood" data-val="${m.key}">${ico(moodIconName(m.key), 15)}<span>${m.label}</span></button>`).join('')}</div></div>
-                <div><div class="label">Avatar Frame</div><div class="scroll-row">${Object.entries(FRAME_COLORS).map(([k, v]) => `<button class="chip ${user.avatarFrame === k ? 'selected' : ''}" data-act="set-frame" data-val="${k}"><span style="width:13px;height:13px;border-radius:50%;background:${v.hex};border:1.5px solid #fff;box-shadow:0 0 6px ${v.hex};"></span><span>${v.label}</span></button>`).join('')}</div></div>
-                <div><div class="label">Status Chip</div><div class="scroll-row">${STATUS_TAGS.map(t => `<button class="chip ${user.statusTag === t ? 'selected' : ''}" data-act="set-status" data-val="${esc(t)}">${ico('sparkles', 13)}<span>${esc(t)}</span></button>`).join('')}</div></div>
-                <div><div class="label">Card Accent Theme</div><div class="scroll-row">${Object.entries(ACCENT_THEMES).map(([k, v]) => `<button class="chip ${user.profileTheme === k ? 'selected' : ''}" data-act="set-theme" data-val="${k}"><span style="width:13px;height:13px;border-radius:50%;background:${v.hex};border:1.5px solid #fff;box-shadow:0 0 6px ${v.hex};"></span><span>${v.label}</span></button>`).join('')}</div></div>
-                ${renderToggleRow('cake', 'Show My Birthday Banner', 'Let Class 7 – Rose celebrate your special day', user.showBirthdayBanner !== false, 'toggle-bday')}
+              <div class="card tilt-3d col stagger-1" style="border-color:${fc};">
+                <div class="row">${medallion('user', '#fff', '#ff8bc4', '#c9387c', 40, false)}<div><h3 class="font-head">Customize Profile</h3><div class="muted">Saved automatically to Datastore</div></div></div>
+                <div class="row-wrap" style="align-items:center;gap:14px;padding:6px 0;">
+                  ${renderAvatar(user, 76, fc)}
+                  <div class="row-wrap">
+                    <label class="btn-3d btn-shimmer btn-sm" style="cursor:pointer;">${ico('camera', 16)}<span>${user.photo ? 'Change Photo' : 'Custom Profile Photo'}</span><input type="file" accept="image/*" id="avatar-file-input" hidden/></label>
+                    ${user.photo ? `<button type="button" class="btn-3d btn-danger btn-sm" data-act="remove-photo">${ico('trash', 15)}<span>Remove</span></button>` : ''}
+                  </div>
+                </div>
+                <form id="profile-customize-form" class="col">
+                  <div><label class="label">Name</label><input class="input" name="name" value="${esc(user.name)}" required placeholder="Your display name"/></div>
+                  <div><label class="label">Bio</label><textarea class="textarea" name="bio" placeholder="Write a short bio about yourself...">${esc(user.bio || '')}</textarea></div>
+                  <div><label class="label">Date of Birth (DOB)</label><input class="input" name="dob" value="${esc(user.dob || '')}" placeholder="DD/MM/YYYY"/></div>
+                  <button type="submit" class="btn-3d btn-shimmer">${ico('check', 17)}<span>Save Profile</span></button>
+                </form>
               </div>
             ` : `
               <div class="card card-lilac tilt-3d col stagger-1">
@@ -2644,7 +2733,7 @@
               </div>
 
               <div class="card tilt-3d col stagger-2">
-                <div class="row">${medallion('save', '#fff', '#79bcff', '#2e6ec9', 40, false)}<h3 class="font-head">Backup &amp; Teacher Tools</h3></div>
+                <div class="row">${medallion('save', '#fff', '#79bcff', '#2e6ec9', 40, false)}<h3 class="font-head">Datastore Backup &amp; Teacher Tools</h3></div>
                 <div class="row-wrap">
                   <button class="btn-3d btn-sky btn-sm" data-act="export-json">${ico('download', 16)}<span>Export Backup JSON</span></button>
                   <label class="chip" style="cursor:pointer;">${ico('upload', 15)}<span>Import Backup JSON</span><input type="file" accept="application/json" id="import-json-input" hidden/></label>
@@ -2665,47 +2754,193 @@
         </div>`;
       }
 
-      /* ---- Ask Riya ---- */
+      /* ---- Ask RIA (pronounced "Riya") ---- */
       function renderRiyaDrawer() {
         if (!ui.riyaOpen) return '';
+        const prompts = ['Latest notices', 'Study notes', 'Birthdays today', '15% of 240', 'Tell me a fun fact'];
         return `
           <div class="modal-backdrop" data-act="close-riya">
             <div class="modal col" onclick="event.stopPropagation()">
               <div class="row-between">
                 <div class="row">
                   <div class="sunburst-wrap" style="--sb-col:rgba(255,217,116,0.28);">${renderMascot('bookworm', 54)}</div>
-                  <div><h3 class="font-head" style="color:var(--rose-bright);">Ask Riya</h3><div class="muted">Real-time browser helper • voice says "Riya"</div></div>
+                  <div><h3 class="font-head" style="color:var(--rose-bright);">Ask RIA</h3><div class="muted">Smart classroom helper • pronounced "Riya"</div></div>
                 </div>
                 <button class="ico-btn" data-act="close-riya" aria-label="Close">${ico('close', 18)}</button>
               </div>
-              <div class="col" style="max-height:290px;overflow-y:auto;padding:4px;" id="riya-log">
+              <div class="scroll-row">${prompts.map(p => `<button type="button" class="chip" data-act="riya-quick" data-q="${esc(p)}" style="min-height:36px;padding:4px 12px;font-size:12px;">${esc(p)}</button>`).join('')}</div>
+              <div class="col" style="max-height:280px;overflow-y:auto;padding:4px;" id="riya-log">
                 ${state.riyaMessages.map(m => `<div class="bubble ${m.role === 'user' ? 'mine' : ''}" style="align-self:${m.role === 'user' ? 'flex-end' : 'flex-start'};max-width:92%;">${esc(m.text)}${m.role === 'riya' ? `<div><button class="chip" data-act="speak-riya" data-text="${esc(m.text)}" style="margin-top:8px;min-height:34px;padding:4px 12px;font-size:12px;">${ico('volume', 14)}<span>Listen</span></button></div>` : ''}</div>`).join('')}
               </div>
-              <form id="riya-form" class="row"><input class="input" id="riya-input" placeholder="Ask about announcements, study, reports..." required/><button class="btn-3d btn-shimmer" type="submit">${ico('send', 16)}<span>Ask</span></button></form>
+              <form id="riya-form" class="row"><input class="input" id="riya-input" autocomplete="off" placeholder="Ask RIA anything about class, study, math..." required/><button class="btn-3d btn-shimmer" type="submit">${ico('send', 16)}<span>Ask</span></button></form>
             </div>
           </div>`;
       }
 
+      function trySolveMath(raw) {
+        const clean = raw.toLowerCase().trim();
+        const pct = clean.match(/(\d+(?:\.\d+)?)\s*%\s*of\s*(\d+(?:\.\d+)?)/);
+        if (pct) {
+          const p = parseFloat(pct[1]), v = parseFloat(pct[2]);
+          const ans = +(p * v / 100).toFixed(4);
+          return `${p}% of ${v} = (${p} / 100) × ${v} = ${ans}!`;
+        }
+        const sq = clean.match(/(?:sqrt|square root of)\s*(\d+(?:\.\d+)?)/);
+        if (sq) {
+          const n = parseFloat(sq[1]);
+          return `The square root of ${n} is ${+Math.sqrt(n).toFixed(4)}.`;
+        }
+        const exprMatch = clean.match(/(?:what is|solve|calculate|=|\?)?\s*(-?\d+(?:\.\d+)?)\s*([\+\-\*x×÷\/\^])\s*(-?\d+(?:\.\d+)?)\s*\??$/i);
+        if (exprMatch) {
+          const a = parseFloat(exprMatch[1]), op = exprMatch[2], b = parseFloat(exprMatch[3]);
+          let res = null;
+          if (op === '+') res = a + b;
+          else if (op === '-') res = a - b;
+          else if (op === '*' || op === 'x' || op === '×') res = a * b;
+          else if (op === '/' || op === '÷') res = b === 0 ? null : a / b;
+          else if (op === '^') res = Math.pow(a, b);
+          if (res !== null && isFinite(res)) return `${a} ${op} ${b} = ${+res.toFixed(4)}!`;
+          if (b === 0 && (op === '/' || op === '÷')) return `Division by zero isn't defined in math — try a non-zero divisor!`;
+        }
+        return null;
+      }
+
       function answerRiya(q0) {
-        const q = q0.toLowerCase();
+        const user = currentUser();
+        const uName = user ? user.name : 'friend';
+        const q = String(q0 || '').trim().toLowerCase();
+        const recentBot = state.riyaMessages.filter(m => m.role === 'riya').slice(-5).map(m => m.text);
+        const pickFresh = (pool) => {
+          const fresh = pool.filter(item => !recentBot.includes(item));
+          const src = fresh.length ? fresh : pool;
+          return src[Math.floor(Math.random() * src.length)];
+        };
+
+        const mathAns = trySolveMath(q0);
+        if (mathAns) return mathAns;
+
+        if (/^(hi+|he+y+|hello+|namaste|hii+|yo+|sup|good morning|good afternoon|good evening)\b/.test(q)) {
+          return pickFresh([
+            `Hey ${uName}! Welcome back to RoseVerse — I'm RIA. Want me to check today's notices, study notes, or help solve a question?`,
+            `Namaste ${uName}! I'm RIA, ready to help Class 7 – Rose. Ask me about math, science, upcoming events, or chat tricks!`,
+            `Hi ${uName}! Nice to see you here. Currently there are ${state.announcements.length} announcement(s) and ${state.studyMaterials.length} study note(s) saved.`
+          ]);
+        }
+
+        if (q.includes('who are you') || q.includes('your name') || q === 'ria' || q === 'riya' || q.includes('what can you do')) {
+          return pickFresh([
+            `I'm RIA (pronounced "Riya"), your Class 7 – Rose smart companion! I can check class announcements, filter study notes, look up birthdays, solve quick math, and explain science or grammar topics.`,
+            `My name is RIA — you pronounce it "Riya"! Think of me as your pocket study buddy & RoseVerse guide for notices, reports, quizzes, and quick explanations.`
+          ]);
+        }
+
+        if (q.includes('how are you') || q.includes('kaise ho') || q.includes("what's up") || q.includes('whats up')) {
+          return pickFresh([
+            `Doing sparkling great in our 3D rose cosmos, ${uName}! What are we learning or checking today?`,
+            `Feeling bright and ready to help, ${uName}! Need study notes, a quick quiz tip, or a class update?`
+          ]);
+        }
+
+        if (/^(thanks|thank you|thx|ty|ok+|okay|cool|nice|great|bye|goodbye)\b/.test(q)) {
+          return pickFresh([
+            `You're welcome, ${uName}! Ping me anytime in Ask RIA whenever you need help.`,
+            `Glad to help, ${uName}! Have an awesome time in Class 7 – Rose.`,
+            `Anytime! Remember you can also turn on Lo-Fi Focus at the bottom-left while studying.`
+          ]);
+        }
+
+        if (q.includes('joke') || q.includes('funny') || q.includes('riddle')) {
+          return pickFresh([
+            `Why was the math book sad? Because it had too many problems! 😄`,
+            `Why did the biology student break up with the physics student? They had no chemistry!`,
+            `Riddle: What has keys that open no locks, space without a room, and lets you enter without going inside? A keyboard!`,
+            `Why are obtuse angles always so depressed? Because they're never right!`
+          ]);
+        }
+
+        if (q.includes('fact') || q.includes('science fact') || q.includes('motivat') || q.includes('quote')) {
+          return pickFresh([
+            `Fun fact: Venus spins backwards compared to almost every other planet in our solar system — so the sun rises in the west there!`,
+            `Fun fact: Your heart beats roughly 100,000 times a day, pumping blood through nearly 96,000 km of vessels.`,
+            `Study boost: Reviewing notes for 10 minutes right after class helps your brain remember up to 3x more!`,
+            `Fun fact: Honey never spoils — archaeologists have found 3,000-year-old honey in tombs that is still edible!`
+          ]);
+        }
+
         if (q.includes('announcement') || q.includes('homework') || q.includes('notice')) {
-          return state.announcements.length ? `Latest announcement: "${state.announcements[0].title}" — ${state.announcements[0].body}` : 'No announcements yet! Teachers can post one right from Home.';
+          if (!state.announcements.length) return `No announcements posted yet, ${uName}. Teachers can publish one right from Home -> Teacher Quick Create Hub.`;
+          const top = state.announcements.slice(0, 3).map((a, i) => `${i + 1}) "${a.title}": ${a.body}`).join(' | ');
+          return `Latest announcement(s): ${top}`;
         }
-        if (q.includes('study') || q.includes('note')) {
-          return state.studyMaterials.length ? `There are ${state.studyMaterials.length} study note(s). Latest: "${state.studyMaterials[0].title}" (${state.studyMaterials[0].subject}).` : 'No study notes added yet. Open Study Zone to get started!';
+
+        if (q.includes('study') || q.includes('note') || q.includes('material')) {
+          const matchedSubj = STUDY_SUBJECTS.slice(1).find(s => q.includes(s.toLowerCase()) || (s === 'Mathematics' && q.includes('math')));
+          const list = matchedSubj ? state.studyMaterials.filter(m => m.subject === matchedSubj) : state.studyMaterials;
+          if (!list.length) return matchedSubj ? `No ${matchedSubj} study notes saved yet, ${uName} — ask a Class 7 – Rose teacher to add one or ask me a ${matchedSubj} question directly!` : 'No study notes added yet. Open Study Zone to get started, or ask me a Science, Math, or English question right here!';
+          return `Found ${list.length} ${matchedSubj || ''} study note(s): ${list.slice(0, 3).map(m => `"${m.title}" (${m.subject})`).join(', ')}.`;
         }
-        if (q.includes('report')) return `There are ${state.reports.length} monthly report card(s) saved in RoseVerse. Check Report Cards on the menu!`;
-        if (q.includes('rockstar') || q.includes('spotlight') || q.includes('star')) {
-          return state.rojRockstars.length ? `Latest Roj Rockstar: ${state.rojRockstars[0].names} (${state.rojRockstars[0].badge})!` : 'No Roj Rockstar awarded yet — teachers can award daily stars from Home!';
+
+        if (q.includes('report')) {
+          const mine = user && user.role !== 'teacher'
+            ? state.reports.filter(r => r.shared && (r.studentUid === user.id || r.studentName.toLowerCase() === user.name.toLowerCase()))
+            : state.reports;
+          if (!mine.length) return `There are ${state.reports.length} total report card(s) in RoseVerse, and none assigned to you yet. Open Report Cards in the navigation to check anytime.`;
+          return `You have ${mine.length} report card(s)! Latest (${mine[0].monthLabel}): Progress — "${mine[0].progress}", Strengths — "${mine[0].qualities}".`;
         }
-        if (q.includes('event') || q.includes('capsule')) {
+
+        if (q.includes('rockstar') || q.includes('spotlight') || q.includes('star') || q.includes('appreciat')) {
+          const parts = [];
+          if (state.rojRockstars.length) parts.push(`Latest Roj Rockstar: ${state.rojRockstars[0].names} (${state.rojRockstars[0].badge}) — "${state.rojRockstars[0].reason}"`);
+          if (state.spotlights.length) parts.push(`Latest Spotlight: "${state.spotlights[0].title}"`);
+          return parts.length ? parts.join(' | ') : 'No Roj Rockstars or Spotlights awarded yet — check the Spotlight tab!';
+        }
+
+        if (q.includes('memor') || q.includes('photo') || q.includes('scrapbook')) {
+          if (!state.memories.length) return `No scrapbook memories published yet (${state.memorySubmissions.filter(x => x.status === 'pending').length} waiting for teacher review). Head to Memories to share a moment!`;
+          return `There are ${state.memories.length} class memories saved! Latest (${state.memories[0].category}): "${state.memories[0].caption}" by ${state.memories[0].authorName}.`;
+        }
+
+        if (q.includes('event') || q.includes('capsule') || q.includes('time')) {
           const days = Math.max(0, Math.ceil((new Date(state.capsuleDate).getTime() - Date.now()) / 86400000));
-          return `Your Time Capsule opens in ${days} day(s), and you have ${state.events.length} upcoming event(s).`;
+          const evTxt = state.events.length ? `Next event: "${state.events[0].title}" on ${fmtDate(state.events[0].date)}.` : 'No upcoming events added yet.';
+          return `Time Capsule "${state.capsuleTitle}" opens in ${days} day(s) with ${state.capsuleEntries.length} sealed letter(s). ${evTxt}`;
         }
-        if (q.includes('whisper') || q.includes('private') || q.includes('chat')) {
-          return 'In Class Chat, type /whisper to open the clickable classmate dropdown and send a private message visible only to sender and recipient!';
+
+        if (q.includes('birthday') || q.includes('bday') || q.includes('dob')) {
+          const todayBdays = state.users.filter(u => isBirthdayToday(u.dob));
+          if (todayBdays.length) return `Today's birthday celebration is for: ${todayBdays.map(u => `${u.name} (${u.role})`).join(', ')}! Open Home to launch a 3D Birthday Card!`;
+          return `No birthdays matching today's date in the roster yet. Add your DOB under Profile -> Edit Profile so Class 7 – Rose can celebrate your special day!`;
         }
-        return "I'm Riya, your cozy RoseVerse helper! Try asking about announcements, study notes, report cards, Roj Rockstars, events, or how to whisper in chat.";
+
+        if (q.includes('teacher') || q.includes('classmate') || q.includes('roster') || q.includes('member') || q.includes('who is in')) {
+          const teachers = state.users.filter(u => u.role === 'teacher').map(u => u.name);
+          const students = state.users.filter(u => u.role !== 'teacher').map(u => u.name);
+          return `Class 7 – Rose directory has ${teachers.length} teacher(s)${teachers.length ? ' (' + teachers.join(', ') + ')' : ''} and ${students.length} student(s). Visit the Class tab to see everyone!`;
+        }
+
+        if (q.includes('whisper') || q.includes('private') || q.includes('chat') || q.includes('poll')) {
+          return `In Class Chat, type /whisper to pick a classmate privately, or tap the + attach button to drop a Live Poll, Class Note, image, video, or audio clip!`;
+        }
+
+        if (q.includes('lofi') || q.includes('lo-fi') || q.includes('music') || q.includes('sound')) {
+          return `Tap the Lo-Fi Focus pill in the bottom-left corner for soothing ambient study chords, or adjust UI/Celebration sound volumes inside Profile -> Audio & Tools.`;
+        }
+
+        if (q.includes('profile') || q.includes('avatar') || q.includes('bio') || q.includes('name')) {
+          return `Open Profile -> Edit Profile to update your Name, Bio, DOB, or upload a Custom Profile Photo saved directly to our Datastore!`;
+        }
+
+        if (q.includes('photosynthesis')) return `Photosynthesis is how green plants make food (glucose) using sunlight, carbon dioxide (CO₂), and water (H₂O) inside chlorophyll, releasing oxygen (O₂)!`;
+        if (q.includes('heart') || q.includes('blood')) return `The human heart has 4 chambers (2 atria, 2 ventricles) and pumps oxygenated blood around the body while sending deoxygenated blood to the lungs.`;
+        if (q.includes('acid') || q.includes('base')) return `Acids taste sour and turn blue litmus red (pH < 7); bases feel soapy, taste bitter, and turn red litmus blue (pH > 7). Neutral water has pH 7!`;
+        if (q.includes('noun') || q.includes('verb') || q.includes('adjective')) return `Quick grammar check: a Noun names a person/place/thing, a Verb shows action or state, and an Adjective describes a noun!`;
+        if (q.includes('area') || q.includes('perimeter') || q.includes('triangle')) return `Handy formulas: Rectangle Perimeter = 2(l + b), Rectangle Area = l × b, Triangle Area = ½ × base × height, Circle Circumference = 2πr.`;
+
+        return pickFresh([
+          `Here's what I spotted for "${q0.slice(0, 42)}": try asking me about "latest notices", "study notes", "birthdays today", a math expression like "25% of 160", or a Science/English topic!`,
+          `Good question, ${uName}! While I don't have an exact match for "${q0.slice(0, 36)}", I can look up RoseVerse announcements, report cards, Class directory, Time Capsule countdown, or calculate math for you.`,
+          `Hmm, I'm not sure about "${q0.slice(0, 36)}" yet — try asking "tell me a joke", "photosynthesis", "upcoming events", or "how to whisper"!`
+        ]);
       }
 
       /* ---- Shareable PNG Birthday Card Generator ---- */
@@ -2816,12 +3051,9 @@
         } else if (m.type === 'edit-profile') {
           title = 'Edit Profile';
           body = `<form id="modal-form" class="col">
-            <div><label class="label">Display Name</label><input class="input" name="name" value="${esc(user.name)}" required/></div>
-            <div><label class="label">Nickname / Title</label><input class="input" name="nickname" value="${esc(user.nickname || '')}"/></div>
-            <div><label class="label">Bio / About Me</label><textarea class="textarea" name="bio">${esc(user.bio || '')}</textarea></div>
-            <div><label class="label">Favourite Subject</label><input class="input" name="subject" value="${esc(user.subject || '')}"/></div>
-            <div><label class="label">Hobbies</label><input class="input" name="hobbies" value="${esc(user.hobbies || '')}"/></div>
-            <div><label class="label">DOB (private, plain text)</label><input class="input" name="dob" value="${esc(user.dob || '')}" placeholder="DD/MM/YYYY"/></div>
+            <div><label class="label">Name</label><input class="input" name="name" value="${esc(user.name)}" required/></div>
+            <div><label class="label">Bio</label><textarea class="textarea" name="bio" placeholder="Tell Class 7 – Rose about yourself...">${esc(user.bio || '')}</textarea></div>
+            <div><label class="label">Date of Birth (DOB)</label><input class="input" name="dob" value="${esc(user.dob || '')}" placeholder="DD/MM/YYYY"/></div>
             <button class="btn-3d btn-shimmer" type="submit">${ico('check', 17)}<span>Save Profile</span></button>
           </form>`;
         } else if (m.type === 'add-member') {
@@ -2860,8 +3092,8 @@
           title = 'How RoseVerse 3D Works';
           body = `<div class="col">
             <div class="card card-rose tilt-3d"><div style="font-family:var(--font-ui);font-weight:800;color:#fff;">1. Living 3D Cosmos &amp; Portal Warps</div><div class="muted mt-1">Tilt your pointer or touch cards across Home, Study, and Spotlights to bend liquid glass. Switching sections warps the Three.js starfield!</div></div>
-            <div class="card card-lilac tilt-3d"><div style="font-family:var(--font-ui);font-weight:800;color:#fff;">2. Private Whispers &amp; Riya Voice</div><div class="muted mt-1">Type <b>/whisper</b> in Class Chat to pick a classmate, or tap <b>Ask Riya</b> anytime to search notices, notes, and hear answers read aloud.</div></div>
-            <div class="card card-gold tilt-3d"><div style="font-family:var(--font-ui);font-weight:800;color:#fff;">3. Teacher Studio &amp; Lo-Fi Focus</div><div class="muted mt-1">Teachers unlock Quick Create, Pending Approvals, Roj Rockstars &amp; Report Cards (default code: <b>ROSE7</b>). Toggle <b>Lo-Fi Focus</b> bottom-left while studying!</div></div>
+            <div class="card card-lilac tilt-3d"><div style="font-family:var(--font-ui);font-weight:800;color:#fff;">2. Private Whispers &amp; RIA Voice</div><div class="muted mt-1">Type <b>/whisper</b> in Class Chat to pick a classmate, or tap <b>Ask RIA</b> (pronounced "Riya") anytime to search notices, notes, solve quick math, and hear answers read aloud.</div></div>
+            <div class="card card-gold tilt-3d"><div style="font-family:var(--font-ui);font-weight:800;color:#fff;">3. Teacher Studio &amp; Lo-Fi Focus</div><div class="muted mt-1">Teachers unlock Quick Create, Pending Approvals, Roj Rockstars &amp; Report Cards using the Teacher Code. Toggle <b>Lo-Fi Focus</b> bottom-left while studying!</div></div>
             <button class="btn-3d btn-shimmer" data-act="close-modal">${ico('check', 17)}<span>Got It!</span></button>
           </div>`;
         } else if (m.type === 'notifs') {
@@ -2918,9 +3150,9 @@
         root.innerHTML = `
           <div class="app-shell">
             <aside class="side-rail">
-              <div class="brand-lockup">${renderMascot(user.mascotMood || 'happy', 44)}<div><div class="brand-title">RoseVerse</div><div class="brand-sub">${user.role === 'teacher' ? 'Teacher Studio' : 'Class 7 – Rose'}</div></div></div>
+              <div class="brand-lockup">${renderMascot(user.role === 'teacher' ? 'bookworm' : 'happy', 44)}<div><div class="brand-title">RoseVerse</div><div class="brand-sub">${user.role === 'teacher' ? 'Teacher Studio' : 'Class 7 – Rose'}</div></div></div>
               ${tabs.map(t => `<button class="nav-btn ${ui.tab === t.id ? 'active' : ''}" data-act="go-tab" data-tab="${t.id}"><span class="nav-ico">${ico(t.icon, 18)}</span><span>${t.label}</span>${t.id === 'home' && unread ? `<span class="nav-badge">${unread}</span>` : ''}</button>`).join('')}
-              <div style="margin-top:auto;padding-top:10px;"><button class="riya-header-chip" style="width:100%;justify-content:center;" data-act="open-riya"><span class="riya-fab-orb">${ico('sparkles', 14)}</span><span>Ask Riya</span></button></div>
+              <div style="margin-top:auto;padding-top:10px;"><button class="riya-header-chip" style="width:100%;justify-content:center;" data-act="open-riya"><span class="riya-fab-orb">${ico('sparkles', 14)}</span><span>Ask RIA</span></button></div>
             </aside>
             <main class="main-area">${viewHtml}</main>
           </div>
@@ -2948,8 +3180,7 @@
         else if (act === 'auth-mode') { ui.authMode = el.getAttribute('data-mode'); sfx.pop(); render(); }
         else if (act === 'auth-back') { ui.authMode = 'welcome'; sfx.pop(); render(); }
         else if (act === 'toggle-pw') { ui.showPw = !ui.showPw; render(); }
-        else if (act === 'forgot-pw') { toast('Accounts are saved in this browser — tap New Account or Quick Switch below.'); }
-        else if (act === 'switch-user') { state.currentUserId = el.getAttribute('data-uid'); saveState(); triggerPortalWarp('RoseVerse'); ui.tab = 'home'; render(); }
+        else if (act === 'forgot-pw') { toast('Accounts are saved locally — tap Continue as Student or Teacher to create a new account.'); }
         else if (act === 'go-tab') {
           const nextTab = el.getAttribute('data-tab');
           const tabNames = { home: 'Home Universe', chat: 'Class Chat', spotlight: 'Spotlights', memories: 'Memories', study: 'Study Zone', reports: 'Report Cards', fun: 'Fun Arcade', events: 'Time Capsule', roster: 'Class Directory', profile: 'Profile Studio' };
@@ -2999,11 +3230,7 @@
         else if (act === 'quiz-pick') { if (ui.quizPicked !== null) return; const idx = parseInt(el.getAttribute('data-idx'), 10); ui.quizPicked = idx; if (idx === QUIZ_QUESTIONS[ui.quizIdx].ans) { ui.quizScore++; sfx.celebrate(); } else sfx.error(); render(); }
         else if (act === 'quiz-next') { ui.quizPicked = null; if (ui.quizIdx < QUIZ_QUESTIONS.length - 1) ui.quizIdx++; else { ui.quizDone = true; triggerFx('confetti'); sfx.celebrate(); } render(); }
         else if (act === 'quiz-restart') { ui.quizIdx = 0; ui.quizScore = 0; ui.quizDone = false; ui.quizPicked = null; sfx.pop(); render(); }
-        else if (act === 'set-mood' && user) { user.mascotMood = el.getAttribute('data-val'); saveState(); sfx.giggle(); render(); }
-        else if (act === 'set-frame' && user) { user.avatarFrame = el.getAttribute('data-val'); saveState(); sfx.pop(); render(); }
-        else if (act === 'set-status' && user) { const v = el.getAttribute('data-val'); user.statusTag = user.statusTag === v ? '' : v; saveState(); sfx.pop(); render(); }
-        else if (act === 'set-theme' && user) { user.profileTheme = el.getAttribute('data-val'); saveState(); sfx.pop(); render(); }
-        else if (act === 'toggle-bday' && user) { user.showBirthdayBanner = user.showBirthdayBanner === false ? true : false; saveState(); sfx.toggle(user.showBirthdayBanner); render(); }
+        else if (act === 'remove-photo' && user) { user.photo = ''; rvDatastore.savePhoto(user.id, ''); saveState(); toast('Photo removed.'); render(); }
         else if (act === 'toggle-sound') { state.prefs.soundEnabled = !state.prefs.soundEnabled; saveState(); if (state.prefs.soundEnabled) sfx.toggle(true); render(); }
         else if (act === 'toggle-ui-sfx') { state.prefs.uiSounds = !state.prefs.uiSounds; saveState(); sfx.toggle(state.prefs.uiSounds); render(); }
         else if (act === 'toggle-notif-sfx') { state.prefs.notifSounds = !state.prefs.notifSounds; saveState(); sfx.toggle(state.prefs.notifSounds); render(); }
@@ -3016,9 +3243,18 @@
           const a = document.createElement('a'); a.download = 'roseverse-backup.json'; a.href = URL.createObjectURL(blob); a.click();
           toast('Backup exported!');
         } else if (act === 'logout') { state.currentUserId = null; ui.authMode = 'welcome'; saveState(); render(); }
-        else if (act === 'delete-account' && user) { state.users = state.users.filter(u => u.id !== user.id); state.currentUserId = null; ui.authMode = 'welcome'; saveState(); toast('Account deleted.'); render(); }
-        else if (act === 'open-riya') { ui.riyaOpen = true; sfx.pop(); render(); }
+        else if (act === 'delete-account' && user) { rvDatastore.savePhoto(user.id, ''); state.users = state.users.filter(u => u.id !== user.id); state.currentUserId = null; ui.authMode = 'welcome'; saveState(); toast('Account deleted.'); render(); }
+        else if (act === 'open-riya') { ui.riyaOpen = true; sfx.pop(); render(); const ri = document.getElementById('riya-input'); if (ri) ri.focus(); }
         else if (act === 'close-riya') { ui.riyaOpen = false; render(); }
+        else if (act === 'riya-quick') {
+          const q = el.getAttribute('data-q') || '';
+          if (q) {
+            state.riyaMessages.push({ id: uid('rq'), role: 'user', text: q });
+            state.riyaMessages.push({ id: uid('ra'), role: 'riya', text: answerRiya(q) });
+            saveState(); sfx.pop(); render();
+            const ri = document.getElementById('riya-input'); if (ri) ri.focus();
+          }
+        }
         else if (act === 'speak-riya') { const bw = document.getElementById('bday-wish-input'); speakRiya(bw ? bw.value : el.getAttribute('data-text')); }
         else if (act === 'close-modal') { ui.modal = null; render(); }
         else if (act === 'open-notifs') { ui.modal = { type: 'notifs' }; sfx.pop(); render(); }
@@ -3059,7 +3295,14 @@
       document.addEventListener('change', (e) => {
         const user = currentUser();
         if (e.target.id === 'avatar-file-input' && user && e.target.files[0]) {
-          const r = new FileReader(); r.onload = () => { user.photo = r.result; saveState(); toast('Photo updated!'); render(); }; r.readAsDataURL(e.target.files[0]);
+          compressAvatar(e.target.files[0], (dataUrl) => {
+            user.photo = dataUrl;
+            rvDatastore.savePhoto(user.id, dataUrl);
+            saveState();
+            sfx.pop();
+            toast('Profile photo saved to Datastore!');
+            render();
+          });
         }
         if (e.target.id === 'import-json-input' && e.target.files[0]) {
           const r = new FileReader(); r.onload = () => {
@@ -3102,9 +3345,7 @@
           const nu = {
             id: uid('usr'), name: String(fd.get('name') || '').trim(), email, pwHash,
             role: isT ? 'teacher' : 'student', dob: String(fd.get('dob') || '').trim(),
-            subject: String(fd.get('subject') || '').trim(), hobbies: String(fd.get('hobbies') || '').trim(),
-            nickname: '', bio: '', statusTag: 'Happy', mascotMood: isT ? 'bookworm' : 'happy',
-            avatarFrame: isT ? 'gold' : 'rose', profileTheme: isT ? 'gold' : 'rose', showBirthdayBanner: true, photo: ''
+            bio: '', photo: ''
           };
           state.users.push(nu); state.currentUserId = nu.id; saveState(); sfx.celebrate(); triggerFx('confetti');
           toast(`Welcome to RoseVerse, ${nu.name}!`); ui.tab = 'home'; render(); return;
@@ -3139,7 +3380,15 @@
           const inp = document.getElementById('riya-input'), q = (inp && inp.value.trim()) || ''; if (!q) return;
           state.riyaMessages.push({ id: uid('rq'), role: 'user', text: q });
           state.riyaMessages.push({ id: uid('ra'), role: 'riya', text: answerRiya(q) });
-          saveState(); sfx.pop(); render(); return;
+          saveState(); sfx.pop(); render();
+          const ri = document.getElementById('riya-input'); if (ri) ri.focus();
+          return;
+        }
+        if (form.id === 'profile-customize-form' && user) {
+          user.name = String(fd.get('name')).trim() || user.name;
+          user.bio = String(fd.get('bio')).trim();
+          user.dob = String(fd.get('dob')).trim();
+          saveState(); sfx.pop(); toast('Profile saved to Datastore!'); render(); return;
         }
         if (form.id === 'modal-form' && ui.modal && user) {
           const t = ui.modal.type;
@@ -3166,8 +3415,8 @@
           else if (t === 'group') { const ng = { id: uid('grp'), name: String(fd.get('name')).trim(), description: String(fd.get('description')).trim(), emoji: String(fd.get('emoji') || '🌸'), themeKey: String(fd.get('themeKey') || 'rose'), isDefault: false, createdBy: user.id, lastPreview: 'Group created!', lastAt: Date.now() }; state.chatGroups.push(ng); ui.activeGroupId = ng.id; ui.mobileChatInConvo = true; }
           else if (t === 'poll') { const grp = state.chatGroups.find(g => g.id === ui.activeGroupId) || state.chatGroups[0]; const opts = ['opt1', 'opt2', 'opt3', 'opt4'].map(k => String(fd.get(k) || '').trim()).filter(Boolean).map((txt, i) => ({ id: 'o_' + i, text: txt, voters: [] })); state.chatMessages.push({ id: uid('msg'), groupId: grp.id, senderUid: user.id, senderName: user.name, senderRole: user.role, kind: 'poll', pollQuestion: String(fd.get('question')).trim(), pollOptions: opts, reactions: {}, deleted: false, at: Date.now() }); grp.lastPreview = '📊 Poll'; grp.lastAt = Date.now(); }
           else if (t === 'note') { const grp = state.chatGroups.find(g => g.id === ui.activeGroupId) || state.chatGroups[0]; state.chatMessages.push({ id: uid('msg'), groupId: grp.id, senderUid: user.id, senderName: user.name, senderRole: user.role, kind: 'note', text: String(fd.get('body')).trim(), reactions: {}, deleted: false, at: Date.now() }); grp.lastPreview = '📝 Note'; grp.lastAt = Date.now(); }
-          else if (t === 'edit-profile') { user.name = String(fd.get('name')).trim() || user.name; user.nickname = String(fd.get('nickname')).trim(); user.bio = String(fd.get('bio')).trim(); user.subject = String(fd.get('subject')).trim(); user.hobbies = String(fd.get('hobbies')).trim(); user.dob = String(fd.get('dob')).trim(); toast('Profile updated!'); }
-          else if (t === 'add-member') { state.users.push({ id: uid('usr'), name: String(fd.get('name')).trim(), email: '', pwHash: '', role: String(fd.get('role')), dob: String(fd.get('dob')).trim(), mascotMood: 'happy', avatarFrame: 'lilac', profileTheme: 'rose', showBirthdayBanner: true }); toast('Classmate added!'); }
+          else if (t === 'edit-profile') { user.name = String(fd.get('name')).trim() || user.name; user.bio = String(fd.get('bio')).trim(); user.dob = String(fd.get('dob')).trim(); toast('Profile saved to Datastore!'); }
+          else if (t === 'add-member') { state.users.push({ id: uid('usr'), name: String(fd.get('name')).trim(), email: '', pwHash: '', role: String(fd.get('role')), dob: String(fd.get('dob')).trim(), bio: '', photo: '' }); toast('Classmate added!'); }
           ui.modal = null; saveState(); render();
         }
       });
@@ -3175,6 +3424,7 @@
       initAmbientCanvas();
       initTactile3DTilt();
       render();
+      rvDatastore.hydrate();
     })();
   </script>
 </body>
