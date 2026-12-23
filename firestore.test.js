@@ -321,3 +321,161 @@ test("Memory submissions enforce pending status and teacher moderation", async (
     })
   );
 });
+
+test("RojRockstar allows teacher publish and blocks student publish", async () => {
+  await seedTeacherAndStudent();
+  const s1Db = testEnv.authenticatedContext(STUDENT_UID).firestore();
+  const tDb = testEnv.authenticatedContext(TEACHER_UID).firestore();
+  const now = pastDate();
+
+  await assertFails(
+    s1Db.collection("rojRockstars").doc("rr_fake").set({
+      classId: CLASS_ID,
+      authorUid: STUDENT_UID,
+      authorName: "Student One",
+      studentNames: "Student One",
+      badgeTitle: "Roj Rockstar",
+      reason: "Fake award",
+      reactionCount: 0,
+      createdAt: now,
+    })
+  );
+
+  await assertSucceeds(
+    tDb.collection("rojRockstars").doc("rr_1").set({
+      classId: CLASS_ID,
+      authorUid: TEACHER_UID,
+      authorName: "Class Teacher",
+      studentNames: "Student One, Student Two",
+      badgeTitle: "Super Helper",
+      reason: "Helped everyone during science lab!",
+      reactionCount: 0,
+      createdAt: now,
+    })
+  );
+
+  await assertSucceeds(s1Db.collection("rojRockstars").where("classId", "==", CLASS_ID).get());
+  await assertSucceeds(s1Db.collection("rojRockstars").doc("rr_1").update({ reactionCount: 1 }));
+  await assertFails(s1Db.collection("rojRockstars").doc("rr_1").delete());
+});
+
+test("ChatGroups and messages enforce whisper privacy on the server", async () => {
+  await seedTeacherAndStudent();
+  const s1Db = testEnv.authenticatedContext(STUDENT_UID).firestore();
+  const s2Db = testEnv.authenticatedContext(STUDENT2_UID).firestore();
+  const s3Uid = "student_three";
+  const s3Db = testEnv.authenticatedContext(s3Uid).firestore();
+  const tDb = testEnv.authenticatedContext(TEACHER_UID).firestore();
+  const now = pastDate();
+
+  await testEnv.withSecurityRulesDisabled(async (ctx) => {
+    await ctx.firestore().collection("classRoster").doc(s3Uid).set({
+      userId: s3Uid,
+      displayName: "Student Three",
+      role: "student",
+      classId: CLASS_ID,
+      createdAt: now,
+      updatedAt: now,
+    });
+  });
+
+  await assertSucceeds(
+    s1Db.collection("chatGroups").doc("grp_1").set({
+      classId: CLASS_ID,
+      name: "Science Club",
+      description: "Lab notes and cool quizzes",
+      emoji: "🔬",
+      themeKey: "rose",
+      isDefault: false,
+      createdBy: STUDENT_UID,
+      lastPreview: "Group created",
+      createdAt: now,
+      lastAt: now,
+    })
+  );
+
+  // Public message
+  await assertSucceeds(
+    s1Db.collection("chatGroups").doc("grp_1").collection("messages").doc("m_pub").set({
+      classId: CLASS_ID,
+      groupId: "grp_1",
+      senderUid: STUDENT_UID,
+      senderName: "Student One",
+      senderRole: "student",
+      kind: "text",
+      text: "Hello everyone!",
+      isWhisper: false,
+      deleted: false,
+      createdAt: now,
+    })
+  );
+
+  // Private whisper from s1 -> s2
+  await assertSucceeds(
+    s1Db.collection("chatGroups").doc("grp_1").collection("messages").doc("m_wh").set({
+      classId: CLASS_ID,
+      groupId: "grp_1",
+      senderUid: STUDENT_UID,
+      senderName: "Student One",
+      senderRole: "student",
+      kind: "whisper",
+      text: "Secret study tip!",
+      isWhisper: true,
+      whisperTargetUid: STUDENT2_UID,
+      whisperTargetName: "Student Two",
+      deleted: false,
+      createdAt: now,
+    })
+  );
+
+  // Recipient and teacher can read whisper; Student Three cannot!
+  await assertSucceeds(s2Db.collection("chatGroups").doc("grp_1").collection("messages").doc("m_wh").get());
+  await assertSucceeds(tDb.collection("chatGroups").doc("grp_1").collection("messages").doc("m_wh").get());
+  await assertFails(s3Db.collection("chatGroups").doc("grp_1").collection("messages").doc("m_wh").get());
+
+  // Public list succeeds for Student Three
+  await assertSucceeds(
+    s3Db.collection("chatGroups").doc("grp_1").collection("messages")
+      .where("classId", "==", CLASS_ID)
+      .where("isWhisper", "==", false)
+      .get()
+  );
+
+  // Student Three cannot run unfiltered list on messages (protects whispers)
+  await assertFails(
+    s3Db.collection("chatGroups").doc("grp_1").collection("messages")
+      .where("classId", "==", CLASS_ID)
+      .get()
+  );
+});
+
+test("QuizScores enforces owner creation and valid range", async () => {
+  await seedTeacherAndStudent();
+  const s1Db = testEnv.authenticatedContext(STUDENT_UID).firestore();
+  const now = pastDate();
+
+  await assertSucceeds(
+    s1Db.collection("quizScores").doc("qs_1").set({
+      classId: CLASS_ID,
+      userId: STUDENT_UID,
+      displayName: "Student One",
+      score: 4,
+      total: 5,
+      createdAt: now,
+    })
+  );
+
+  await assertFails(
+    s1Db.collection("quizScores").doc("qs_bad").set({
+      classId: CLASS_ID,
+      userId: STUDENT_UID,
+      displayName: "Student One",
+      score: 9,
+      total: 5,
+      createdAt: now,
+    })
+  );
+
+  await assertSucceeds(s1Db.collection("quizScores").where("classId", "==", CLASS_ID).get());
+});
+

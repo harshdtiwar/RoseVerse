@@ -12,6 +12,13 @@
         "photoData": { "type": "string" },
         "favouriteSubject": { "type": "string" },
         "hobbies": { "type": "string" },
+        "nickname": { "type": "string" },
+        "bio": { "type": "string" },
+        "statusTag": { "type": "string" },
+        "mascotMood": { "type": "string" },
+        "avatarFrame": { "type": "string" },
+        "profileTheme": { "type": "string" },
+        "showBirthdayBanner": { "type": "boolean" },
         "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
@@ -67,6 +74,13 @@
         "photoData": { "type": "string" },
         "favouriteSubject": { "type": "string" },
         "hobbies": { "type": "string" },
+        "nickname": { "type": "string" },
+        "bio": { "type": "string" },
+        "statusTag": { "type": "string" },
+        "mascotMood": { "type": "string" },
+        "avatarFrame": { "type": "string" },
+        "profileTheme": { "type": "string" },
+        "showBirthdayBanner": { "type": "boolean" },
         "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
@@ -339,6 +353,80 @@
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["userId", "createdAt"]
+    },
+    "RojRockstar": {
+      "title": "RojRockstar",
+      "description": "Daily Star Kids recognition published by teachers.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string" },
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "studentNames": { "type": "string" },
+        "badgeTitle": { "type": "string" },
+        "reason": { "type": "string" },
+        "reactionCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "authorUid", "authorName", "studentNames", "badgeTitle", "reason", "reactionCount", "createdAt"]
+    },
+    "ChatGroup": {
+      "title": "ChatGroup",
+      "description": "Customisable Class 7 Rose chat group.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "emoji": { "type": "string" },
+        "themeKey": { "type": "string" },
+        "isDefault": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "lastPreview": { "type": "string" },
+        "lastAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "name", "emoji", "themeKey", "isDefault", "createdBy", "lastPreview", "createdAt", "lastAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Chat message, note, media, poll, or private whisper inside a chat group.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string" },
+        "groupId": { "type": "string" },
+        "senderUid": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderRole": { "type": "string", "enum": ["student", "teacher"] },
+        "kind": { "type": "string", "enum": ["text", "note", "image", "video", "audio", "poll", "whisper"] },
+        "text": { "type": "string" },
+        "fx": { "type": "string" },
+        "mediaName": { "type": "string" },
+        "mediaData": { "type": "string" },
+        "pollQuestion": { "type": "string" },
+        "pollOptions": { "type": "array" },
+        "isWhisper": { "type": "boolean" },
+        "whisperTargetUid": { "type": "string" },
+        "whisperTargetName": { "type": "string" },
+        "reactions": { "type": "object" },
+        "deleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "groupId", "senderUid", "senderName", "senderRole", "kind", "isWhisper", "deleted", "createdAt"]
+    },
+    "QuizScore": {
+      "title": "QuizScore",
+      "description": "Student quiz arcade score entry for class leaderboard.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string" },
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "score": { "type": "integer" },
+        "total": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "userId", "displayName", "score", "total", "createdAt"]
     }
   },
   "firestore": {
@@ -353,6 +441,7 @@
     "/memories/{itemId}": { "schema": "Memory", "description": "Class scrapbook memories" },
     "/memorySubmissions/{itemId}": { "schema": "MemorySubmission", "description": "Student memory submissions" },
     "/spotlights/{itemId}": { "schema": "Spotlight", "description": "Rose Spotlight cards" },
+    "/rojRockstars/{itemId}": { "schema": "RojRockstar", "description": "Daily Star Kids awards" },
     "/reports/{itemId}": { "schema": "MonthlyReport", "description": "Monthly report cards" },
     "/studyMaterials/{itemId}": { "schema": "StudyMaterial", "description": "Study zone materials" },
     "/events/{itemId}": { "schema": "ClassEvent", "description": "Class events calendar" },
@@ -362,6 +451,9 @@
     "/timeCapsule/{capsuleId}/entries/{entryId}": { "schema": "TimeCapsuleEntry", "description": "Time capsule entries" },
     "/appreciations/{itemId}": { "schema": "AppreciationNote", "description": "Appreciation notes" },
     "/reportsAbuse/{itemId}": { "schema": "ModerationReport", "description": "Safety reports" },
-    "/reactions/{targetId}/users/{uid}": { "schema": "Reaction", "description": "Per-user reactions" }
+    "/reactions/{targetId}/users/{uid}": { "schema": "Reaction", "description": "Per-user reactions" },
+    "/chatGroups/{groupId}": { "schema": "ChatGroup", "description": "Class chat groups" },
+    "/chatGroups/{groupId}/messages/{messageId}": { "schema": "ChatMessage", "description": "Group chat messages and private whispers" },
+    "/quizScores/{scoreId}": { "schema": "QuizScore", "description": "Quiz arcade leaderboard scores" }
   }
 }

@@ -31,6 +31,8 @@ service cloud.firestore {
 
     function isOwnerAdmin() {
       return isSignedIn() &&
+             'email' in request.auth.token &&
+             'email_verified' in request.auth.token &&
              request.auth.token.email == 'harshdtiwari479@gmail.com' &&
              request.auth.token.email_verified == true;
     }
@@ -72,6 +74,13 @@ service cloud.firestore {
              isOptionalString(data, 'photoData', 450000) &&
              isOptionalString(data, 'favouriteSubject', 60) &&
              isOptionalString(data, 'hobbies', 200) &&
+             isOptionalString(data, 'nickname', 40) &&
+             isOptionalString(data, 'bio', 240) &&
+             isOptionalString(data, 'statusTag', 30) &&
+             isOptionalString(data, 'mascotMood', 30) &&
+             isOptionalString(data, 'avatarFrame', 30) &&
+             isOptionalString(data, 'profileTheme', 30) &&
+             (!('showBirthdayBanner' in data) || data.showBirthdayBanner is bool) &&
              isPastOrNow(data.createdAt) &&
              isPastOrNow(data.updatedAt);
     }
@@ -107,6 +116,13 @@ service cloud.firestore {
              isOptionalString(data, 'photoData', 450000) &&
              isOptionalString(data, 'favouriteSubject', 60) &&
              isOptionalString(data, 'hobbies', 200) &&
+             isOptionalString(data, 'nickname', 40) &&
+             isOptionalString(data, 'bio', 240) &&
+             isOptionalString(data, 'statusTag', 30) &&
+             isOptionalString(data, 'mascotMood', 30) &&
+             isOptionalString(data, 'avatarFrame', 30) &&
+             isOptionalString(data, 'profileTheme', 30) &&
+             (!('showBirthdayBanner' in data) || data.showBirthdayBanner is bool) &&
              isPastOrNow(data.createdAt) &&
              isPastOrNow(data.updatedAt);
     }
@@ -299,6 +315,61 @@ service cloud.firestore {
              isPastOrNow(data.createdAt);
     }
 
+    function isValidRojRockstar(data) {
+      return isValidClassId(data.classId) &&
+             data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128 &&
+             data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 60 &&
+             data.studentNames is string && data.studentNames.size() >= 1 && data.studentNames.size() <= 200 &&
+             data.badgeTitle is string && data.badgeTitle.size() >= 2 && data.badgeTitle.size() <= 60 &&
+             data.reason is string && data.reason.size() >= 2 && data.reason.size() <= 500 &&
+             data.reactionCount is int && data.reactionCount >= 0 &&
+             isPastOrNow(data.createdAt);
+    }
+
+    function isValidChatGroup(data) {
+      return isValidClassId(data.classId) &&
+             data.name is string && data.name.size() >= 2 && data.name.size() <= 60 &&
+             isOptionalString(data, 'description', 260) &&
+             data.emoji is string && data.emoji.size() >= 1 && data.emoji.size() <= 16 &&
+             data.themeKey is string && data.themeKey.size() >= 2 && data.themeKey.size() <= 24 &&
+             data.isDefault is bool &&
+             data.createdBy is string && data.createdBy.size() >= 1 && data.createdBy.size() <= 128 &&
+             data.lastPreview is string && data.lastPreview.size() <= 120 &&
+             isPastOrNow(data.createdAt) &&
+             isPastOrNow(data.lastAt);
+    }
+
+    function isValidChatMessage(data) {
+      return isValidClassId(data.classId) &&
+             data.groupId is string && data.groupId.size() >= 1 && data.groupId.size() <= 128 &&
+             data.senderUid is string && data.senderUid.size() >= 1 && data.senderUid.size() <= 128 &&
+             data.senderName is string && data.senderName.size() >= 1 && data.senderName.size() <= 60 &&
+             data.senderRole is string && (data.senderRole == 'student' || data.senderRole == 'teacher') &&
+             data.kind is string && (data.kind in ['text', 'note', 'image', 'video', 'audio', 'poll', 'whisper']) &&
+             isOptionalString(data, 'text', 2000) &&
+             isOptionalString(data, 'fx', 32) &&
+             isOptionalString(data, 'mediaName', 160) &&
+             isOptionalString(data, 'mediaData', 650000) &&
+             isOptionalString(data, 'pollQuestion', 300) &&
+             (!('pollOptions' in data) || (data.pollOptions is list && data.pollOptions.size() <= 6)) &&
+             data.isWhisper is bool &&
+             isOptionalString(data, 'whisperTargetUid', 128) &&
+             isOptionalString(data, 'whisperTargetName', 60) &&
+             (!('reactions' in data) || data.reactions is map) &&
+             data.deleted is bool &&
+             isPastOrNow(data.createdAt);
+    }
+
+    function isValidQuizScore(data) {
+      return isValidClassId(data.classId) &&
+             data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 60 &&
+             data.score is int && data.score >= 0 && data.score <= 100 &&
+             data.total is int && data.total >= 1 && data.total <= 100 &&
+             data.score <= data.total &&
+             isPastOrNow(data.createdAt);
+    }
+
     // ---- Collection Rules ----
 
     match /users/{userId} {
@@ -309,7 +380,7 @@ service cloud.firestore {
                        isValidUserProfile(incoming()) &&
                        incoming().userId == request.auth.uid &&
                        incoming().keys().hasAll(['userId', 'displayName', 'role', 'classId', 'createdAt', 'updatedAt']) &&
-                       incoming().keys().hasOnly(['userId', 'displayName', 'role', 'classId', 'photoData', 'favouriteSubject', 'hobbies', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'displayName', 'role', 'classId', 'photoData', 'favouriteSubject', 'hobbies', 'nickname', 'bio', 'statusTag', 'mascotMood', 'avatarFrame', 'profileTheme', 'showBirthdayBanner', 'createdAt', 'updatedAt']) &&
                        (incoming().role == 'student' ||
                         (incoming().role == 'teacher' && (isOwnerAdmin() || exists(/databases/$(database)/documents/teachers/$(request.auth.uid)))));
       allow update: if isValidId(userId) &&
@@ -319,7 +390,7 @@ service cloud.firestore {
                        incoming().role == existing().role &&
                        incoming().classId == existing().classId &&
                        incoming().createdAt == existing().createdAt &&
-                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoData', 'favouriteSubject', 'hobbies', 'updatedAt']);
+                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoData', 'favouriteSubject', 'hobbies', 'nickname', 'bio', 'statusTag', 'mascotMood', 'avatarFrame', 'profileTheme', 'showBirthdayBanner', 'updatedAt']);
       allow delete: if isValidId(userId) && (isOwner(userId) || isOwnerAdmin());
 
       match /private/{docId} {
@@ -411,7 +482,7 @@ service cloud.firestore {
                        isValidClassRoster(incoming()) &&
                        incoming().userId == request.auth.uid &&
                        incoming().keys().hasAll(['userId', 'displayName', 'role', 'classId', 'createdAt', 'updatedAt']) &&
-                       incoming().keys().hasOnly(['userId', 'displayName', 'role', 'classId', 'photoData', 'favouriteSubject', 'hobbies', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'displayName', 'role', 'classId', 'photoData', 'favouriteSubject', 'hobbies', 'nickname', 'bio', 'statusTag', 'mascotMood', 'avatarFrame', 'profileTheme', 'showBirthdayBanner', 'createdAt', 'updatedAt']) &&
                        (incoming().role == 'student' ||
                         (incoming().role == 'teacher' && (isOwnerAdmin() || exists(/databases/$(database)/documents/teachers/$(request.auth.uid)))));
       allow update: if isValidId(memberId) &&
@@ -421,7 +492,7 @@ service cloud.firestore {
                        incoming().role == existing().role &&
                        incoming().classId == existing().classId &&
                        incoming().createdAt == existing().createdAt &&
-                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoData', 'favouriteSubject', 'hobbies', 'updatedAt']);
+                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoData', 'favouriteSubject', 'hobbies', 'nickname', 'bio', 'statusTag', 'mascotMood', 'avatarFrame', 'profileTheme', 'showBirthdayBanner', 'updatedAt']);
       allow delete: if isValidId(memberId) && (isOwner(memberId) || isOwnerAdmin());
     }
 
@@ -670,6 +741,105 @@ service cloud.firestore {
                        incoming().keys().hasOnly(['userId', 'createdAt']);
       allow update: if false;
       allow delete: if isValidId(targetId) && isValidId(uid) && isOwner(uid);
+    }
+
+    match /rojRockstars/{itemId} {
+      allow get: if isValidId(itemId) && isClassMember();
+      allow list: if isClassMember() && resource.data.classId == 'class_7_rose';
+      allow create: if isValidId(itemId) &&
+                       isTeacher() &&
+                       isValidRojRockstar(incoming()) &&
+                       incoming().authorUid == request.auth.uid &&
+                       incoming().keys().hasAll(['classId', 'authorUid', 'authorName', 'studentNames', 'badgeTitle', 'reason', 'reactionCount', 'createdAt']) &&
+                       incoming().keys().hasOnly(['classId', 'authorUid', 'authorName', 'studentNames', 'badgeTitle', 'reason', 'reactionCount', 'createdAt']);
+      allow update: if isValidId(itemId) &&
+                       isValidRojRockstar(incoming()) &&
+                       incoming().classId == existing().classId &&
+                       incoming().authorUid == existing().authorUid &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         (isTeacher() && incoming().diff(existing()).affectedKeys().hasOnly(['studentNames', 'badgeTitle', 'reason'])) ||
+                         (isClassMember() && incoming().diff(existing()).affectedKeys().hasOnly(['reactionCount']) &&
+                          (incoming().reactionCount == existing().reactionCount + 1 || incoming().reactionCount == existing().reactionCount - 1))
+                       );
+      allow delete: if isValidId(itemId) && isTeacher();
+    }
+
+    match /chatGroups/{groupId} {
+      allow get: if isValidId(groupId) && isClassMember();
+      allow list: if isClassMember() && resource.data.classId == 'class_7_rose';
+      allow create: if isValidId(groupId) &&
+                       isClassMember() &&
+                       isValidChatGroup(incoming()) &&
+                       incoming().createdBy == request.auth.uid &&
+                       (incoming().isDefault == false || isTeacher()) &&
+                       incoming().keys().hasAll(['classId', 'name', 'emoji', 'themeKey', 'isDefault', 'createdBy', 'lastPreview', 'createdAt', 'lastAt']) &&
+                       incoming().keys().hasOnly(['classId', 'name', 'description', 'emoji', 'themeKey', 'isDefault', 'createdBy', 'lastPreview', 'createdAt', 'lastAt']);
+      allow update: if isValidId(groupId) &&
+                       isClassMember() &&
+                       isValidChatGroup(incoming()) &&
+                       incoming().classId == existing().classId &&
+                       incoming().createdBy == existing().createdBy &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         incoming().diff(existing()).affectedKeys().hasOnly(['lastPreview', 'lastAt']) ||
+                         ((isTeacher() || existing().createdBy == request.auth.uid) &&
+                          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'description', 'emoji', 'themeKey', 'lastPreview', 'lastAt']))
+                       );
+      allow delete: if isValidId(groupId) && existing().isDefault == false && (isTeacher() || (isSignedIn() && existing().createdBy == request.auth.uid));
+
+      match /messages/{messageId} {
+        allow get: if isValidId(groupId) && isValidId(messageId) && isClassMember() &&
+                      (existing().isWhisper == false ||
+                       existing().senderUid == request.auth.uid ||
+                       existing().whisperTargetUid == request.auth.uid ||
+                       isTeacher());
+        allow list: if isClassMember() && resource.data.classId == 'class_7_rose' &&
+                       (resource.data.isWhisper == false ||
+                        resource.data.senderUid == request.auth.uid ||
+                        resource.data.whisperTargetUid == request.auth.uid ||
+                        isTeacher());
+        allow create: if isValidId(groupId) && isValidId(messageId) &&
+                         isClassMember() &&
+                         isValidChatMessage(incoming()) &&
+                         incoming().groupId == groupId &&
+                         incoming().senderUid == request.auth.uid &&
+                         incoming().deleted == false &&
+                         ((incoming().senderRole == 'teacher') == isTeacher()) &&
+                         (incoming().isWhisper == false || (incoming().whisperTargetUid is string && incoming().whisperTargetUid.size() >= 1)) &&
+                         incoming().keys().hasAll(['classId', 'groupId', 'senderUid', 'senderName', 'senderRole', 'kind', 'isWhisper', 'deleted', 'createdAt']) &&
+                         incoming().keys().hasOnly(['classId', 'groupId', 'senderUid', 'senderName', 'senderRole', 'kind', 'text', 'fx', 'mediaName', 'mediaData', 'pollQuestion', 'pollOptions', 'isWhisper', 'whisperTargetUid', 'whisperTargetName', 'reactions', 'deleted', 'createdAt']);
+        allow update: if isValidId(groupId) && isValidId(messageId) &&
+                         isClassMember() &&
+                         isValidChatMessage(incoming()) &&
+                         incoming().classId == existing().classId &&
+                         incoming().groupId == existing().groupId &&
+                         incoming().senderUid == existing().senderUid &&
+                         incoming().isWhisper == existing().isWhisper &&
+                         incoming().createdAt == existing().createdAt &&
+                         (
+                           ((existing().isWhisper == false || existing().senderUid == request.auth.uid || existing().whisperTargetUid == request.auth.uid || isTeacher()) &&
+                            incoming().diff(existing()).affectedKeys().hasOnly(['reactions'])) ||
+                           (existing().kind == 'poll' && incoming().diff(existing()).affectedKeys().hasOnly(['pollOptions'])) ||
+                           ((existing().senderUid == request.auth.uid || isTeacher()) &&
+                            incoming().deleted == true &&
+                            incoming().diff(existing()).affectedKeys().hasOnly(['deleted', 'text', 'reactions', 'mediaData', 'mediaName']))
+                         );
+        allow delete: if isValidId(groupId) && isValidId(messageId) && (isTeacher() || (isSignedIn() && existing().senderUid == request.auth.uid));
+      }
+    }
+
+    match /quizScores/{scoreId} {
+      allow get: if isValidId(scoreId) && isClassMember();
+      allow list: if isClassMember() && resource.data.classId == 'class_7_rose';
+      allow create: if isValidId(scoreId) &&
+                       isClassMember() &&
+                       isValidQuizScore(incoming()) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll(['classId', 'userId', 'displayName', 'score', 'total', 'createdAt']) &&
+                       incoming().keys().hasOnly(['classId', 'userId', 'displayName', 'score', 'total', 'createdAt']);
+      allow update: if false;
+      allow delete: if isValidId(scoreId) && (isTeacher() || (isSignedIn() && existing().userId == request.auth.uid));
     }
   }
 }
