@@ -70,7 +70,9 @@
     h1, h2, h3, .font-head { font-family: var(--font-head); margin: 0; letter-spacing: 0.01em; }
     button, input, textarea, select { font-family: var(--font-ui); color: var(--text); }
     button { cursor: pointer; border: none; background: transparent; min-height: 44px; }
-    svg.rv-ico { display: block; flex-shrink: 0; }
+    svg.rv-ico { display: block; flex-shrink: 0; pointer-events: none; }
+    body.zero-g .card, body.zero-g .bento-card { animation: zeroGFloat 1.8s ease-in-out infinite alternate !important; }
+    @keyframes zeroGFloat { 0% { transform: perspective(980px) translateY(0px) rotateZ(-1.4deg); } 100% { transform: perspective(980px) translateY(-10px) rotateZ(1.4deg); } }
 
     /* ---- Keyframe Animations ---- */
     @keyframes fadeSlideUp {
@@ -233,6 +235,23 @@
       box-shadow: inset 0 0 38px rgba(255, 240, 175, 0.85), 0 0 70px rgba(255, 198, 130, 0.4);
       display: flex; align-items: flex-end; justify-content: center; overflow: visible;
     }
+    .cottage-light-beam {
+      position: absolute; bottom: -32px; left: 50%; width: 280px; height: 110px;
+      transform: translateX(-50%) scaleX(0.2); opacity: 0; pointer-events: none; z-index: 2;
+      background: radial-gradient(ellipse at 50% 0%, rgba(255, 234, 158, 0.72), rgba(255, 180, 218, 0.25) 55%, transparent 78%);
+      transition: transform 1.1s var(--smooth) 0.2s, opacity 0.9s ease 0.2s;
+    }
+    .cottage-stage.open .cottage-light-beam { transform: translateX(-50%) scaleX(1.08); opacity: 1; }
+    .cottage-bubble {
+      position: absolute; top: -46px; left: 50%; transform: translateX(-50%) scale(0.85);
+      background: #fffafc; color: var(--cream-ink); border: 2px solid #ffd4e8;
+      padding: 6px 14px; border-radius: 999px; white-space: nowrap;
+      font-family: var(--font-ui); font-weight: 800; font-size: 13px;
+      box-shadow: 0 8px 20px rgba(10, 4, 22, 0.35);
+      opacity: 0; transition: transform 0.55s var(--spring) 0.45s, opacity 0.4s ease 0.45s;
+      z-index: 6; pointer-events: none;
+    }
+    .cottage-stage.open .cottage-bubble { opacity: 1; transform: translateX(-50%) scale(1); }
     .door-leaf {
       position: absolute; top: 0; bottom: 0; width: 50%;
       background: linear-gradient(180deg, #95b8a4, #709480); border: 3.5px solid #567965;
@@ -829,7 +848,7 @@
       box-shadow: 0 12px 28px rgba(80, 52, 8, 0.28), inset 0 1.5px 0 rgba(255,240,185,0.26);
     }
 
-    /* ---- Header Ask Riya Pill & Floating Lo-Fi Focus Bar ---- */
+    /* ---- Header Ask RIA Pill & Section Guide Strip ---- */
     .riya-header-chip {
       position: relative; overflow: hidden;
       display: inline-flex; align-items: center; gap: 8px;
@@ -855,36 +874,32 @@
       box-shadow: 0 0 12px rgba(255, 217, 116, 0.65);
     }
 
-    .lofi-pill {
-      position: fixed; left: 16px; bottom: 86px; z-index: 82;
-      display: inline-flex; align-items: center; gap: 9px;
-      padding: 8px 14px 8px 10px; border-radius: 999px; min-height: 44px;
-      background: linear-gradient(180deg, rgba(44, 28, 68, 0.88), rgba(22, 13, 38, 0.94));
-      border: 1.4px solid rgba(212, 188, 255, 0.32);
+    .ria-guide-strip {
+      position: relative;
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 15px; border-radius: 22px; margin-bottom: 16px;
+      background: linear-gradient(145deg, rgba(84, 44, 108, 0.78), rgba(44, 24, 68, 0.86));
+      border: 1.5px solid rgba(255, 174, 218, 0.40);
       backdrop-filter: blur(18px);
-      color: var(--text-muted); font-family: var(--font-ui); font-weight: 700; font-size: 13px;
-      box-shadow: 0 12px 28px rgba(6, 2, 16, 0.48), inset 0 1px 0 rgba(255,255,255,0.16);
-      transition: transform 0.2s var(--spring), border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 12px 28px rgba(10, 4, 22, 0.34), inset 0 1.5px 0 rgba(255,255,255,0.2);
     }
-    .lofi-pill:hover { transform: translateY(-2px); border-color: var(--sage); color: #fff; }
-    .lofi-pill.playing {
-      border-color: rgba(123, 224, 180, 0.78);
-      color: #eafff5;
-      box-shadow: 0 0 22px rgba(123, 224, 180, 0.32), 0 12px 28px rgba(6, 2, 16, 0.5);
+    .ria-guide-name {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-family: var(--font-ui); font-size: 11px; font-weight: 800;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--gold);
     }
-    .lofi-dot {
-      width: 9px; height: 9px; border-radius: 50%;
-      background: #80709e;
-      transition: background 0.2s ease, box-shadow 0.2s ease;
+    .ria-guide-text {
+      font-family: var(--font-body); font-size: 13.8px; font-weight: 700;
+      color: #fffafc; line-height: 1.35; margin-top: 2px;
     }
-    .lofi-pill.playing .lofi-dot {
-      background: #7be0b4;
-      box-shadow: 0 0 10px #7be0b4;
-      animation: haloBreath 1.8s ease-in-out infinite;
+    @media (max-width: 600px) {
+      .ria-guide-strip { padding: 10px 12px; gap: 10px; }
+      .ria-guide-actions { width: 100%; justify-content: flex-end; }
+      .ria-guide-strip { flex-wrap: wrap; }
     }
-    @media (min-width: 881px) { .lofi-pill { left: 280px; bottom: 24px; } }
 
-    /* ---- 3D Cutscene & Portal Warp Stage ---- */
+    /* ---- Portal Transition Stage ---- */
     #portal-cutscene-hud {
       position: fixed; inset: 0; z-index: 1450; pointer-events: none;
       display: flex; align-items: center; justify-content: center;
@@ -1003,8 +1018,10 @@
           currentUserId: null,
           prefs: {
             soundEnabled: true, uiSounds: true, notifSounds: true, celebSounds: true,
-            uiVolume: 0.78, notifVolume: 0.78, celebVolume: 0.88, reducedMotion: false
+            uiVolume: 0.78, notifVolume: 0.78, celebVolume: 0.88, reducedMotion: false,
+            hapticsEnabled: true
           },
+          eggsFound: [],
           teacherCodes: [{ hash: simpleHash(DEFAULT_TEACHER_CODE), label: 'Class 7 Rose Teacher', active: true }],
           users: [],
           announcements: [],
@@ -1030,7 +1047,7 @@
           chatMessages: [],
           riyaMessages: [{
             id: 'riya_welcome', role: 'riya',
-            text: "Hi! I'm RIA, your Class 7 – Rose study & classroom assistant. Ask me about notices, study notes, report cards, birthdays, math & science questions, or a quick riddle!"
+            text: "Hi! I'm RIA, your Class 7 – Rose guide! Ask me about notices, study notes, report cards, birthdays, math & science questions, or a quick joke!"
           }]
         };
       }
@@ -1178,10 +1195,11 @@
         quizIdx: 0, quizScore: 0, quizDone: false, quizPicked: null,
         modal: null,
         riyaOpen: false,
-        lofiPlaying: false,
         portalBoost: 0,
         bdayTheme: 'cosmic',
-        bdayCustomWish: ''
+        bdayCustomWish: '',
+        riaTipIdx: 0,
+        cutsceneBubbleIdx: 0
       };
 
       function loadState() {
@@ -1192,7 +1210,8 @@
           const base = defaultState();
           const merged = Object.assign(base, parsed, {
             prefs: Object.assign(base.prefs, parsed.prefs || {}),
-            teacherCodes: migrateTeacherCodes(parsed.teacherCodes)
+            teacherCodes: migrateTeacherCodes(parsed.teacherCodes),
+            eggsFound: Array.isArray(parsed.eggsFound) ? parsed.eggsFound : []
           });
           if (Array.isArray(merged.riyaMessages) && merged.riyaMessages[0] && merged.riyaMessages[0].id === 'riya_welcome') {
             merged.riyaMessages[0].text = base.riyaMessages[0].text;
@@ -1203,7 +1222,7 @@
 
       function saveState() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-        catch (e) { toast('Local browser quota full — saved to Datastore.'); }
+        catch (e) { toast('Storage is almost full — try a smaller photo.'); }
         rvDatastore.syncState(state);
       }
 
@@ -1311,67 +1330,25 @@
         error() { if (!this.ok('ui')) return; tone(280, 200, 0.16, this.v('ui') * 0.7, 'triangle'); }
       };
 
-      /* ---- Lo-Fi Focus Ambient Chord Synthesizer ---- */
-      const lofiPlayer = {
-        timer: null,
-        step: 0,
-        lastBeatAt: 0,
-        chords: [
-          [261.63, 329.63, 392.0, 493.88, 587.33],
-          [220.0, 261.63, 329.63, 392.0, 493.88],
-          [174.61, 220.0, 261.63, 329.63, 392.0],
-          [196.0, 246.94, 293.66, 329.63, 440.0]
-        ],
-        playChord() {
-          if (!ui.lofiPlaying) return;
-          const ctx = getAudio(); if (!ctx) return;
-          this.lastBeatAt = performance.now();
-          const notes = this.chords[this.step % this.chords.length];
-          this.step++;
+      /* ---- Tactile Haptics Engine (Web Vibration API) ---- */
+      const haptics = {
+        pulse(pattern) {
           try {
-            const t0 = ctx.currentTime;
-            const filter = ctx.createBiquadFilter();
-            filter.type = 'lowpass';
-            filter.frequency.setValueAtTime(760, t0);
-            filter.connect(ctx.destination);
-            notes.forEach((freq, idx) => {
-              const osc = ctx.createOscillator();
-              const g = ctx.createGain();
-              osc.type = idx === 0 ? 'triangle' : 'sine';
-              osc.frequency.setValueAtTime(freq, t0 + idx * 0.06);
-              g.gain.setValueAtTime(0.0001, t0 + idx * 0.06);
-              g.gain.linearRampToValueAtTime(idx === 0 ? 0.045 : 0.024, t0 + idx * 0.06 + 0.25);
-              g.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.45);
-              osc.connect(g); g.connect(filter);
-              osc.start(t0 + idx * 0.06);
-              osc.stop(t0 + 2.55);
-            });
+            if (state.prefs.hapticsEnabled === false) return;
+            if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+              navigator.vibrate(pattern);
+            }
           } catch (e) {}
         },
-        toggle() {
-          ui.lofiPlaying = !ui.lofiPlaying;
-          if (ui.lofiPlaying) {
-            this.playChord();
-            clearInterval(this.timer);
-            this.timer = setInterval(() => this.playChord(), 2500);
-            toast('Lo-Fi Focus Mode on');
-          } else {
-            clearInterval(this.timer);
-            this.timer = null;
-            toast('Lo-Fi Focus paused');
-          }
-          const pill = document.getElementById('lofi-pill-btn');
-          if (pill) {
-            pill.classList.toggle('playing', ui.lofiPlaying);
-            const lbl = pill.querySelector('.lofi-state');
-            if (lbl) lbl.textContent = ui.lofiPlaying ? 'Playing' : 'Lo-Fi Focus';
-          }
-        },
-        beatPulse() {
-          if (!ui.lofiPlaying) return 0;
-          const dt = (performance.now() - this.lastBeatAt) / 2500;
-          return Math.max(0, 1 - dt) * 0.45;
-        }
+        tap() { this.pulse(12); },
+        tick() { this.pulse(7); },
+        toggle(on) { this.pulse(on ? [14, 24, 20] : 10); },
+        portal() { this.pulse([16, 22, 28]); },
+        pop() { this.pulse([10, 18, 14]); },
+        celebrate() { this.pulse([18, 30, 22, 30, 42]); },
+        error() { this.pulse([28, 35, 28]); },
+        tickle() { this.pulse([12, 16, 12, 16, 24]); },
+        egg() { this.pulse([22, 26, 22, 26, 55, 28, 70]); }
       };
 
       /* Voice pronunciation: RIA -> "Riya" */
@@ -1608,11 +1585,11 @@
               pointerParallax.y += (pointerParallax.ty - pointerParallax.y) * 0.06;
 
               const scrollNorm = (window.scrollY || 0) * 0.003;
-              const beat = lofiPlayer.beatPulse();
+              const beat = 0;
 
               targetColor.setHex(TAB_3D_PALETTES[ui.tab] || 0xff88be);
               keyLight.color.lerp(targetColor, 0.06);
-              keyLight.intensity = 2.6 + beat * 1.4 + ui.portalBoost * 2.5;
+              keyLight.intensity = 2.6 + ui.portalBoost * 2.5;
 
               camera.position.x = pointerParallax.x * 2.2;
               camera.position.y = -pointerParallax.y * 1.4 - scrollNorm;
@@ -1982,24 +1959,91 @@
         return `<div class="splash-screen" data-act="dismiss-splash">${renderSplashLogo(138)}</div>`;
       }
 
+      /* ---- RIA Guide Tips & Mascot Helper Across Every Page ---- */
+      const RIA_TAB_TIPS = {
+        home: [
+          "Welcome back! If your teacher drops a surprise quiz, blame me... actually no, blame the bell!",
+          "Psst... tap my petals whenever you feel bored. I'm 100% ticklish!",
+          "Class 7 – Rose is looking extra bright today! Check notices before homework sneaks up on you."
+        ],
+        chat: [
+          "Need to tell a bestie something secret? Type /whisper in the chat box!",
+          "Pro classmate move: start a Poll to settle important debates like pizza vs. samosa.",
+          "Drop a funny meme or voice note — Class 7 – Rose Lounge is open!"
+        ],
+        spotlight: [
+          "Today's Roj Rockstar could be YOU... unless you forgot your homework again!",
+          "Send a sweet note on the Kindness Wall — good vibes come back around!"
+        ],
+        memories: [
+          "Picture time! Snap your favourite school trip or birthday moment before you forget it.",
+          "Students can submit memories right here for your teacher to approve!"
+        ],
+        study: [
+          "Stuck on a chapter? Tap Ask RIA and I'll break it down without boring textbook talk!",
+          "Bookmark your favourite notes so revision night feels 10x easier!"
+        ],
+        reports: [
+          "Monthly Report Cards shine right here — proud teacher praise guaranteed!",
+          "Copy your favourite teacher compliment and save it for a sunny day."
+        ],
+        fun: [
+          "Quiz time! Don't worry, wrong answers only hurt my feelings a tiny bit!",
+          "Think fast, pick smart, and flex your Class 7 – Rose brainpower!"
+        ],
+        events: [
+          "Seal a letter in the Time Capsule — future you is gonna laugh reading it!",
+          "Keep an eye on upcoming events so you're never the last one to know!"
+        ],
+        roster: [
+          "Look at all these legends in Class 7 – Rose! Wait, who's missing?",
+          "Add your birthday in Profile so the whole class can shower you with confetti!"
+        ],
+        profile: [
+          "Update your Name, Bio, DOB, or upload a fresh photo right here!",
+          "Check Audio & Tools to tune sound effects and feel phone vibrations!"
+        ]
+      };
+      function renderRiaGuide(tab, user) {
+        const list = RIA_TAB_TIPS[tab] || RIA_TAB_TIPS.home;
+        const tip = list[Math.abs(ui.riaTipIdx || 0) % list.length];
+        const mood = tab === 'study' || tab === 'reports' ? 'bookworm' : (tab === 'fun' || tab === 'spotlight' ? 'celebrate' : 'happy');
+        return `
+          <div class="ria-guide-strip tilt-3d stagger-1">
+            <div class="sunburst-wrap" style="--sb-col:rgba(255,160,210,0.22);">${renderMascot(mood, 54)}</div>
+            <div style="min-width:0;flex:1;">
+              <div class="ria-guide-name">${ico('sparkles', 12)}<span>RIA • Your Class 7 Guide</span></div>
+              <div class="ria-guide-text">${esc(tip)}</div>
+            </div>
+            <div class="row ria-guide-actions" style="gap:6px;flex-shrink:0;">
+              <button type="button" class="chip" data-act="ria-next-tip" style="min-height:36px;padding:4px 11px;font-size:12px;"><span>Next</span>${ico('arrowRight', 13)}</button>
+              <button type="button" class="chip selected" data-act="open-riya" style="min-height:36px;padding:4px 11px;font-size:12px;"><span>Ask RIA</span></button>
+            </div>
+          </div>`;
+      }
+
       /* ---- Opening Garden Door Cutscene ---- */
       function renderCutscene() {
+        const bubbles = ["Tap my petals!", "Hehe, tickles!", "Yay Class 7 – Rose!", "Ready to explore?"];
         const steps = [
-          { badgeIcon: 'sparkles', badge: 'OPENING THE GARDEN DOOR', title: "Hi there! I'm Bloom!", body: "Step through our rose-garden cottage doors into Class 7 – Rose's cozy little universe.", btn: 'Walk Inside', mood: 'wave', wink: true },
-          { badgeIcon: 'book', badge: 'YOUR SMART GUIDE', title: 'Learn, Chat & Play!', body: 'Read class notes, ask RIA for step-by-step explanations, share memories, and enjoy quizzes & polls together.', btn: 'Show Me More', mood: 'bookworm', wink: false },
-          { badgeIcon: 'flower', badge: 'WELCOME HOME', title: 'Ready to Shine!', body: "Everything you love about Class 7 – Rose is waiting inside. Let's make today magical!", btn: 'Enter RoseVerse', mood: 'celebrate', wink: false }
+          { badgeIcon: 'sparkles', badge: 'WELCOME TO CLASS 7 – ROSE', title: "Hi! I'm RIA!", body: "Step through our rose-garden cottage doors into our cozy Class 7 – Rose hangout!", btn: 'Walk Inside', mood: 'wave', wink: true },
+          { badgeIcon: 'book', badge: 'YOUR FRIENDLY GUIDE', title: 'Notes, Chat & Laughs!', body: "I'm RIA (yes, pronounced Riya!). I'll guide you through class chat, study notes, quizzes, and fun surprises.", btn: 'Tell Me More', mood: 'bookworm', wink: false },
+          { badgeIcon: 'flower', badge: 'LET THE FUN BEGIN', title: 'Ready to Shine?', body: "Secret surprises are hiding around the classroom too — tilt, shake, or poke around to find them!", btn: 'Enter RoseVerse', mood: 'celebrate', wink: false }
         ];
         const st = steps[ui.cutsceneStep] || steps[0];
+        const bubbleText = bubbles[(ui.cutsceneBubbleIdx || 0) % bubbles.length];
         return `
           <div class="cutscene-overlay">
             <div class="cutscene-topbar">
               <div class="top-pill">${ico('flower', 17)}<span>RoseVerse</span></div>
-              <button class="top-pill" data-act="skip-cutscene"><span>Skip</span>${ico('arrowRight', 15)}</button>
+              <button type="button" class="top-pill" data-act="skip-cutscene"><span>Skip</span>${ico('arrowRight', 15)}</button>
             </div>
             <div class="cottage-stage ${ui.cutsceneOpen ? 'open' : ''}">
               <canvas id="cutscene-3d-canvas"></canvas>
               <div class="cottage-wall"></div>
               <div class="cottage-arch">
+                <div class="cottage-light-beam"></div>
+                <div class="cottage-bubble" id="cutscene-ria-bubble">${esc(bubbleText)}</div>
                 <div class="cutscene-mascot">${renderMascot(st.mood, 134, st.wink)}</div>
                 <div class="door-leaf door-left"><span class="door-knob"></span></div>
                 <div class="door-leaf door-right"><span class="door-knob"></span></div>
@@ -2013,7 +2057,7 @@
               <div class="cream-title">${esc(st.title)}</div>
               <p class="cream-body">${esc(st.body)}</p>
               <div class="step-dots">${steps.map((_, i) => `<span class="step-dot ${i === ui.cutsceneStep ? 'active' : ''}"></span>`).join('')}</div>
-              <button class="btn-3d btn-shimmer" style="width:100%;" data-act="cutscene-next">${ico('arrowRight', 18)}<span>${esc(st.btn)}</span></button>
+              <button type="button" class="btn-3d btn-shimmer" style="width:100%;" data-act="cutscene-next">${ico('arrowRight', 18)}<span>${esc(st.btn)}</span></button>
             </div>
           </div>`;
       }
@@ -2100,16 +2144,16 @@
               <div>
                 <h1 class="page-title" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
                   <span>${isT ? 'Teacher Studio' : 'Hi, ' + esc(user.name) + '!'}</span>
-                  ${isT ? `<span class="tag-pill" style="background:linear-gradient(180deg,#ffe38e,#d8961c);color:#2b1a04;">${ico('crown', 13)}<span>Pro</span></span>` : ''}
+                  ${isT ? `<span class="tag-pill" style="background:linear-gradient(180deg,#ffe38e,#d8961c);color:#2b1a04;">${ico('crown', 13)}<span>Teacher</span></span>` : ''}
                 </h1>
                 <div class="page-sub">${isT ? 'Manage Class 7 – Rose, celebrate stars & approve moments' : 'Welcome back to Our Little Universe'}</div>
               </div>
               <div class="row-wrap">
-                <button class="riya-header-chip" data-act="open-riya">
+                <button type="button" class="riya-header-chip" data-act="open-riya">
                   <span class="riya-fab-orb">${ico('sparkles', 15)}</span>
                   <span>Ask RIA</span>
                 </button>
-                <button class="ico-btn" data-act="open-notifs" aria-label="Notifications" style="position:relative;">
+                <button type="button" class="ico-btn" data-act="open-notifs" aria-label="Notifications" style="position:relative;">
                   ${ico('bell', 20)}
                   ${unread ? `<span style="position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;border-radius:999px;background:linear-gradient(180deg,#ff6c9e,#d42f6d);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px;border:1.5px solid #fff;">${unread}</span>` : ''}
                 </button>
@@ -2117,20 +2161,18 @@
               </div>
             </div>
 
+            ${renderRiaGuide('home', user)}
+
             <section class="hero-glass-stage tilt-3d mb-2 stagger-1">
               <div class="row-between" style="flex-wrap:wrap;gap:10px;">
-                <span class="hero-kicker">${ico('sparkles', 13)}<span>CLASS 7 – ROSE • 3D INTERACTIVE UNIVERSE</span></span>
-                <button class="chip" data-act="replay-cutscene" style="min-height:36px;padding:5px 12px;font-size:12px;">${ico('door', 14)}<span>3D Intro</span></button>
+                <span class="hero-kicker">${ico('sparkles', 13)}<span>CLASS 7 – ROSE</span></span>
+                <button type="button" class="chip" data-act="replay-cutscene" style="min-height:36px;padding:5px 12px;font-size:12px;">${ico('door', 14)}<span>Replay Intro</span></button>
               </div>
-              <h2 class="hero-headline">${isT ? 'Classroom studio in liquid glass.' : 'Our little universe in glass.'}</h2>
-              <p class="hero-subcopy">${isT ? 'Publish announcements, award Roj Rockstars, craft monthly report cards, and moderate memories inside a living 3D cosmos.' : 'Jump into class chat & private whispers, explore study notes, seal time capsule wishes, and celebrate friends in 3D.'}</p>
+              <h2 class="hero-headline">${isT ? 'Welcome to Teacher Studio.' : 'Our cozy Class 7 – Rose hub.'}</h2>
+              <p class="hero-subcopy">${isT ? 'Post announcements, award Roj Rockstars, write monthly report cards, and approve class memories all in one place.' : 'Jump into class chat & private whispers, explore study notes, seal time capsule wishes, and celebrate your friends.'}</p>
               <div class="row-wrap" style="gap:12px;">
-                <button class="btn-3d btn-shimmer ${isT ? 'btn-gold' : ''}" data-act="go-tab" data-tab="chat">${ico('chat', 17)}<span>Open Class Chat</span></button>
-                <button class="chip" data-act="modal-how-it-works"><span>How it works</span>${ico('arrowRight', 15)}</button>
-              </div>
-              <div class="hero-footer-strip">
-                <span>${esc(user.name)} • ${isT ? 'TEACHER' : 'STUDENT'}</span>
-                <span>THREE.JS 3D • LO-FI • BENTO UX</span>
+                <button type="button" class="btn-3d btn-shimmer ${isT ? 'btn-gold' : ''}" data-act="go-tab" data-tab="chat">${ico('chat', 17)}<span>Open Class Chat</span></button>
+                <button type="button" class="chip" data-act="modal-how-it-works"><span>Explore Features</span>${ico('arrowRight', 15)}</button>
               </div>
             </section>
 
@@ -2225,7 +2267,7 @@
               </button>
               <button class="bento-card tilt-3d" data-act="open-bday-card" data-teacher="1" data-name="Dear Teacher">
                 <div class="row-between"><span class="bento-num">06</span>${medallion('crown', '#3a2204', '#ffe896', '#e09d1f', 36, false)}</div>
-                <div><div class="bento-title">Birthday Studio</div><div class="bento-sub">3D CARDS &amp; PNG</div></div>
+                <div><div class="bento-title">Birthday Studio</div><div class="bento-sub">CARDS &amp; WISHES</div></div>
               </button>
             </div>
 
@@ -2300,6 +2342,7 @@
                 <button class="btn-3d btn-lilac btn-sm" data-act="modal-appreciation">${ico('heart', 16)}<span>Appreciate</span></button>
               </div>
             </div>
+            ${renderRiaGuide('spotlight', user)}
             <div class="grid-2 stagger-1">
               <div class="card card-gold tilt-3d col">
                 <div class="row">${medallion('star', '#3a2204', '#ffe896', '#e09d1f', 42, true)}<h3 class="font-head" style="color:var(--gold);">Daily Roj Rockstars</h3></div>
@@ -2339,6 +2382,7 @@
               <div><h1 class="page-title">Monthly Report Cards</h1><div class="page-sub">${isT ? 'Create, share & celebrate student growth' : 'Your personal encouragement cards'}</div></div>
               ${isT ? `<button class="btn-3d btn-gold btn-shimmer" data-act="modal-report">${ico('plus', 17)}<span>Create Report</span></button>` : ''}
             </div>
+            ${renderRiaGuide('reports', user)}
             ${list.length ? `<div class="grid-2 stagger-1">${list.map(r => `
               <div class="report-sheet tilt-3d col">
                 <div class="row-between">
@@ -2382,6 +2426,7 @@
               <div><h1 class="page-title">RoseVerse Chat</h1><div class="page-sub">Groups, notes, photos, videos, audio, polls &amp; private whispers</div></div>
               <button class="btn-3d btn-shimmer" data-act="modal-group">${ico('plus', 17)}<span>New Group</span></button>
             </div>
+            ${renderRiaGuide('chat', user)}
             <div class="chat-layout stagger-1">
               <div class="card col chat-groups-col ${ui.mobileChatInConvo ? 'hidden-mobile' : ''}" style="padding:12px;overflow-y:auto;">
                 ${state.chatGroups.map(g => {
@@ -2486,6 +2531,7 @@
               <div><h1 class="page-title">Scrapbook Memories</h1><div class="page-sub">${isT ? 'Publish class moments directly' : 'Submit moments for teacher approval'}</div></div>
               <button class="btn-3d btn-shimmer" data-act="modal-memory">${ico(isT ? 'camera' : 'plus', 17)}<span>${isT ? 'Add Memory' : 'Submit Memory'}</span></button>
             </div>
+            ${renderRiaGuide('memories', user)}
             <div class="scroll-row mb-2 stagger-1">${MEMORY_CATS.map(c => `<button class="chip ${ui.memoryCat === c ? 'selected' : ''}" data-act="mem-cat" data-cat="${esc(c)}">${ico(memCatIcon(c), 15)}<span>${esc(c)}</span></button>`).join('')}</div>
             ${list.length ? `<div class="grid-2 stagger-2">${list.map(m => {
               const liked = (m.likes || []).includes(user.id);
@@ -2511,6 +2557,7 @@
               <div><h1 class="page-title">Study Zone</h1><div class="page-sub">Notes, chapters &amp; helpful links</div></div>
               ${user.role === 'teacher' ? `<button class="btn-3d btn-sage btn-shimmer" data-act="modal-study">${ico('plus', 17)}<span>Add Note</span></button>` : ''}
             </div>
+            ${renderRiaGuide('study', user)}
             <div class="subject-grid stagger-1">
               ${STUDY_SUBJECTS.slice(1).map(s => {
                 const sm = subjMeta(s);
@@ -2546,21 +2593,27 @@
       }
 
       /* ---- Fun & Quiz ---- */
-      function renderFun() {
+      function renderFun(user) {
         const q = QUIZ_QUESTIONS[ui.quizIdx];
         const pct = ui.quizDone ? 100 : Math.round(((ui.quizIdx + (ui.quizPicked !== null ? 1 : 0)) / QUIZ_QUESTIONS.length) * 100);
+        const funnyQuip = ui.quizScore === QUIZ_QUESTIONS.length
+          ? 'Big brain energy! Even RIA wants to borrow your notes!'
+          : ui.quizScore >= 3
+            ? 'Solid score! You definitely paid attention (mostly)!'
+            : 'Plot twist: your finger slipped on half of those, right? Play again!';
         return `
           <div class="view-enter col">
             <div class="page-header">
               <div><h1 class="page-title">Fun Zone &amp; Quiz Arcade</h1><div class="page-sub">Quick challenges &amp; cheerful streaks</div></div>
               <div class="sunburst-wrap" style="--sb-col:rgba(200,175,255,0.26);">${renderMascot(ui.quizDone ? 'celebrate' : 'happy', 70)}</div>
             </div>
+            ${renderRiaGuide('fun', user)}
             <div class="card card-lilac col stagger-1">
               ${ui.quizDone
                 ? `<div class="stage-empty" style="background:transparent;border:none;box-shadow:none;padding:20px 10px;">
                      <div class="sunburst-wrap" style="--sb-col:rgba(255,217,116,0.3);">${medallion('trophy', '#3a2204', '#ffe896', '#e09d1f', 78, true)}</div>
                      <h2 class="font-head" style="color:var(--gold);font-size:38px;">${ui.quizScore} / ${QUIZ_QUESTIONS.length}</h2>
-                     <p class="stage-empty-sub" style="color:#fff;">Awesome work, Class 7 – Rose star!</p>
+                     <p class="stage-empty-sub" style="color:#fff;">${esc(funnyQuip)}</p>
                      <button class="btn-3d btn-gold btn-shimmer" data-act="quiz-restart">${ico('play', 16)}<span>Play Again</span></button>
                    </div>`
                 : `<div class="row-between">
@@ -2594,6 +2647,7 @@
               <div><h1 class="page-title">Events &amp; Time Capsule</h1><div class="page-sub">Countdown together &amp; seal future letters</div></div>
               ${isT ? `<div class="row-wrap"><button class="chip" data-act="modal-capsule-cfg">${ico('settings', 15)}<span>Opening Date</span></button><button class="btn-3d btn-gold btn-sm" data-act="modal-event">${ico('plus', 16)}<span>Add Event</span></button></div>` : ''}
             </div>
+            ${renderRiaGuide('events', user)}
             <div class="grid-2 stagger-1">
               <div class="card card-gold tilt-3d col">
                 <div class="row-between">
@@ -2622,6 +2676,7 @@
               <div><h1 class="page-title">Class 7 – Rose Directory</h1><div class="page-sub">Everyone in this classroom</div></div>
               <button class="btn-3d btn-shimmer" data-act="modal-add-member">${ico('plus', 17)}<span>Add Classmate</span></button>
             </div>
+            ${renderRiaGuide('roster', user)}
             <div class="grid-2 stagger-1">${state.users.map(u => {
               const fc = u.role === 'teacher' ? '#ffd87a' : '#ff88be';
               return `<div class="card tilt-3d row" style="border-color:${fc};">${renderAvatar(u, 54, fc)}<div style="flex:1;min-width:0;">
@@ -2633,7 +2688,7 @@
           </div>`;
       }
 
-      /* ---- Profile & Settings (Name, Bio, DOB & Custom Photo via Datastore) ---- */
+      /* ---- Profile & Settings ---- */
       function renderProfile(user) {
         const fc = user.role === 'teacher' ? '#ffd87a' : '#ff88be';
         const isT = user.role === 'teacher';
@@ -2646,15 +2701,17 @@
             <div class="page-header">
               <div><h1 class="page-title">Profile &amp; Studio</h1><div class="page-sub">Name, Bio, DOB &amp; Custom Profile Photo</div></div>
               <div class="row-wrap">
-                <button class="riya-header-chip" data-act="open-riya"><span class="riya-fab-orb">${ico('sparkles', 14)}</span><span>Ask RIA</span></button>
-                <button class="chip" data-act="replay-cutscene">${ico('door', 16)}<span>3D Intro</span></button>
+                <button type="button" class="riya-header-chip" data-act="open-riya"><span class="riya-fab-orb">${ico('sparkles', 14)}</span><span>Ask RIA</span></button>
+                <button type="button" class="chip" data-act="replay-cutscene">${ico('door', 16)}<span>Replay Intro</span></button>
               </div>
             </div>
 
+            ${renderRiaGuide('profile', user)}
+
             <div class="scroll-row stagger-1" style="margin-bottom:2px;">
-              <button class="chip ${pTab === 'overview' ? 'selected' : ''}" data-act="profile-tab" data-ptab="overview">${ico('user', 15)}<span>Overview</span></button>
-              <button class="chip ${pTab === 'customize' ? 'selected' : ''}" data-act="profile-tab" data-ptab="customize">${ico('edit', 15)}<span>Edit Profile</span></button>
-              <button class="chip ${pTab === 'audio' ? 'selected' : ''}" data-act="profile-tab" data-ptab="audio">${ico('volume', 15)}<span>Audio &amp; Tools</span></button>
+              <button type="button" class="chip ${pTab === 'overview' ? 'selected' : ''}" data-act="profile-tab" data-ptab="overview">${ico('user', 15)}<span>Overview</span></button>
+              <button type="button" class="chip ${pTab === 'customize' ? 'selected' : ''}" data-act="profile-tab" data-ptab="customize">${ico('edit', 15)}<span>Edit Profile</span></button>
+              <button type="button" class="chip ${pTab === 'audio' ? 'selected' : ''}" data-act="profile-tab" data-ptab="audio">${ico('volume', 15)}<span>Audio &amp; Tools</span></button>
             </div>
 
             ${pTab === 'overview' ? `
@@ -2670,8 +2727,8 @@
                 ${user.dob ? `<div class="muted row" style="font-size:12px;gap:5px;">${ico('cake', 13)}<span>DOB: ${esc(user.dob)}</span></div>` : ''}
                 <div class="row-wrap" style="justify-content:center;margin-top:4px;">
                   <label class="btn-3d btn-shimmer" style="cursor:pointer;">${ico('camera', 17)}<span>${user.photo ? 'Change Photo' : 'Upload Photo'}</span><input type="file" accept="image/*" id="avatar-file-input" hidden/></label>
-                  ${user.photo ? `<button class="btn-3d btn-danger" data-act="remove-photo">${ico('trash', 17)}<span>Remove Photo</span></button>` : ''}
-                  <button class="btn-3d btn-lilac" data-act="modal-edit-profile">${ico('edit', 17)}<span>Edit Name, Bio &amp; DOB</span></button>
+                  ${user.photo ? `<button type="button" class="btn-3d btn-danger" data-act="remove-photo">${ico('trash', 17)}<span>Remove Photo</span></button>` : ''}
+                  <button type="button" class="btn-3d btn-lilac" data-act="modal-edit-profile">${ico('edit', 17)}<span>Edit Name, Bio &amp; DOB</span></button>
                 </div>
               </div>
 
@@ -2694,12 +2751,12 @@
               </div>
 
               <div class="row stagger-3" style="gap:10px;flex-wrap:wrap;">
-                <button class="btn-3d btn-lilac" style="flex:1;" data-act="logout">${ico('logout', 17)}<span>Log Out</span></button>
-                <button class="btn-3d btn-danger" style="flex:1;" data-act="delete-account">${ico('trash', 17)}<span>Delete Account</span></button>
+                <button type="button" class="btn-3d btn-lilac" style="flex:1;" data-act="logout">${ico('logout', 17)}<span>Log Out</span></button>
+                <button type="button" class="btn-3d btn-danger" style="flex:1;" data-act="delete-account">${ico('trash', 17)}<span>Delete Account</span></button>
               </div>
             ` : pTab === 'customize' ? `
               <div class="card tilt-3d col stagger-1" style="border-color:${fc};">
-                <div class="row">${medallion('user', '#fff', '#ff8bc4', '#c9387c', 40, false)}<div><h3 class="font-head">Customize Profile</h3><div class="muted">Saved automatically to Datastore</div></div></div>
+                <div class="row">${medallion('user', '#fff', '#ff8bc4', '#c9387c', 40, false)}<div><h3 class="font-head">Customize Profile</h3><div class="muted">Update your name, bio, birthday &amp; photo</div></div></div>
                 <div class="row-wrap" style="align-items:center;gap:14px;padding:6px 0;">
                   ${renderAvatar(user, 76, fc)}
                   <div class="row-wrap">
@@ -2716,8 +2773,9 @@
               </div>
             ` : `
               <div class="card card-lilac tilt-3d col stagger-1">
-                <div class="row">${medallion('volume', '#fff', '#9f78ff', '#5e34c4', 40, false)}<h3 class="font-head">Sound Settings &amp; Volumes</h3></div>
+                <div class="row">${medallion('volume', '#fff', '#9f78ff', '#5e34c4', 40, false)}<h3 class="font-head">Sound, Haptics &amp; Comfort</h3></div>
                 ${renderToggleRow('volume', 'Master Sound Effects', 'Cute pops, chimes & flourishes', state.prefs.soundEnabled, 'toggle-sound')}
+                ${renderToggleRow('activity', 'Haptics & Vibrations', 'Tactile buzz on taps, wins & surprises', state.prefs.hapticsEnabled !== false, 'toggle-haptics')}
                 ${renderToggleRow('sparkles', 'UI Sounds', 'Buttons, tabs & card taps', state.prefs.uiSounds, 'toggle-ui-sfx')}
                 <input type="range" min="0" max="1" step="0.05" value="${state.prefs.uiVolume}" data-vol="uiVolume" aria-label="UI volume"/>
                 ${renderToggleRow('bell', 'Notification Sounds', 'Gentle chimes for updates', state.prefs.notifSounds, 'toggle-notif-sfx')}
@@ -2725,19 +2783,19 @@
                 ${renderToggleRow('trophy', 'Celebration Sounds', 'Birthdays, blooms & sparkles', state.prefs.celebSounds, 'toggle-celeb-sfx')}
                 <input type="range" min="0" max="1" step="0.05" value="${state.prefs.celebVolume}" data-vol="celebVolume" aria-label="Celebration volume"/>
                 <div class="row-wrap">
-                  <button class="chip" data-act="preview-ui">${ico('play', 14)}<span>Preview UI</span></button>
-                  <button class="chip" data-act="preview-celeb">${ico('sparkles', 14)}<span>Preview Sparkle</span></button>
+                  <button type="button" class="chip" data-act="preview-ui">${ico('play', 14)}<span>Preview UI</span></button>
+                  <button type="button" class="chip" data-act="preview-celeb">${ico('sparkles', 14)}<span>Preview Sparkle</span></button>
                 </div>
                 <div class="divider"></div>
-                ${renderToggleRow('motion', 'Reduced Motion', 'Calm down 3D tilt, particles & portal warps', state.prefs.reducedMotion, 'toggle-motion')}
+                ${renderToggleRow('motion', 'Reduced Motion', 'Calm down card tilt, sparkles & transitions', state.prefs.reducedMotion, 'toggle-motion')}
               </div>
 
               <div class="card tilt-3d col stagger-2">
-                <div class="row">${medallion('save', '#fff', '#79bcff', '#2e6ec9', 40, false)}<h3 class="font-head">Datastore Backup &amp; Teacher Tools</h3></div>
+                <div class="row">${medallion('save', '#fff', '#79bcff', '#2e6ec9', 40, false)}<h3 class="font-head">Class Backup &amp; Teacher Tools</h3></div>
                 <div class="row-wrap">
-                  <button class="btn-3d btn-sky btn-sm" data-act="export-json">${ico('download', 16)}<span>Export Backup JSON</span></button>
-                  <label class="chip" style="cursor:pointer;">${ico('upload', 15)}<span>Import Backup JSON</span><input type="file" accept="application/json" id="import-json-input" hidden/></label>
-                  ${isT ? `<button class="btn-3d btn-gold btn-sm" data-act="modal-codes">${ico('key', 16)}<span>Teacher Access Codes</span></button>` : ''}
+                  <button type="button" class="btn-3d btn-sky btn-sm" data-act="export-json">${ico('download', 16)}<span>Export Backup</span></button>
+                  <label class="chip" style="cursor:pointer;">${ico('upload', 15)}<span>Restore Backup</span><input type="file" accept="application/json" id="import-json-input" hidden/></label>
+                  ${isT ? `<button type="button" class="btn-3d btn-gold btn-sm" data-act="modal-codes">${ico('key', 16)}<span>Teacher Access Codes</span></button>` : ''}
                 </div>
               </div>
             `}
@@ -2754,23 +2812,23 @@
         </div>`;
       }
 
-      /* ---- Ask RIA (pronounced "Riya") ---- */
+      /* ---- Ask RIA ---- */
       function renderRiyaDrawer() {
         if (!ui.riyaOpen) return '';
-        const prompts = ['Latest notices', 'Study notes', 'Birthdays today', '15% of 240', 'Tell me a fun fact'];
+        const prompts = ['Latest notices', 'Study notes', 'Birthdays today', '15% of 240', 'Tell me a joke'];
         return `
-          <div class="modal-backdrop" data-act="close-riya">
-            <div class="modal col" onclick="event.stopPropagation()">
+          <div class="modal-backdrop" data-backdrop="riya">
+            <div class="modal col">
               <div class="row-between">
                 <div class="row">
                   <div class="sunburst-wrap" style="--sb-col:rgba(255,217,116,0.28);">${renderMascot('bookworm', 54)}</div>
-                  <div><h3 class="font-head" style="color:var(--rose-bright);">Ask RIA</h3><div class="muted">Smart classroom helper • pronounced "Riya"</div></div>
+                  <div><h3 class="font-head" style="color:var(--rose-bright);">Ask RIA</h3><div class="muted">Class 7 – Rose Guide</div></div>
                 </div>
-                <button class="ico-btn" data-act="close-riya" aria-label="Close">${ico('close', 18)}</button>
+                <button type="button" class="ico-btn" data-act="close-riya" aria-label="Close">${ico('close', 18)}</button>
               </div>
               <div class="scroll-row">${prompts.map(p => `<button type="button" class="chip" data-act="riya-quick" data-q="${esc(p)}" style="min-height:36px;padding:4px 12px;font-size:12px;">${esc(p)}</button>`).join('')}</div>
               <div class="col" style="max-height:280px;overflow-y:auto;padding:4px;" id="riya-log">
-                ${state.riyaMessages.map(m => `<div class="bubble ${m.role === 'user' ? 'mine' : ''}" style="align-self:${m.role === 'user' ? 'flex-end' : 'flex-start'};max-width:92%;">${esc(m.text)}${m.role === 'riya' ? `<div><button class="chip" data-act="speak-riya" data-text="${esc(m.text)}" style="margin-top:8px;min-height:34px;padding:4px 12px;font-size:12px;">${ico('volume', 14)}<span>Listen</span></button></div>` : ''}</div>`).join('')}
+                ${state.riyaMessages.map(m => `<div class="bubble ${m.role === 'user' ? 'mine' : ''}" style="align-self:${m.role === 'user' ? 'flex-end' : 'flex-start'};max-width:92%;">${esc(m.text)}${m.role === 'riya' ? `<div><button type="button" class="chip" data-act="speak-riya" data-text="${esc(m.text)}" style="margin-top:8px;min-height:34px;padding:4px 12px;font-size:12px;">${ico('volume', 14)}<span>Listen</span></button></div>` : ''}</div>`).join('')}
               </div>
               <form id="riya-form" class="row"><input class="input" id="riya-input" autocomplete="off" placeholder="Ask RIA anything about class, study, math..." required/><button class="btn-3d btn-shimmer" type="submit">${ico('send', 16)}<span>Ask</span></button></form>
             </div>
@@ -2829,15 +2887,15 @@
 
         if (q.includes('who are you') || q.includes('your name') || q === 'ria' || q === 'riya' || q.includes('what can you do')) {
           return pickFresh([
-            `I'm RIA (pronounced "Riya"), your Class 7 – Rose smart companion! I can check class announcements, filter study notes, look up birthdays, solve quick math, and explain science or grammar topics.`,
-            `My name is RIA — you pronounce it "Riya"! Think of me as your pocket study buddy & RoseVerse guide for notices, reports, quizzes, and quick explanations.`
+            `I'm RIA, your Class 7 – Rose mascot & buddy! I check class notices, find study notes, track birthdays, solve quick math, and crack awful jokes.`,
+            `Hi! I'm RIA! Think of me as your pocket study buddy & RoseVerse guide for notices, reports, quizzes, and secret giggles.`
           ]);
         }
 
         if (q.includes('how are you') || q.includes('kaise ho') || q.includes("what's up") || q.includes('whats up')) {
           return pickFresh([
-            `Doing sparkling great in our 3D rose cosmos, ${uName}! What are we learning or checking today?`,
-            `Feeling bright and ready to help, ${uName}! Need study notes, a quick quiz tip, or a class update?`
+            `Doing sparkling great in Class 7 – Rose, ${uName}! What are we learning or checking today?`,
+            `Feeling bright and 100% snack-powered, ${uName}! Need study notes, a quick quiz tip, or a class update?`
           ]);
         }
 
@@ -2845,7 +2903,7 @@
           return pickFresh([
             `You're welcome, ${uName}! Ping me anytime in Ask RIA whenever you need help.`,
             `Glad to help, ${uName}! Have an awesome time in Class 7 – Rose.`,
-            `Anytime! Remember you can also turn on Lo-Fi Focus at the bottom-left while studying.`
+            `Anytime, ${uName}! Don't forget to tap my petals on the home page if you want a laugh!`
           ]);
         }
 
@@ -2854,7 +2912,8 @@
             `Why was the math book sad? Because it had too many problems! 😄`,
             `Why did the biology student break up with the physics student? They had no chemistry!`,
             `Riddle: What has keys that open no locks, space without a room, and lets you enter without going inside? A keyboard!`,
-            `Why are obtuse angles always so depressed? Because they're never right!`
+            `Why are obtuse angles always so sad? Because they're never right!`,
+            `Teacher: "Why is your homework inside a freezer?" Student: "Because you said make it cool!"`
           ]);
         }
 
@@ -2908,7 +2967,7 @@
 
         if (q.includes('birthday') || q.includes('bday') || q.includes('dob')) {
           const todayBdays = state.users.filter(u => isBirthdayToday(u.dob));
-          if (todayBdays.length) return `Today's birthday celebration is for: ${todayBdays.map(u => `${u.name} (${u.role})`).join(', ')}! Open Home to launch a 3D Birthday Card!`;
+          if (todayBdays.length) return `Today's birthday celebration is for: ${todayBdays.map(u => `${u.name} (${u.role})`).join(', ')}! Open Home to send a Birthday Card!`;
           return `No birthdays matching today's date in the roster yet. Add your DOB under Profile -> Edit Profile so Class 7 – Rose can celebrate your special day!`;
         }
 
@@ -2922,12 +2981,12 @@
           return `In Class Chat, type /whisper to pick a classmate privately, or tap the + attach button to drop a Live Poll, Class Note, image, video, or audio clip!`;
         }
 
-        if (q.includes('lofi') || q.includes('lo-fi') || q.includes('music') || q.includes('sound')) {
-          return `Tap the Lo-Fi Focus pill in the bottom-left corner for soothing ambient study chords, or adjust UI/Celebration sound volumes inside Profile -> Audio & Tools.`;
+        if (q.includes('haptic') || q.includes('vibrat') || q.includes('sound') || q.includes('music')) {
+          return `Open Profile -> Audio & Tools to toggle Haptics & Vibrations or tune sound effect volumes!`;
         }
 
         if (q.includes('profile') || q.includes('avatar') || q.includes('bio') || q.includes('name')) {
-          return `Open Profile -> Edit Profile to update your Name, Bio, DOB, or upload a Custom Profile Photo saved directly to our Datastore!`;
+          return `Open Profile -> Edit Profile to update your Name, Bio, DOB, or upload a Custom Profile Photo!`;
         }
 
         if (q.includes('photosynthesis')) return `Photosynthesis is how green plants make food (glucose) using sunlight, carbon dioxide (CO₂), and water (H₂O) inside chlorophyll, releasing oxygen (O₂)!`;
@@ -3063,16 +3122,16 @@
           const isT = m.isTeacher;
           const th = ui.bdayTheme || (isT ? 'gold' : 'rose');
           const themeClass = th === 'gold' ? 'card-gold' : th === 'sage' ? 'card-sage' : th === 'lilac' ? 'card-lilac' : 'card-rose';
-          title = '3D Birthday Card Studio';
+          title = 'Birthday Card Studio';
           const defaultWish = isT ? `Happy Birthday, ${m.name}! Thank you for lighting up Class 7 – Rose with kindness, patience, and wisdom every day.` : `Happy Birthday, ${m.name}! Wishing you laughter, cake, and wonderful memories in Class 7 – Rose!`;
           const wish = ui.bdayCustomWish || defaultWish;
           body = `<div class="col">
             <div class="row-wrap" style="justify-content:center;">
-              <button class="chip ${!isT ? 'selected' : ''}" data-act="bday-role" data-teacher="0">${ico('cake', 14)}<span>Student Card</span></button>
-              <button class="chip ${isT ? 'selected' : ''}" data-act="bday-role" data-teacher="1">${ico('crown', 14)}<span>Royal Teacher</span></button>
+              <button type="button" class="chip ${!isT ? 'selected' : ''}" data-act="bday-role" data-teacher="0">${ico('cake', 14)}<span>Student Card</span></button>
+              <button type="button" class="chip ${isT ? 'selected' : ''}" data-act="bday-role" data-teacher="1">${ico('crown', 14)}<span>Royal Teacher</span></button>
             </div>
             <div class="row-wrap" style="justify-content:center;">
-              ${[['rose', 'Rose'], ['gold', 'Royal Gold'], ['lilac', 'Cosmic'], ['sage', 'Mint']].map(([k, lbl]) => `<button class="chip ${th === k ? 'selected' : ''}" data-act="bday-theme" data-val="${k}" style="min-height:36px;padding:4px 12px;font-size:12px;">${lbl}</button>`).join('')}
+              ${[['rose', 'Rose'], ['gold', 'Royal Gold'], ['lilac', 'Cosmic'], ['sage', 'Mint']].map(([k, lbl]) => `<button type="button" class="chip ${th === k ? 'selected' : ''}" data-act="bday-theme" data-val="${k}" style="min-height:36px;padding:4px 12px;font-size:12px;">${lbl}</button>`).join('')}
             </div>
             <div class="card ${themeClass} tilt-3d" style="text-align:center;">
               <div class="sunburst-wrap" style="--sb-col:${isT ? 'rgba(255,217,116,0.34)' : 'rgba(255,148,204,0.34)'};margin:0 auto;">${renderMascot('celebrate', 88)}</div>
@@ -3082,25 +3141,25 @@
             <input class="input" id="bday-name-input" value="${esc(m.name)}" placeholder="Recipient name..."/>
             <textarea class="textarea" id="bday-wish-input" placeholder="Customize birthday wish...">${esc(wish)}</textarea>
             <div class="row-wrap" style="justify-content:center;">
-              <button class="btn-3d btn-sage btn-sm" data-act="bday-song">${ico('music', 15)}<span>Play Song</span></button>
-              <button class="btn-3d btn-sky btn-sm" data-act="speak-riya" data-text="${esc(wish)}">${ico('volume', 15)}<span>Speak</span></button>
-              <button class="btn-3d ${isT ? 'btn-gold' : ''} btn-sm" data-act="copy-text" data-text="${esc(wish)}">${ico('copy', 15)}<span>Copy</span></button>
-              <button class="btn-3d btn-lilac btn-sm" data-act="dl-bday" data-name="${esc(m.name)}" data-teacher="${isT ? '1' : '0'}" data-wish="${esc(wish)}">${ico('download', 15)}<span>Save PNG</span></button>
+              <button type="button" class="btn-3d btn-sage btn-sm" data-act="bday-song">${ico('music', 15)}<span>Play Song</span></button>
+              <button type="button" class="btn-3d btn-sky btn-sm" data-act="speak-riya" data-text="${esc(wish)}">${ico('volume', 15)}<span>Speak</span></button>
+              <button type="button" class="btn-3d ${isT ? 'btn-gold' : ''} btn-sm" data-act="copy-text" data-text="${esc(wish)}">${ico('copy', 15)}<span>Copy</span></button>
+              <button type="button" class="btn-3d btn-lilac btn-sm" data-act="dl-bday" data-name="${esc(m.name)}" data-teacher="${isT ? '1' : '0'}" data-wish="${esc(wish)}">${ico('download', 15)}<span>Save PNG</span></button>
             </div>
           </div>`;
         } else if (m.type === 'how-it-works') {
-          title = 'How RoseVerse 3D Works';
+          title = 'Inside RoseVerse';
           body = `<div class="col">
-            <div class="card card-rose tilt-3d"><div style="font-family:var(--font-ui);font-weight:800;color:#fff;">1. Living 3D Cosmos &amp; Portal Warps</div><div class="muted mt-1">Tilt your pointer or touch cards across Home, Study, and Spotlights to bend liquid glass. Switching sections warps the Three.js starfield!</div></div>
-            <div class="card card-lilac tilt-3d"><div style="font-family:var(--font-ui);font-weight:800;color:#fff;">2. Private Whispers &amp; RIA Voice</div><div class="muted mt-1">Type <b>/whisper</b> in Class Chat to pick a classmate, or tap <b>Ask RIA</b> (pronounced "Riya") anytime to search notices, notes, solve quick math, and hear answers read aloud.</div></div>
-            <div class="card card-gold tilt-3d"><div style="font-family:var(--font-ui);font-weight:800;color:#fff;">3. Teacher Studio &amp; Lo-Fi Focus</div><div class="muted mt-1">Teachers unlock Quick Create, Pending Approvals, Roj Rockstars &amp; Report Cards using the Teacher Code. Toggle <b>Lo-Fi Focus</b> bottom-left while studying!</div></div>
-            <button class="btn-3d btn-shimmer" data-act="close-modal">${ico('check', 17)}<span>Got It!</span></button>
+            <div class="card card-rose tilt-3d"><div style="font-family:var(--font-ui);font-weight:800;color:#fff;">1. Class Hangout &amp; Secret Whispers</div><div class="muted mt-1">Chat in Class 7 – Rose Lounge, drop photos &amp; live polls, or type <b>/whisper</b> to send a private message to a classmate.</div></div>
+            <div class="card card-lilac tilt-3d"><div style="font-family:var(--font-ui);font-weight:800;color:#fff;">2. Meet RIA — Your Class Guide</div><div class="muted mt-1">RIA hangs out on every page with tips &amp; jokes! Tap <b>Ask RIA</b> anytime to check notices, find study notes, or solve quick math.</div></div>
+            <div class="card card-gold tilt-3d"><div style="font-family:var(--font-ui);font-weight:800;color:#fff;">3. Celebrate Stars &amp; Birthdays</div><div class="muted mt-1">Teachers publish announcements, award Roj Rockstars, and share Monthly Report Cards — plus custom Birthday Cards for the whole class!</div></div>
+            <button type="button" class="btn-3d btn-shimmer" data-act="close-modal">${ico('check', 17)}<span>Got It!</span></button>
           </div>`;
         } else if (m.type === 'notifs') {
           title = 'Notifications';
-          body = `<div class="col"><button class="chip" data-act="mark-notifs-read">${ico('check', 15)}<span>Mark all read</span></button>${state.notifications.length ? state.notifications.map(n => `<div class="setting-row" style="flex-direction:column;align-items:flex-start;gap:2px;border-color:${n.read ? 'rgba(212,188,255,0.18)' : 'var(--rose)'};"><strong>${esc(n.title)}</strong><div class="muted">${esc(n.body)}</div></div>`).join('') : `<div class="muted" style="text-align:center;padding:12px;">You're all caught up!</div>`}</div>`;
+          body = `<div class="col"><button type="button" class="chip" data-act="mark-notifs-read">${ico('check', 15)}<span>Mark all read</span></button>${state.notifications.length ? state.notifications.map(n => `<div class="setting-row" style="flex-direction:column;align-items:flex-start;gap:2px;border-color:${n.read ? 'rgba(212,188,255,0.18)' : 'var(--rose)'};"><strong>${esc(n.title)}</strong><div class="muted">${esc(n.body)}</div></div>`).join('') : `<div class="muted" style="text-align:center;padding:12px;">You're all caught up!</div>`}</div>`;
         }
-        return `<div class="modal-backdrop" data-act="close-modal"><div class="modal col" onclick="event.stopPropagation()"><div class="row-between"><h2 class="font-head">${esc(title)}</h2><button class="ico-btn" data-act="close-modal" aria-label="Close modal">${ico('close', 18)}</button></div>${body}</div></div>`;
+        return `<div class="modal-backdrop" data-backdrop="modal"><div class="modal col"><div class="row-between"><h2 class="font-head">${esc(title)}</h2><button type="button" class="ico-btn" data-act="close-modal" aria-label="Close modal">${ico('close', 18)}</button></div>${body}</div></div>`;
       }
 
       /* ---- Master Render ---- */
@@ -3150,122 +3209,247 @@
         root.innerHTML = `
           <div class="app-shell">
             <aside class="side-rail">
-              <div class="brand-lockup">${renderMascot(user.role === 'teacher' ? 'bookworm' : 'happy', 44)}<div><div class="brand-title">RoseVerse</div><div class="brand-sub">${user.role === 'teacher' ? 'Teacher Studio' : 'Class 7 – Rose'}</div></div></div>
-              ${tabs.map(t => `<button class="nav-btn ${ui.tab === t.id ? 'active' : ''}" data-act="go-tab" data-tab="${t.id}"><span class="nav-ico">${ico(t.icon, 18)}</span><span>${t.label}</span>${t.id === 'home' && unread ? `<span class="nav-badge">${unread}</span>` : ''}</button>`).join('')}
-              <div style="margin-top:auto;padding-top:10px;"><button class="riya-header-chip" style="width:100%;justify-content:center;" data-act="open-riya"><span class="riya-fab-orb">${ico('sparkles', 14)}</span><span>Ask RIA</span></button></div>
+              <div class="brand-lockup" data-logo-tap="1" style="cursor:pointer;">${renderMascot(user.role === 'teacher' ? 'bookworm' : 'happy', 44)}<div><div class="brand-title">RoseVerse</div><div class="brand-sub">${user.role === 'teacher' ? 'Teacher Studio' : 'Class 7 – Rose'}</div></div></div>
+              ${tabs.map(t => `<button type="button" class="nav-btn ${ui.tab === t.id ? 'active' : ''}" data-act="go-tab" data-tab="${t.id}"><span class="nav-ico">${ico(t.icon, 18)}</span><span>${t.label}</span>${t.id === 'home' && unread ? `<span class="nav-badge">${unread}</span>` : ''}</button>`).join('')}
+              <div style="margin-top:auto;padding-top:10px;"><button type="button" class="riya-header-chip" style="width:100%;justify-content:center;" data-act="open-riya"><span class="riya-fab-orb">${ico('sparkles', 14)}</span><span>Ask RIA</span></button></div>
             </aside>
             <main class="main-area">${viewHtml}</main>
           </div>
-          <nav class="bottom-nav">${mobileTabs.map(t => `<button class="nav-btn ${ui.tab === t.id ? 'active' : ''}" data-act="go-tab" data-tab="${t.id}"><span class="nav-ico">${ico(t.icon, 19)}</span><span>${t.label}</span></button>`).join('')}</nav>
-          <button id="lofi-pill-btn" class="lofi-pill ${ui.lofiPlaying ? 'playing' : ''}" data-act="toggle-lofi" aria-label="Toggle Lo-Fi Focus music"><span class="lofi-dot"></span><span class="lofi-state">${ui.lofiPlaying ? 'Playing' : 'Lo-Fi Focus'}</span></button>
+          <nav class="bottom-nav">${mobileTabs.map(t => `<button type="button" class="nav-btn ${ui.tab === t.id ? 'active' : ''}" data-act="go-tab" data-tab="${t.id}"><span class="nav-ico">${ico(t.icon, 19)}</span><span>${t.label}</span></button>`).join('')}</nav>
           ${renderModal()}
           ${renderRiyaDrawer()}`;
         const cb = document.getElementById('chat-messages-box'); if (cb) cb.scrollTop = cb.scrollHeight;
         const rl = document.getElementById('riya-log'); if (rl) rl.scrollTop = rl.scrollHeight;
       }
 
+      /* ---- Hidden Easter Eggs & Gyro/Motion Interactive Engine ---- */
+      let motionPermsAsked = false;
+      let mascotTapStreak = 0, mascotTapTimer = null;
+      let logoTapStreak = 0, logoTapTimer = null;
+      const konamiSeq = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+      let konamiIdx = 0;
+
+      function unlockEgg(eggId, msg, fxType) {
+        if (!Array.isArray(state.eggsFound)) state.eggsFound = [];
+        const firstTime = !state.eggsFound.includes(eggId);
+        if (firstTime) { state.eggsFound.push(eggId); saveState(); }
+        haptics.egg();
+        sfx.secretBloom();
+        triggerFx(fxType || 'confetti');
+        toast(msg);
+      }
+
+      function initMotionAndEggs() {
+        let lastShakeAt = 0, lastAx = null, lastAy = null, lastAz = null;
+        let lastFlipAt = 0, zeroGTimer = null;
+        const fortunes = [
+          "Shake surprise! RIA predicts zero surprise tests today... maybe!",
+          "Shake unlocked! Extra luck on your next quiz!",
+          "RoseVerse Fortune: Today's vibe is 100% Class 7 – Rose legend!",
+          "Shake boost! You get +10 invisible coolness points!"
+        ];
+
+        window.addEventListener('deviceorientation', (ev) => {
+          if (state.prefs.reducedMotion) return;
+          if (ev.gamma == null || ev.beta == null) return;
+          const gx = Math.max(-1, Math.min(1, ev.gamma / 42));
+          const gy = Math.max(-1, Math.min(1, (ev.beta - 35) / 42));
+          pointerParallax.tx = gx * 1.15;
+          pointerParallax.ty = gy * 1.15;
+
+          const now = Date.now();
+          const extremeTilt = Math.abs(ev.gamma) > 56 || ev.beta < -32 || ev.beta > 142;
+          if (extremeTilt && now - lastFlipAt > 4800) {
+            lastFlipAt = now;
+            document.body.classList.add('zero-g');
+            clearTimeout(zeroGTimer);
+            zeroGTimer = setTimeout(() => document.body.classList.remove('zero-g'), 4200);
+            unlockEgg('zero_g_flip', 'Whoa! Gravity left the classroom!', 'petals');
+          }
+        }, { passive: true });
+
+        window.addEventListener('devicemotion', (ev) => {
+          if (state.prefs.reducedMotion) return;
+          const acc = ev.accelerationIncludingGravity || ev.acceleration;
+          if (!acc || acc.x == null) return;
+          if (lastAx !== null) {
+            const delta = Math.abs(acc.x - lastAx) + Math.abs(acc.y - lastAy) + Math.abs(acc.z - lastAz);
+            const now = Date.now();
+            if (delta > 28 && now - lastShakeAt > 3500) {
+              lastShakeAt = now;
+              const line = fortunes[Math.floor(Math.random() * fortunes.length)];
+              unlockEgg('shake_party', line, 'confetti');
+            }
+          }
+          lastAx = acc.x; lastAy = acc.y; lastAz = acc.z;
+        }, { passive: true });
+      }
+
       /* ---- Event Handlers ---- */
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (ui.modal) { ui.modal = null; haptics.tick(); render(); return; }
+          if (ui.riyaOpen) { ui.riyaOpen = false; haptics.tick(); render(); return; }
+        }
+        const k = String(e.key || '').length === 1 ? e.key.toLowerCase() : e.key;
+        if (k === konamiSeq[konamiIdx]) {
+          konamiIdx++;
+          if (konamiIdx === konamiSeq.length) {
+            konamiIdx = 0;
+            unlockEgg('konami_rose', 'Retro Rose Storm unlocked!', 'confetti');
+          }
+        } else {
+          konamiIdx = k === konamiSeq[0] ? 1 : 0;
+        }
+      });
+
       document.addEventListener('click', (e) => {
+        if (!motionPermsAsked) {
+          motionPermsAsked = true;
+          try {
+            if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+              DeviceMotionEvent.requestPermission().catch(() => {});
+            }
+            if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+              DeviceOrientationEvent.requestPermission().catch(() => {});
+            }
+          } catch (err) {}
+        }
+
+        const bd = e.target && e.target.getAttribute ? e.target.getAttribute('data-backdrop') : null;
+        if (bd === 'modal') { ui.modal = null; haptics.tick(); render(); return; }
+        if (bd === 'riya') { ui.riyaOpen = false; haptics.tick(); render(); return; }
+
         const mc = e.target.closest('[data-mascot-tap]');
-        if (mc) { mc.classList.remove('giggle'); void mc.offsetWidth; mc.classList.add('giggle'); sfx.giggle(); }
+        if (mc) {
+          mc.classList.remove('giggle'); void mc.offsetWidth; mc.classList.add('giggle');
+          sfx.giggle(); haptics.tickle();
+          const cbub = document.getElementById('cutscene-ria-bubble');
+          if (cbub) {
+            ui.cutsceneBubbleIdx = (ui.cutsceneBubbleIdx || 0) + 1;
+            const cLines = ["Tap my petals!", "Hehe, tickles!", "Yay Class 7 – Rose!", "Okay I'm dizzy now!"];
+            cbub.textContent = cLines[ui.cutsceneBubbleIdx % cLines.length];
+          }
+          mascotTapStreak++;
+          clearTimeout(mascotTapTimer);
+          mascotTapTimer = setTimeout(() => { mascotTapStreak = 0; }, 1600);
+          if (mascotTapStreak === 5) {
+            mascotTapStreak = 0;
+            unlockEgg('ria_tickle', "Okay okay I'm ticklish!! Stoppp!", 'petals');
+          }
+        }
+
+        const logoHit = e.target.closest('[data-logo-tap]');
+        if (logoHit && !mc) {
+          haptics.tick();
+          logoTapStreak++;
+          clearTimeout(logoTapTimer);
+          logoTapTimer = setTimeout(() => { logoTapStreak = 0; }, 2200);
+          if (logoTapStreak === 7) {
+            logoTapStreak = 0;
+            unlockEgg('rose_storm', 'Secret Rose Storm unlocked!', 'petals');
+          }
+        }
+
         const el = e.target.closest('[data-act]'); if (!el) return;
         const act = el.getAttribute('data-act'), user = currentUser();
 
-        if (act === 'dismiss-splash') { clearTimeout(splashTimer); splashTimer = null; ui.splashDone = true; render(); }
-        else if (act === 'skip-cutscene') { state.cutsceneSeen = true; saveState(); triggerPortalWarp('Welcome to RoseVerse'); render(); }
+        if (act === 'dismiss-splash') { clearTimeout(splashTimer); splashTimer = null; ui.splashDone = true; haptics.tap(); render(); }
+        else if (act === 'skip-cutscene') { state.cutsceneSeen = true; saveState(); haptics.portal(); triggerPortalWarp('Welcome to RoseVerse'); render(); }
         else if (act === 'cutscene-next') {
-          if (ui.cutsceneStep < 2) { ui.cutsceneStep++; sfx.crystalChime(); render(); }
-          else { state.cutsceneSeen = true; saveState(); triggerPortalWarp('Class 7 – Rose'); triggerFx('petals'); render(); }
-        } else if (act === 'replay-cutscene') { state.cutsceneSeen = false; ui.cutsceneStep = 0; ui.cutsceneOpen = false; ui.splashDone = true; saveState(); render(); }
-        else if (act === 'auth-mode') { ui.authMode = el.getAttribute('data-mode'); sfx.pop(); render(); }
-        else if (act === 'auth-back') { ui.authMode = 'welcome'; sfx.pop(); render(); }
-        else if (act === 'toggle-pw') { ui.showPw = !ui.showPw; render(); }
-        else if (act === 'forgot-pw') { toast('Accounts are saved locally — tap Continue as Student or Teacher to create a new account.'); }
+          if (ui.cutsceneStep < 2) { ui.cutsceneStep++; sfx.crystalChime(); haptics.pop(); render(); }
+          else { state.cutsceneSeen = true; saveState(); haptics.celebrate(); triggerPortalWarp('Class 7 – Rose'); triggerFx('petals'); render(); }
+        } else if (act === 'replay-cutscene') { state.cutsceneSeen = false; ui.cutsceneStep = 0; ui.cutsceneOpen = false; ui.splashDone = true; saveState(); haptics.tap(); render(); }
+        else if (act === 'auth-mode') { ui.authMode = el.getAttribute('data-mode'); sfx.pop(); haptics.tap(); render(); }
+        else if (act === 'auth-back') { ui.authMode = 'welcome'; sfx.pop(); haptics.tick(); render(); }
+        else if (act === 'toggle-pw') { ui.showPw = !ui.showPw; haptics.tick(); render(); }
+        else if (act === 'forgot-pw') { haptics.tap(); toast('Ask your teacher or tap Continue as Student / Teacher to create a new account!'); }
         else if (act === 'go-tab') {
           const nextTab = el.getAttribute('data-tab');
-          const tabNames = { home: 'Home Universe', chat: 'Class Chat', spotlight: 'Spotlights', memories: 'Memories', study: 'Study Zone', reports: 'Report Cards', fun: 'Fun Arcade', events: 'Time Capsule', roster: 'Class Directory', profile: 'Profile Studio' };
-          if (nextTab !== ui.tab) { ui.tab = nextTab; triggerPortalWarp(tabNames[nextTab] || 'RoseVerse'); }
-          else sfx.nav();
+          const tabNames = { home: 'Home', chat: 'Class Chat', spotlight: 'Spotlights', memories: 'Memories', study: 'Study Zone', reports: 'Report Cards', fun: 'Fun Arcade', events: 'Time Capsule', roster: 'Class Directory', profile: 'Profile Studio' };
+          if (nextTab !== ui.tab) { ui.tab = nextTab; ui.riaTipIdx = 0; haptics.portal(); triggerPortalWarp(tabNames[nextTab] || 'RoseVerse'); }
+          else { sfx.nav(); haptics.tick(); }
           render();
         }
-        else if (act === 'profile-tab') { ui.profileTab = el.getAttribute('data-ptab') || 'overview'; sfx.pop(); render(); }
-        else if (act === 'toggle-lofi') { lofiPlayer.toggle(); }
-        else if (act === 'open-group') { ui.activeGroupId = el.getAttribute('data-id'); ui.mobileChatInConvo = true; sfx.pop(); render(); }
-        else if (act === 'chat-back') { ui.mobileChatInConvo = false; render(); }
-        else if (act === 'toggle-attach') { ui.showAttachDock = !ui.showAttachDock; sfx.pop(); render(); }
-        else if (act === 'pick-whisper-cmd') { ui.chatInput = '/whisper '; ui.pendingWhisperTarget = null; sfx.pop(); render(); const ci = document.getElementById('chat-input'); if (ci) ci.focus(); }
+        else if (act === 'ria-next-tip') { ui.riaTipIdx = (ui.riaTipIdx || 0) + 1; sfx.pop(); haptics.tap(); render(); }
+        else if (act === 'profile-tab') { ui.profileTab = el.getAttribute('data-ptab') || 'overview'; sfx.pop(); haptics.tap(); render(); }
+        else if (act === 'open-group') { ui.activeGroupId = el.getAttribute('data-id'); ui.mobileChatInConvo = true; sfx.pop(); haptics.tap(); render(); }
+        else if (act === 'chat-back') { ui.mobileChatInConvo = false; haptics.tick(); render(); }
+        else if (act === 'toggle-attach') { ui.showAttachDock = !ui.showAttachDock; sfx.pop(); haptics.tap(); render(); }
+        else if (act === 'pick-whisper-cmd') { ui.chatInput = '/whisper '; ui.pendingWhisperTarget = null; sfx.pop(); haptics.tick(); render(); const ci = document.getElementById('chat-input'); if (ci) ci.focus(); }
         else if (act === 'pick-whisper-user') {
           const target = state.users.find(u => u.id === el.getAttribute('data-uid'));
-          if (target) { ui.pendingWhisperTarget = target; ui.chatInput = `/whisper @${target.name} `; sfx.whisper(); render(); const ci = document.getElementById('chat-input'); if (ci) { ci.focus(); ci.setSelectionRange(ci.value.length, ci.value.length); } }
+          if (target) { ui.pendingWhisperTarget = target; ui.chatInput = `/whisper @${target.name} `; sfx.whisper(); haptics.pop(); render(); const ci = document.getElementById('chat-input'); if (ci) { ci.focus(); ci.setSelectionRange(ci.value.length, ci.value.length); } }
         } else if (act === 'vote-poll') {
           const msg = state.chatMessages.find(x => x.id === el.getAttribute('data-mid')), oid = el.getAttribute('data-oid');
-          if (msg && user) { msg.pollOptions.forEach(o => { const had = o.voters.includes(user.id); o.voters = o.voters.filter(v => v !== user.id); if (o.id === oid && !had) o.voters.push(user.id); }); saveState(); sfx.pop(); render(); }
+          if (msg && user) { msg.pollOptions.forEach(o => { const had = o.voters.includes(user.id); o.voters = o.voters.filter(v => v !== user.id); if (o.id === oid && !had) o.voters.push(user.id); }); saveState(); sfx.pop(); haptics.tap(); render(); }
         } else if (act === 'react-msg') {
           const msg = state.chatMessages.find(x => x.id === el.getAttribute('data-id')), em = el.getAttribute('data-emoji');
-          if (msg && user && !msg.deleted) { msg.reactions = msg.reactions || {}; const a = msg.reactions[em] || []; msg.reactions[em] = a.includes(user.id) ? a.filter(x => x !== user.id) : a.concat(user.id); ui.modal = null; saveState(); sfx.pop(); render(); }
+          if (msg && user && !msg.deleted) { msg.reactions = msg.reactions || {}; const a = msg.reactions[em] || []; msg.reactions[em] = a.includes(user.id) ? a.filter(x => x !== user.id) : a.concat(user.id); ui.modal = null; saveState(); sfx.pop(); haptics.tap(); render(); }
         } else if (act === 'del-msg') {
           const msg = state.chatMessages.find(x => x.id === el.getAttribute('data-id'));
-          if (msg) { msg.deleted = true; msg.text = 'This message was deleted'; msg.reactions = {}; msg.mediaUrl = ''; ui.modal = null; saveState(); toast('Message deleted.'); render(); }
+          if (msg) { msg.deleted = true; msg.text = 'This message was deleted'; msg.reactions = {}; msg.mediaUrl = ''; ui.modal = null; saveState(); haptics.tick(); toast('Message deleted.'); render(); }
         } else if (act === 'del-group') {
-          const gid = el.getAttribute('data-id'); state.chatGroups = state.chatGroups.filter(g => g.id !== gid); state.chatMessages = state.chatMessages.filter(m => m.groupId !== gid); ui.activeGroupId = 'class_7_rose_main'; saveState(); render();
+          const gid = el.getAttribute('data-id'); state.chatGroups = state.chatGroups.filter(g => g.id !== gid); state.chatMessages = state.chatMessages.filter(m => m.groupId !== gid); ui.activeGroupId = 'class_7_rose_main'; saveState(); haptics.tick(); render();
         } else if (act === 'approve-sub') {
           const sub = state.memorySubmissions.find(x => x.id === el.getAttribute('data-id'));
-          if (sub) { sub.status = 'approved'; state.memories.unshift({ id: uid('mem'), caption: sub.caption, category: sub.category, media: sub.media, authorUid: sub.authorUid, authorName: sub.authorName, likes: [], at: Date.now() }); pushNotif('Memory Approved!', sub.caption, 'memory'); triggerFx('confetti'); saveState(); render(); }
-        } else if (act === 'decline-sub') { state.memorySubmissions = state.memorySubmissions.filter(x => x.id !== el.getAttribute('data-id')); saveState(); toast('Submission declined.'); render(); }
-        else if (act === 'approve-app') { const ap = state.appreciations.find(x => x.id === el.getAttribute('data-id')); if (ap) { ap.approved = true; saveState(); sfx.celebrate(); toast('Appreciation approved!'); render(); } }
-        else if (act === 'del-app') { state.appreciations = state.appreciations.filter(x => x.id !== el.getAttribute('data-id')); saveState(); render(); }
-        else if (act === 'del-rock') { state.rojRockstars = state.rojRockstars.filter(x => x.id !== el.getAttribute('data-id')); saveState(); render(); }
-        else if (act === 'del-spot') { state.spotlights = state.spotlights.filter(x => x.id !== el.getAttribute('data-id')); saveState(); render(); }
-        else if (act === 'del-report') { state.reports = state.reports.filter(x => x.id !== el.getAttribute('data-id')); saveState(); render(); }
-        else if (act === 'toggle-code') { const c = state.teacherCodes[parseInt(el.getAttribute('data-idx'), 10)]; if (c) { c.active = !c.active; saveState(); sfx.toggle(c.active); render(); } }
-        else if (act === 'del-code') { state.teacherCodes.splice(parseInt(el.getAttribute('data-idx'), 10), 1); saveState(); render(); }
-        else if (act === 'mem-cat') { ui.memoryCat = el.getAttribute('data-cat'); sfx.pop(); render(); }
-        else if (act === 'like-mem') { const m = state.memories.find(x => x.id === el.getAttribute('data-id')); if (m && user) { m.likes = m.likes || []; m.likes = m.likes.includes(user.id) ? m.likes.filter(x => x !== user.id) : m.likes.concat(user.id); saveState(); sfx.pop(); render(); } }
-        else if (act === 'del-mem') { state.memories = state.memories.filter(x => x.id !== el.getAttribute('data-id')); saveState(); toast('Memory removed.'); render(); }
-        else if (act === 'del-ann') { state.announcements = state.announcements.filter(x => x.id !== el.getAttribute('data-id')); saveState(); render(); }
-        else if (act === 'study-sub') { ui.studySubject = el.getAttribute('data-sub'); sfx.pop(); render(); }
-        else if (act === 'toggle-bm') { const id = el.getAttribute('data-id'); state.bookmarks = state.bookmarks.includes(id) ? state.bookmarks.filter(x => x !== id) : state.bookmarks.concat(id); saveState(); sfx.pop(); render(); }
-        else if (act === 'del-study') { state.studyMaterials = state.studyMaterials.filter(x => x.id !== el.getAttribute('data-id')); saveState(); render(); }
-        else if (act === 'del-event') { state.events = state.events.filter(x => x.id !== el.getAttribute('data-id')); saveState(); render(); }
-        else if (act === 'quiz-pick') { if (ui.quizPicked !== null) return; const idx = parseInt(el.getAttribute('data-idx'), 10); ui.quizPicked = idx; if (idx === QUIZ_QUESTIONS[ui.quizIdx].ans) { ui.quizScore++; sfx.celebrate(); } else sfx.error(); render(); }
-        else if (act === 'quiz-next') { ui.quizPicked = null; if (ui.quizIdx < QUIZ_QUESTIONS.length - 1) ui.quizIdx++; else { ui.quizDone = true; triggerFx('confetti'); sfx.celebrate(); } render(); }
-        else if (act === 'quiz-restart') { ui.quizIdx = 0; ui.quizScore = 0; ui.quizDone = false; ui.quizPicked = null; sfx.pop(); render(); }
-        else if (act === 'remove-photo' && user) { user.photo = ''; rvDatastore.savePhoto(user.id, ''); saveState(); toast('Photo removed.'); render(); }
-        else if (act === 'toggle-sound') { state.prefs.soundEnabled = !state.prefs.soundEnabled; saveState(); if (state.prefs.soundEnabled) sfx.toggle(true); render(); }
-        else if (act === 'toggle-ui-sfx') { state.prefs.uiSounds = !state.prefs.uiSounds; saveState(); sfx.toggle(state.prefs.uiSounds); render(); }
-        else if (act === 'toggle-notif-sfx') { state.prefs.notifSounds = !state.prefs.notifSounds; saveState(); sfx.toggle(state.prefs.notifSounds); render(); }
-        else if (act === 'toggle-celeb-sfx') { state.prefs.celebSounds = !state.prefs.celebSounds; saveState(); sfx.toggle(state.prefs.celebSounds); render(); }
-        else if (act === 'toggle-motion') { state.prefs.reducedMotion = !state.prefs.reducedMotion; saveState(); sfx.toggle(!state.prefs.reducedMotion); render(); }
-        else if (act === 'preview-ui') sfx.pop();
-        else if (act === 'preview-celeb') { sfx.secretBloom(); triggerFx('petals'); }
+          if (sub) { sub.status = 'approved'; state.memories.unshift({ id: uid('mem'), caption: sub.caption, category: sub.category, media: sub.media, authorUid: sub.authorUid, authorName: sub.authorName, likes: [], at: Date.now() }); pushNotif('Memory Approved!', sub.caption, 'memory'); triggerFx('confetti'); haptics.celebrate(); saveState(); render(); }
+        } else if (act === 'decline-sub') { state.memorySubmissions = state.memorySubmissions.filter(x => x.id !== el.getAttribute('data-id')); saveState(); haptics.tick(); toast('Submission declined.'); render(); }
+        else if (act === 'approve-app') { const ap = state.appreciations.find(x => x.id === el.getAttribute('data-id')); if (ap) { ap.approved = true; saveState(); sfx.celebrate(); haptics.celebrate(); toast('Appreciation approved!'); render(); } }
+        else if (act === 'del-app') { state.appreciations = state.appreciations.filter(x => x.id !== el.getAttribute('data-id')); saveState(); haptics.tick(); render(); }
+        else if (act === 'del-rock') { state.rojRockstars = state.rojRockstars.filter(x => x.id !== el.getAttribute('data-id')); saveState(); haptics.tick(); render(); }
+        else if (act === 'del-spot') { state.spotlights = state.spotlights.filter(x => x.id !== el.getAttribute('data-id')); saveState(); haptics.tick(); render(); }
+        else if (act === 'del-report') { state.reports = state.reports.filter(x => x.id !== el.getAttribute('data-id')); saveState(); haptics.tick(); render(); }
+        else if (act === 'toggle-code') { const c = state.teacherCodes[parseInt(el.getAttribute('data-idx'), 10)]; if (c) { c.active = !c.active; saveState(); sfx.toggle(c.active); haptics.toggle(c.active); render(); } }
+        else if (act === 'del-code') { state.teacherCodes.splice(parseInt(el.getAttribute('data-idx'), 10), 1); saveState(); haptics.tick(); render(); }
+        else if (act === 'mem-cat') { ui.memoryCat = el.getAttribute('data-cat'); sfx.pop(); haptics.tap(); render(); }
+        else if (act === 'like-mem') { const m = state.memories.find(x => x.id === el.getAttribute('data-id')); if (m && user) { m.likes = m.likes || []; m.likes = m.likes.includes(user.id) ? m.likes.filter(x => x !== user.id) : m.likes.concat(user.id); saveState(); sfx.pop(); haptics.pop(); render(); } }
+        else if (act === 'del-mem') { state.memories = state.memories.filter(x => x.id !== el.getAttribute('data-id')); saveState(); haptics.tick(); toast('Memory removed.'); render(); }
+        else if (act === 'del-ann') { state.announcements = state.announcements.filter(x => x.id !== el.getAttribute('data-id')); saveState(); haptics.tick(); render(); }
+        else if (act === 'study-sub') { ui.studySubject = el.getAttribute('data-sub'); sfx.pop(); haptics.tap(); render(); }
+        else if (act === 'toggle-bm') { const id = el.getAttribute('data-id'); state.bookmarks = state.bookmarks.includes(id) ? state.bookmarks.filter(x => x !== id) : state.bookmarks.concat(id); saveState(); sfx.pop(); haptics.tap(); render(); }
+        else if (act === 'del-study') { state.studyMaterials = state.studyMaterials.filter(x => x.id !== el.getAttribute('data-id')); saveState(); haptics.tick(); render(); }
+        else if (act === 'del-event') { state.events = state.events.filter(x => x.id !== el.getAttribute('data-id')); saveState(); haptics.tick(); render(); }
+        else if (act === 'quiz-pick') { if (ui.quizPicked !== null) return; const idx = parseInt(el.getAttribute('data-idx'), 10); ui.quizPicked = idx; if (idx === QUIZ_QUESTIONS[ui.quizIdx].ans) { ui.quizScore++; sfx.celebrate(); haptics.celebrate(); } else { sfx.error(); haptics.error(); } render(); }
+        else if (act === 'quiz-next') { ui.quizPicked = null; if (ui.quizIdx < QUIZ_QUESTIONS.length - 1) { ui.quizIdx++; haptics.tap(); } else { ui.quizDone = true; triggerFx('confetti'); sfx.celebrate(); haptics.celebrate(); } render(); }
+        else if (act === 'quiz-restart') { ui.quizIdx = 0; ui.quizScore = 0; ui.quizDone = false; ui.quizPicked = null; sfx.pop(); haptics.tap(); render(); }
+        else if (act === 'remove-photo' && user) { user.photo = ''; rvDatastore.savePhoto(user.id, ''); saveState(); haptics.tick(); toast('Photo removed.'); render(); }
+        else if (act === 'toggle-sound') { state.prefs.soundEnabled = !state.prefs.soundEnabled; saveState(); if (state.prefs.soundEnabled) sfx.toggle(true); haptics.toggle(state.prefs.soundEnabled); render(); }
+        else if (act === 'toggle-haptics') { state.prefs.hapticsEnabled = state.prefs.hapticsEnabled === false; saveState(); sfx.toggle(state.prefs.hapticsEnabled); haptics.toggle(state.prefs.hapticsEnabled); toast(state.prefs.hapticsEnabled ? 'Haptics turned on!' : 'Haptics paused'); render(); }
+        else if (act === 'toggle-ui-sfx') { state.prefs.uiSounds = !state.prefs.uiSounds; saveState(); sfx.toggle(state.prefs.uiSounds); haptics.toggle(state.prefs.uiSounds); render(); }
+        else if (act === 'toggle-notif-sfx') { state.prefs.notifSounds = !state.prefs.notifSounds; saveState(); sfx.toggle(state.prefs.notifSounds); haptics.toggle(state.prefs.notifSounds); render(); }
+        else if (act === 'toggle-celeb-sfx') { state.prefs.celebSounds = !state.prefs.celebSounds; saveState(); sfx.toggle(state.prefs.celebSounds); haptics.toggle(state.prefs.celebSounds); render(); }
+        else if (act === 'toggle-motion') { state.prefs.reducedMotion = !state.prefs.reducedMotion; saveState(); sfx.toggle(!state.prefs.reducedMotion); haptics.toggle(!state.prefs.reducedMotion); render(); }
+        else if (act === 'preview-ui') { sfx.pop(); haptics.pop(); }
+        else if (act === 'preview-celeb') { sfx.secretBloom(); haptics.celebrate(); triggerFx('petals'); }
         else if (act === 'export-json') {
           const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
           const a = document.createElement('a'); a.download = 'roseverse-backup.json'; a.href = URL.createObjectURL(blob); a.click();
-          toast('Backup exported!');
-        } else if (act === 'logout') { state.currentUserId = null; ui.authMode = 'welcome'; saveState(); render(); }
-        else if (act === 'delete-account' && user) { rvDatastore.savePhoto(user.id, ''); state.users = state.users.filter(u => u.id !== user.id); state.currentUserId = null; ui.authMode = 'welcome'; saveState(); toast('Account deleted.'); render(); }
-        else if (act === 'open-riya') { ui.riyaOpen = true; sfx.pop(); render(); const ri = document.getElementById('riya-input'); if (ri) ri.focus(); }
-        else if (act === 'close-riya') { ui.riyaOpen = false; render(); }
+          haptics.tap(); toast('Backup exported!');
+        } else if (act === 'logout') { state.currentUserId = null; ui.authMode = 'welcome'; saveState(); haptics.tap(); render(); }
+        else if (act === 'delete-account' && user) { rvDatastore.savePhoto(user.id, ''); state.users = state.users.filter(u => u.id !== user.id); state.currentUserId = null; ui.authMode = 'welcome'; saveState(); haptics.error(); toast('Account deleted.'); render(); }
+        else if (act === 'open-riya') { ui.riyaOpen = true; sfx.pop(); haptics.pop(); render(); const ri = document.getElementById('riya-input'); if (ri) ri.focus(); }
+        else if (act === 'close-riya') { ui.riyaOpen = false; haptics.tick(); render(); }
         else if (act === 'riya-quick') {
           const q = el.getAttribute('data-q') || '';
           if (q) {
             state.riyaMessages.push({ id: uid('rq'), role: 'user', text: q });
             state.riyaMessages.push({ id: uid('ra'), role: 'riya', text: answerRiya(q) });
-            saveState(); sfx.pop(); render();
+            saveState(); sfx.pop(); haptics.tap(); render();
             const ri = document.getElementById('riya-input'); if (ri) ri.focus();
           }
         }
-        else if (act === 'speak-riya') { const bw = document.getElementById('bday-wish-input'); speakRiya(bw ? bw.value : el.getAttribute('data-text')); }
-        else if (act === 'close-modal') { ui.modal = null; render(); }
-        else if (act === 'open-notifs') { ui.modal = { type: 'notifs' }; sfx.pop(); render(); }
-        else if (act === 'mark-notifs-read') { state.notifications.forEach(n => n.read = true); saveState(); render(); }
-        else if (act === 'open-bday-card') { ui.bdayCustomWish = ''; ui.bdayTheme = el.getAttribute('data-teacher') === '1' ? 'gold' : 'rose'; ui.modal = { type: 'bday-card', isTeacher: el.getAttribute('data-teacher') === '1', name: el.getAttribute('data-name') || 'Friend' }; triggerFx('petals'); sfx.celebrate(); render(); }
-        else if (act === 'bday-role' && ui.modal && ui.modal.type === 'bday-card') { ui.modal.isTeacher = el.getAttribute('data-teacher') === '1'; ui.bdayTheme = ui.modal.isTeacher ? 'gold' : 'rose'; sfx.pop(); render(); }
-        else if (act === 'bday-theme' && ui.modal && ui.modal.type === 'bday-card') { ui.bdayTheme = el.getAttribute('data-val'); sfx.crystalChime(); render(); }
-        else if (act === 'bday-song') { sfx.bdaySong(); triggerFx('confetti'); toast('Playing Birthday Melody!'); }
-        else if (act === 'dl-bday') { const bn = document.getElementById('bday-name-input'), bw = document.getElementById('bday-wish-input'); downloadBirthdayPng(bn ? (bn.value || 'Friend') : el.getAttribute('data-name'), el.getAttribute('data-teacher') === '1', bw ? bw.value : el.getAttribute('data-wish')); }
-        else if (act === 'copy-text') { const bw = document.getElementById('bday-wish-input'); const txt = bw ? bw.value : el.getAttribute('data-text'); navigator.clipboard && navigator.clipboard.writeText(txt).catch(() => {}); toast('Copied!'); }
-        else if (act.startsWith('modal-')) { ui.modal = { type: act.slice(6), id: el.getAttribute('data-id') }; sfx.pop(); render(); }
+        else if (act === 'speak-riya') { const bw = document.getElementById('bday-wish-input'); haptics.tap(); speakRiya(bw ? bw.value : el.getAttribute('data-text')); }
+        else if (act === 'close-modal') { ui.modal = null; haptics.tick(); render(); }
+        else if (act === 'open-notifs') { ui.modal = { type: 'notifs' }; sfx.pop(); haptics.tap(); render(); }
+        else if (act === 'mark-notifs-read') { state.notifications.forEach(n => n.read = true); saveState(); haptics.tap(); render(); }
+        else if (act === 'open-bday-card') { ui.bdayCustomWish = ''; ui.bdayTheme = el.getAttribute('data-teacher') === '1' ? 'gold' : 'rose'; ui.modal = { type: 'bday-card', isTeacher: el.getAttribute('data-teacher') === '1', name: el.getAttribute('data-name') || 'Friend' }; triggerFx('petals'); sfx.celebrate(); haptics.celebrate(); render(); }
+        else if (act === 'bday-role' && ui.modal && ui.modal.type === 'bday-card') { ui.modal.isTeacher = el.getAttribute('data-teacher') === '1'; ui.bdayTheme = ui.modal.isTeacher ? 'gold' : 'rose'; sfx.pop(); haptics.tap(); render(); }
+        else if (act === 'bday-theme' && ui.modal && ui.modal.type === 'bday-card') { ui.bdayTheme = el.getAttribute('data-val'); sfx.crystalChime(); haptics.tap(); render(); }
+        else if (act === 'bday-song') { sfx.bdaySong(); haptics.celebrate(); triggerFx('confetti'); toast('Playing Birthday Melody!'); }
+        else if (act === 'dl-bday') { const bn = document.getElementById('bday-name-input'), bw = document.getElementById('bday-wish-input'); haptics.tap(); downloadBirthdayPng(bn ? (bn.value || 'Friend') : el.getAttribute('data-name'), el.getAttribute('data-teacher') === '1', bw ? bw.value : el.getAttribute('data-wish')); }
+        else if (act === 'copy-text') { const bw = document.getElementById('bday-wish-input'); const txt = bw ? bw.value : el.getAttribute('data-text'); navigator.clipboard && navigator.clipboard.writeText(txt).catch(() => {}); haptics.tap(); toast('Copied!'); }
+        else if (act.startsWith('modal-')) { ui.modal = { type: act.slice(6), id: el.getAttribute('data-id') }; sfx.pop(); haptics.tap(); render(); }
       });
 
       document.addEventListener('input', (e) => {
@@ -3299,8 +3483,8 @@
             user.photo = dataUrl;
             rvDatastore.savePhoto(user.id, dataUrl);
             saveState();
-            sfx.pop();
-            toast('Profile photo saved to Datastore!');
+            sfx.pop(); haptics.celebrate();
+            toast('Profile photo updated!');
             render();
           });
         }
@@ -3365,13 +3549,16 @@
           }
           /* Undisclosed hidden secret codes */
           let fx = '', txt = raw;
-          if (lower === '/roseburst' || lower.startsWith('/roseburst ')) { fx = 'roseburst'; txt = raw.slice(10).trim() || 'A shower of Rose petals!'; triggerFx('petals'); sfx.secretBloom(); }
-          else if (lower === '/crown' || lower.startsWith('/crown ')) { fx = 'crown'; txt = raw.slice(6).trim() || 'Crown worthy moment!'; sfx.celebrate(); }
-          else if (lower === '/confetti' || lower.startsWith('/confetti ')) { fx = 'confetti'; txt = raw.slice(9).trim() || 'Celebration time!'; triggerFx('confetti'); sfx.celebrate(); }
-          else if (lower === '/magic' || lower.startsWith('/magic ')) { fx = 'magic'; txt = raw.slice(6).trim() || 'A sprinkle of classroom magic!'; sfx.magicPortal(); }
-          else if (lower === '/hoot') { fx = 'sticker'; txt = 'Hoot hoot! Ready to learn!'; sfx.giggle(); }
-          else if (lower === '/meow') { fx = 'sticker'; txt = 'Meow! Sending cozy vibes!'; sfx.giggle(); }
-          else sfx.pop();
+          if (lower === '/roseburst' || lower.startsWith('/roseburst ')) { fx = 'roseburst'; txt = raw.slice(10).trim() || 'A shower of Rose petals!'; triggerFx('petals'); sfx.secretBloom(); haptics.egg(); }
+          else if (lower === '/crown' || lower.startsWith('/crown ')) { fx = 'crown'; txt = raw.slice(6).trim() || 'Crown worthy moment!'; sfx.celebrate(); haptics.celebrate(); }
+          else if (lower === '/confetti' || lower.startsWith('/confetti ')) { fx = 'confetti'; txt = raw.slice(9).trim() || 'Celebration time!'; triggerFx('confetti'); sfx.celebrate(); haptics.celebrate(); }
+          else if (lower === '/magic' || lower.startsWith('/magic ')) { fx = 'magic'; txt = raw.slice(6).trim() || 'A sprinkle of classroom magic!'; sfx.magicPortal(); haptics.pop(); }
+          else if (lower === '/hoot') { fx = 'sticker'; txt = 'Hoot hoot! Ready to learn!'; sfx.giggle(); haptics.tickle(); }
+          else if (lower === '/meow') { fx = 'sticker'; txt = 'Meow! Sending cozy vibes!'; sfx.giggle(); haptics.tickle(); }
+          else if (lower === '/dance') { fx = 'sticker'; txt = '💃 RIA started a Class 7 dance break!'; triggerFx('confetti'); sfx.celebrate(); haptics.egg(); }
+          else if (lower === '/pizza') { fx = 'sticker'; txt = '🍕 Emergency Class 7 pizza party!'; triggerFx('confetti'); sfx.giggle(); haptics.egg(); }
+          else if (lower === '/party') { fx = 'confetti'; txt = '🎉 Secret Class 7 Party Mode!'; triggerFx('confetti'); sfx.secretBloom(); haptics.egg(); }
+          else { sfx.pop(); haptics.tap(); }
           state.chatMessages.push({ id: uid('msg'), groupId: grp.id, senderUid: user.id, senderName: user.name, senderRole: user.role, kind: 'text', text: txt, fx, reactions: {}, deleted: false, at: Date.now() });
           grp.lastPreview = fx ? '✨ Special moment' : txt.slice(0, 48); grp.lastAt = Date.now();
           ui.chatInput = ''; ui.pendingWhisperTarget = null; saveState(); render(); return;
@@ -3380,7 +3567,7 @@
           const inp = document.getElementById('riya-input'), q = (inp && inp.value.trim()) || ''; if (!q) return;
           state.riyaMessages.push({ id: uid('rq'), role: 'user', text: q });
           state.riyaMessages.push({ id: uid('ra'), role: 'riya', text: answerRiya(q) });
-          saveState(); sfx.pop(); render();
+          saveState(); sfx.pop(); haptics.tap(); render();
           const ri = document.getElementById('riya-input'); if (ri) ri.focus();
           return;
         }
@@ -3388,7 +3575,7 @@
           user.name = String(fd.get('name')).trim() || user.name;
           user.bio = String(fd.get('bio')).trim();
           user.dob = String(fd.get('dob')).trim();
-          saveState(); sfx.pop(); toast('Profile saved to Datastore!'); render(); return;
+          saveState(); sfx.pop(); haptics.celebrate(); toast('Profile saved!'); render(); return;
         }
         if (form.id === 'modal-form' && ui.modal && user) {
           const t = ui.modal.type;
@@ -3404,7 +3591,7 @@
             const done = (url) => {
               if (user.role === 'teacher') { state.memories.unshift({ id: uid('mem'), caption: String(fd.get('caption')).trim(), category: String(fd.get('category')), media: url || '', authorUid: user.id, authorName: user.name, likes: [], at: Date.now() }); toast('Memory published!'); sfx.celebrate(); }
               else { state.memorySubmissions.unshift({ id: uid('sub'), caption: String(fd.get('caption')).trim(), category: String(fd.get('category')), media: url || '', authorUid: user.id, authorName: user.name, status: 'pending', at: Date.now() }); toast('Sent for teacher approval!'); sfx.pop(); }
-              ui.modal = null; saveState(); render();
+              ui.modal = null; haptics.celebrate(); saveState(); render();
             };
             if (file && file.size > 0) { const r = new FileReader(); r.onload = () => done(r.result); r.readAsDataURL(file); return; }
             done(''); return;
@@ -3415,14 +3602,15 @@
           else if (t === 'group') { const ng = { id: uid('grp'), name: String(fd.get('name')).trim(), description: String(fd.get('description')).trim(), emoji: String(fd.get('emoji') || '🌸'), themeKey: String(fd.get('themeKey') || 'rose'), isDefault: false, createdBy: user.id, lastPreview: 'Group created!', lastAt: Date.now() }; state.chatGroups.push(ng); ui.activeGroupId = ng.id; ui.mobileChatInConvo = true; }
           else if (t === 'poll') { const grp = state.chatGroups.find(g => g.id === ui.activeGroupId) || state.chatGroups[0]; const opts = ['opt1', 'opt2', 'opt3', 'opt4'].map(k => String(fd.get(k) || '').trim()).filter(Boolean).map((txt, i) => ({ id: 'o_' + i, text: txt, voters: [] })); state.chatMessages.push({ id: uid('msg'), groupId: grp.id, senderUid: user.id, senderName: user.name, senderRole: user.role, kind: 'poll', pollQuestion: String(fd.get('question')).trim(), pollOptions: opts, reactions: {}, deleted: false, at: Date.now() }); grp.lastPreview = '📊 Poll'; grp.lastAt = Date.now(); }
           else if (t === 'note') { const grp = state.chatGroups.find(g => g.id === ui.activeGroupId) || state.chatGroups[0]; state.chatMessages.push({ id: uid('msg'), groupId: grp.id, senderUid: user.id, senderName: user.name, senderRole: user.role, kind: 'note', text: String(fd.get('body')).trim(), reactions: {}, deleted: false, at: Date.now() }); grp.lastPreview = '📝 Note'; grp.lastAt = Date.now(); }
-          else if (t === 'edit-profile') { user.name = String(fd.get('name')).trim() || user.name; user.bio = String(fd.get('bio')).trim(); user.dob = String(fd.get('dob')).trim(); toast('Profile saved to Datastore!'); }
+          else if (t === 'edit-profile') { user.name = String(fd.get('name')).trim() || user.name; user.bio = String(fd.get('bio')).trim(); user.dob = String(fd.get('dob')).trim(); toast('Profile saved!'); }
           else if (t === 'add-member') { state.users.push({ id: uid('usr'), name: String(fd.get('name')).trim(), email: '', pwHash: '', role: String(fd.get('role')), dob: String(fd.get('dob')).trim(), bio: '', photo: '' }); toast('Classmate added!'); }
-          ui.modal = null; saveState(); render();
+          haptics.celebrate(); ui.modal = null; saveState(); render();
         }
       });
 
       initAmbientCanvas();
       initTactile3DTilt();
+      initMotionAndEggs();
       render();
       rvDatastore.hydrate();
     })();
