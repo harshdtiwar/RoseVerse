@@ -1,0 +1,6 @@
+{
+  "name": "RoseVerse",
+  "description": "Our Little Universe — A private, joyful digital classroom community for Class 7 – Rose with student and teacher dashboards, Rose Spotlight, Memories scrapbook, Study Zone, Monthly Report Cards, Time Capsule, and RIA AI companion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

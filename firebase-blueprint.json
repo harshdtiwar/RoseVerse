@@ -1,0 +1,367 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Core RoseVerse user profile with immutable server-verified role.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "teacher"] },
+        "classId": { "type": "string", "enum": ["class_7_rose"] },
+        "photoData": { "type": "string" },
+        "favouriteSubject": { "type": "string" },
+        "hobbies": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "role", "classId", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Strictly private student/teacher PII (DOB, email, consent). Owner-only.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dob": { "type": "string" },
+        "email": { "type": "string" },
+        "consentAccepted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "consentAccepted", "createdAt", "updatedAt"]
+    },
+    "TeacherRecord": {
+      "title": "TeacherRecord",
+      "description": "Server-verified teacher authorization document.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "codeHash": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "teacherName", "codeHash", "createdAt"]
+    },
+    "TeacherCode": {
+      "title": "TeacherCode",
+      "description": "Hashed secret invite code created by owner admin for teacher onboarding.",
+      "type": "object",
+      "properties": {
+        "label": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["label", "active", "createdBy", "createdAt"]
+    },
+    "ClassRosterEntry": {
+      "title": "ClassRosterEntry",
+      "description": "PII-free classroom directory entry for @mentions and community directory.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "teacher"] },
+        "classId": { "type": "string", "enum": ["class_7_rose"] },
+        "photoData": { "type": "string" },
+        "favouriteSubject": { "type": "string" },
+        "hobbies": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "role", "classId", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Teacher-published class announcement with @mentions and #hashtags.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string" },
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorPhoto": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string" },
+        "pinned": { "type": "boolean" },
+        "mentionedUids": { "type": "array" },
+        "hashtags": { "type": "array" },
+        "reactionCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "authorUid", "authorName", "title", "body", "category", "pinned", "mentionedUids", "hashtags", "reactionCount", "createdAt", "updatedAt"]
+    },
+    "Memory": {
+      "title": "Memory",
+      "description": "Teacher-published classroom scrapbook memory with optional photo, @mentions, and #hashtags.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string" },
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorPhoto": { "type": "string" },
+        "caption": { "type": "string" },
+        "album": { "type": "string" },
+        "category": { "type": "string" },
+        "location": { "type": "string" },
+        "eventDate": { "type": "string" },
+        "mediaData": { "type": "string" },
+        "mentionedUids": { "type": "array" },
+        "hashtags": { "type": "array" },
+        "reactionCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "authorUid", "authorName", "caption", "album", "category", "mentionedUids", "hashtags", "reactionCount", "createdAt", "updatedAt"]
+    },
+    "MemorySubmission": {
+      "title": "MemorySubmission",
+      "description": "Student-submitted memory awaiting teacher approval.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string" },
+        "submitterUid": { "type": "string" },
+        "submitterName": { "type": "string" },
+        "submitterPhoto": { "type": "string" },
+        "caption": { "type": "string" },
+        "category": { "type": "string" },
+        "mediaData": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "declined"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "submitterUid", "submitterName", "caption", "category", "status", "createdAt", "updatedAt"]
+    },
+    "Spotlight": {
+      "title": "Spotlight",
+      "description": "Teacher-published Rose Spotlight / Star of the Week achievement card.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string" },
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "achievementType": { "type": "string" },
+        "achievementTitle": { "type": "string" },
+        "message": { "type": "string" },
+        "weekLabel": { "type": "string" },
+        "mentionedUids": { "type": "array" },
+        "mentionedNames": { "type": "array" },
+        "hashtags": { "type": "array" },
+        "mediaData": { "type": "string" },
+        "reactionCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "authorUid", "authorName", "achievementType", "achievementTitle", "message", "weekLabel", "mentionedUids", "mentionedNames", "hashtags", "reactionCount", "createdAt", "updatedAt"]
+    },
+    "MonthlyReport": {
+      "title": "MonthlyReport",
+      "description": "Private teacher-written monthly appreciation report card for a specific student.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string" },
+        "studentUid": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentPhoto": { "type": "string" },
+        "teacherUid": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "monthLabel": { "type": "string" },
+        "weeklyAchievements": { "type": "string" },
+        "academicProgress": { "type": "string" },
+        "participation": { "type": "string" },
+        "creativity": { "type": "string" },
+        "positiveQualities": { "type": "string" },
+        "areasToImprove": { "type": "string" },
+        "teacherMessage": { "type": "string" },
+        "shared": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "studentUid", "studentName", "teacherUid", "teacherName", "monthLabel", "teacherMessage", "shared", "createdAt", "updatedAt"]
+    },
+    "StudyMaterial": {
+      "title": "StudyMaterial",
+      "description": "Teacher-published study resource, formula note, homework, or exam prep.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string" },
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "subject": { "type": "string" },
+        "title": { "type": "string" },
+        "chapter": { "type": "string" },
+        "description": { "type": "string" },
+        "resourceType": { "type": "string" },
+        "resourceUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "authorUid", "authorName", "subject", "title", "description", "resourceType", "createdAt", "updatedAt"]
+    },
+    "ClassEvent": {
+      "title": "ClassEvent",
+      "description": "Class 7 Rose calendar event.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string" },
+        "authorUid": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "eventDateEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "authorUid", "title", "category", "eventDateEpochMs", "createdAt", "updatedAt"]
+    },
+    "FunItem": {
+      "title": "FunItem",
+      "description": "Positive class fun zone poll, daily riddle, trivia, or word challenge.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string" },
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "kind": { "type": "string", "enum": ["poll", "riddle", "trivia", "challenge"] },
+        "prompt": { "type": "string" },
+        "options": { "type": "array" },
+        "answerHint": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "authorUid", "authorName", "kind", "prompt", "options", "createdAt", "updatedAt"]
+    },
+    "FunResponse": {
+      "title": "FunResponse",
+      "description": "A user's single response to a poll or challenge.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "selectedOption": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "selectedOption", "createdAt"]
+    },
+    "TimeCapsuleConfig": {
+      "title": "TimeCapsuleConfig",
+      "description": "Single configuration doc for Class 7 Rose Time Capsule opening date.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string" },
+        "title": { "type": "string" },
+        "openingEpochMs": { "type": "integer" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "title", "openingEpochMs", "updatedBy", "updatedAt"]
+    },
+    "TimeCapsuleEntry": {
+      "title": "TimeCapsuleEntry",
+      "description": "A student or teacher letter to their future selves.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string" },
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorRole": { "type": "string" },
+        "message": { "type": "string" },
+        "wishTitle": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "authorUid", "authorName", "authorRole", "message", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Per-user real-time notification.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string" },
+        "targetId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "category", "read", "createdAt"]
+    },
+    "BookmarkItem": {
+      "title": "BookmarkItem",
+      "description": "Saved study material or favourite memory.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["study", "memory", "spotlight"] },
+        "targetId": { "type": "string" },
+        "title": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "targetType", "targetId", "title", "createdAt"]
+    },
+    "AppreciationNote": {
+      "title": "AppreciationNote",
+      "description": "Positive student-submitted appreciation message moderated by teacher.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string" },
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "message": { "type": "string" },
+        "recipientName": { "type": "string" },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "authorUid", "authorName", "message", "recipientName", "approved", "createdAt"]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "Safety report submitted by a class member for teacher moderation.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string" },
+        "reporterUid": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "reason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "reporterUid", "targetType", "targetId", "reason", "createdAt"]
+    },
+    "Reaction": {
+      "title": "Reaction",
+      "description": "Per-user heart reaction record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "UserProfile", "description": "User profiles" },
+    "/users/{userId}/private/{docId}": { "schema": "UserPrivateInfo", "description": "Private PII" },
+    "/users/{userId}/notifications/{notifId}": { "schema": "NotificationItem", "description": "User notifications" },
+    "/users/{userId}/bookmarks/{bookmarkId}": { "schema": "BookmarkItem", "description": "Saved bookmarks" },
+    "/teachers/{teacherId}": { "schema": "TeacherRecord", "description": "Verified teachers" },
+    "/teacherCodes/{codeHash}": { "schema": "TeacherCode", "description": "Hashed teacher invite codes" },
+    "/classRoster/{memberId}": { "schema": "ClassRosterEntry", "description": "PII-free class directory" },
+    "/announcements/{itemId}": { "schema": "Announcement", "description": "Teacher announcements" },
+    "/memories/{itemId}": { "schema": "Memory", "description": "Class scrapbook memories" },
+    "/memorySubmissions/{itemId}": { "schema": "MemorySubmission", "description": "Student memory submissions" },
+    "/spotlights/{itemId}": { "schema": "Spotlight", "description": "Rose Spotlight cards" },
+    "/reports/{itemId}": { "schema": "MonthlyReport", "description": "Monthly report cards" },
+    "/studyMaterials/{itemId}": { "schema": "StudyMaterial", "description": "Study zone materials" },
+    "/events/{itemId}": { "schema": "ClassEvent", "description": "Class events calendar" },
+    "/funItems/{itemId}": { "schema": "FunItem", "description": "Fun zone polls and riddles" },
+    "/funItems/{itemId}/responses/{uid}": { "schema": "FunResponse", "description": "Poll/riddle responses" },
+    "/timeCapsule/{capsuleId}": { "schema": "TimeCapsuleConfig", "description": "Time capsule config" },
+    "/timeCapsule/{capsuleId}/entries/{entryId}": { "schema": "TimeCapsuleEntry", "description": "Time capsule entries" },
+    "/appreciations/{itemId}": { "schema": "AppreciationNote", "description": "Appreciation notes" },
+    "/reportsAbuse/{itemId}": { "schema": "ModerationReport", "description": "Safety reports" },
+    "/reactions/{targetId}/users/{uid}": { "schema": "Reaction", "description": "Per-user reactions" }
+  }
+}
