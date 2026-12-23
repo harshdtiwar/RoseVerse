@@ -35,13 +35,16 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.ClickableText
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.School
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -67,18 +70,22 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.data.ImageUtils
 import com.example.ui.theme.LocalMotionSettings
 import com.example.ui.theme.RoseVerseSfx
 import com.example.ui.theme.RoseVerseTokens
+import com.example.ui.theme.SunburstRaysOverlay
 import com.example.ui.theme.rememberMascotBob
 import com.example.ui.theme.shimmerSweep
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * Playful Duolingo-inspired tactile 3D button with raised bottom edge, press bounce, haptic & optional SFX.
+ * Tactile 3D glossy button with spring press bounce, specular top sheen, optional shimmer sweep, haptic & SFX.
  */
 @Composable
 fun Playful3DButton(
@@ -90,6 +97,7 @@ fun Playful3DButton(
     contentColor: Color = Color.White,
     icon: ImageVector? = null,
     enabled: Boolean = true,
+    shimmer: Boolean = false,
     testTag: String? = null
 ) {
     val interactionSource = remember { MutableInteractionSource() }
@@ -98,20 +106,32 @@ fun Playful3DButton(
     val motion = LocalMotionSettings.current
 
     val offsetY by animateDpAsState(
-        targetValue = if (pressed && enabled) 3.5.dp else 0.dp,
-        animationSpec = tween(durationMillis = 100),
+        targetValue = if (pressed && enabled) 4.dp else 0.dp,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessHigh),
         label = "btn_depth"
     )
     val scale by animateFloatAsState(
-        targetValue = if (pressed && enabled && !motion.reducedMotion) 0.97f else 1f,
-        animationSpec = tween(durationMillis = 110),
+        targetValue = if (pressed && enabled && !motion.reducedMotion) 0.95f else 1f,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
         label = "btn_scale"
     )
 
-    val actualBg = if (enabled) containerColor else MaterialTheme.colorScheme.surfaceVariant
-    val actualShadow = if (enabled) shadowColor else MaterialTheme.colorScheme.outline
-    val actualContent = if (enabled) contentColor else MaterialTheme.colorScheme.onSurfaceVariant
-    val outlineColor = if (enabled) shadowColor.copy(alpha = 0.85f) else MaterialTheme.colorScheme.outline
+    val actualBg = if (enabled) containerColor else Color(0xFF3E3354)
+    val actualShadow = if (enabled) shadowColor else Color(0xFF261E38)
+    val actualContent = if (enabled) contentColor else Color(0xFFB7ABC9)
+    val topHighlight = Color(
+        red = (actualBg.red + 0.16f).coerceAtMost(1f),
+        green = (actualBg.green + 0.14f).coerceAtMost(1f),
+        blue = (actualBg.blue + 0.18f).coerceAtMost(1f),
+        alpha = 1f
+    )
+    val bottomTone = Color(
+        red = (actualBg.red * 0.88f).coerceAtLeast(0f),
+        green = (actualBg.green * 0.84f).coerceAtLeast(0f),
+        blue = (actualBg.blue * 0.90f).coerceAtLeast(0f),
+        alpha = 1f
+    )
+    val outlineColor = if (enabled) shadowColor.copy(alpha = 0.92f) else Color(0xFF554770)
     val shape = RoundedCornerShape(22.dp)
 
     Box(
@@ -129,39 +149,199 @@ fun Playful3DButton(
                 onClick()
             }
     ) {
-        // 3D base shadow slab with crisp outer outline
+        // 3D raised bottom bevel slab
         Box(
             modifier = Modifier
                 .matchParentSize()
-                .padding(top = 4.dp)
+                .padding(top = 5.dp)
                 .clip(shape)
                 .background(actualShadow)
-                .border(1.75.dp, outlineColor, shape)
+                .border(1.5.dp, outlineColor, shape)
         )
-        // Raised glossy top face with crisp contrast outline
-        Row(
+        // Raised glossy face with specular gradient & crisp rim
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .offset(y = offsetY)
-                .padding(bottom = 4.dp)
+                .padding(bottom = 5.dp)
                 .clip(shape)
+                .background(Brush.verticalGradient(listOf(topHighlight, actualBg, bottomTone)))
+                .then(
+                    if (shimmer && enabled && !motion.reducedMotion) {
+                        Modifier.shimmerSweep(durationMs = 2800, color = Color.White.copy(alpha = 0.24f))
+                    } else Modifier
+                )
+                .border(1.75.dp, Color.White.copy(alpha = if (enabled) 0.42f else 0.14f), shape)
+        ) {
+            // Subtle inner glossy top highlight bar
+            if (enabled) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(10.dp)
+                        .padding(horizontal = 16.dp, vertical = 2.dp)
+                        .align(Alignment.TopCenter)
+                        .clip(RoundedCornerShape(50))
+                        .background(
+                            Brush.verticalGradient(
+                                listOf(Color.White.copy(alpha = 0.26f), Color.Transparent)
+                            )
+                        )
+                )
+            }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .padding(horizontal = 20.dp, vertical = 11.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center
+            ) {
+                if (icon != null) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        tint = actualContent,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Spacer(Modifier.width(8.dp))
+                }
+                Text(
+                    text = text,
+                    style = MaterialTheme.typography.labelLarge.copy(
+                        fontWeight = FontWeight.ExtraBold,
+                        letterSpacing = 0.2.sp
+                    ),
+                    color = actualContent,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Glowing gradient icon medallion for cards, tiles, settings rows, and role pickers.
+ * Replaces flat translucent circles and raw emoji badges with crisp vector polish.
+ */
+@Composable
+fun GlowingIconMedallion(
+    icon: ImageVector,
+    contentDescription: String?,
+    accentColor: Color,
+    modifier: Modifier = Modifier,
+    containerTop: Color = accentColor.copy(alpha = 0.34f),
+    containerBottom: Color = accentColor.copy(alpha = 0.14f),
+    iconTint: Color = Color.White,
+    borderColor: Color = accentColor.copy(alpha = 0.78f),
+    size: Dp = 44.dp,
+    iconSize: Dp = 22.dp,
+    shape: Shape = RoundedCornerShape(15.dp)
+) {
+    Box(
+        modifier = modifier
+            .size(size)
+            .clip(shape)
+            .background(Brush.verticalGradient(listOf(containerTop, containerBottom)))
+            .border(1.5.dp, borderColor, shape),
+        contentAlignment = Alignment.Center
+    ) {
+        // Inner specular top glow
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(size * 0.42f)
+                .align(Alignment.TopCenter)
                 .background(
                     Brush.verticalGradient(
-                        listOf(
-                            Color(
-                                red = (actualBg.red + 0.08f).coerceAtMost(1f),
-                                green = (actualBg.green + 0.08f).coerceAtMost(1f),
-                                blue = (actualBg.blue + 0.08f).coerceAtMost(1f),
-                                alpha = 1f
-                            ),
-                            actualBg
-                        )
+                        listOf(Color.White.copy(alpha = 0.24f), Color.Transparent)
                     )
                 )
-                .border(2.dp, Color.White.copy(alpha = if (RoseVerseTokens.extra.isDark) 0.28f else 0.72f), shape)
-                .border(1.dp, outlineColor.copy(alpha = 0.45f), shape)
-                .heightIn(min = 50.dp)
-                .padding(horizontal = 20.dp, vertical = 12.dp),
+        )
+        Icon(
+            imageVector = icon,
+            contentDescription = contentDescription,
+            tint = iconTint,
+            modifier = Modifier.size(iconSize)
+        )
+    }
+}
+
+/**
+ * Glossy 3D bouncy pill tab with optional vector icon for filters and segmented controls.
+ */
+@Composable
+fun AnimatedPillTab(
+    label: String,
+    selected: Boolean,
+    accentColor: Color,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    icon: ImageVector? = null,
+    selectedShadow: Color = accentColor.copy(alpha = 0.65f),
+    selectedContentColor: Color = Color.White,
+    testTag: String? = null
+) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed by interactionSource.collectIsPressedAsState()
+    val haptic = LocalHapticFeedback.current
+    val motion = LocalMotionSettings.current
+
+    val scale by animateFloatAsState(
+        targetValue = when {
+            pressed && !motion.reducedMotion -> 0.93f
+            selected && !motion.reducedMotion -> 1.03f
+            else -> 1f
+        },
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
+        label = "pill_scale"
+    )
+
+    val topColor = if (selected) {
+        Color(
+            red = (accentColor.red + 0.14f).coerceAtMost(1f),
+            green = (accentColor.green + 0.12f).coerceAtMost(1f),
+            blue = (accentColor.blue + 0.14f).coerceAtMost(1f),
+            alpha = 1f
+        )
+    } else Color(0xFF2B1F48)
+    val bottomColor = if (selected) accentColor else Color(0xFF201638)
+    val borderColor = if (selected) Color.White.copy(alpha = 0.58f) else Color(0xFF5D4B8C).copy(alpha = 0.7f)
+
+    Box(
+        modifier = modifier
+            .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
+            .minimumInteractiveComponentSize()
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
+            .clip(RoundedCornerShape(50))
+            .clickable(
+                interactionSource = interactionSource,
+                indication = null
+            ) {
+                RoseVerseSfx.tabSwitch(haptic, motion.soundEnabled)
+                onClick()
+            }
+    ) {
+        if (selected) {
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .padding(top = 3.dp)
+                    .clip(RoundedCornerShape(50))
+                    .background(selectedShadow)
+            )
+        }
+        Row(
+            modifier = Modifier
+                .padding(bottom = if (selected) 3.dp else 0.dp)
+                .clip(RoundedCornerShape(50))
+                .background(Brush.verticalGradient(listOf(topColor, bottomColor)))
+                .border(if (selected) 1.75.dp else 1.25.dp, borderColor, RoundedCornerShape(50))
+                .padding(horizontal = 14.dp, vertical = 9.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center
         ) {
@@ -169,15 +349,17 @@ fun Playful3DButton(
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = actualContent,
-                    modifier = Modifier.size(20.dp)
+                    tint = if (selected) selectedContentColor else accentColor.copy(alpha = 0.9f),
+                    modifier = Modifier.size(16.dp)
                 )
-                Spacer(Modifier.width(8.dp))
+                Spacer(Modifier.width(6.dp))
             }
             Text(
-                text = text,
-                style = MaterialTheme.typography.labelLarge,
-                color = actualContent,
+                text = label,
+                style = MaterialTheme.typography.labelMedium.copy(
+                    fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.SemiBold
+                ),
+                color = if (selected) selectedContentColor else Color(0xFFE7DEFF),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -186,14 +368,14 @@ fun Playful3DButton(
 }
 
 /**
- * Rounded RoseVerse card with soft M3 surface elevation and delicate border.
+ * Layered RoseVerse card with subtle vertical gradient sheen, glowing rim, and optional spring press bounce.
  */
 @Composable
 fun RoseCard(
     modifier: Modifier = Modifier,
     containerColor: Color = MaterialTheme.colorScheme.surface,
     borderColor: Color = RoseVerseTokens.extra.cardBorder,
-    borderWidth: Dp = 2.dp,
+    borderWidth: Dp = 1.75.dp,
     shape: RoundedCornerShape = RoundedCornerShape(24.dp),
     contentPadding: PaddingValues = PaddingValues(16.dp),
     onClick: (() -> Unit)? = null,
@@ -201,22 +383,64 @@ fun RoseCard(
 ) {
     val haptic = LocalHapticFeedback.current
     val motion = LocalMotionSettings.current
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed by interactionSource.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (onClick != null && pressed && !motion.reducedMotion) 0.975f else 1f,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
+        label = "card_scale"
+    )
+
+    val topSheen = Color(
+        red = (containerColor.red + 0.06f).coerceAtMost(1f),
+        green = (containerColor.green + 0.05f).coerceAtMost(1f),
+        blue = (containerColor.blue + 0.08f).coerceAtMost(1f),
+        alpha = containerColor.alpha
+    )
+
     val clickMod = if (onClick != null) {
-        Modifier.clickable {
+        Modifier.clickable(
+            interactionSource = interactionSource,
+            indication = null
+        ) {
             RoseVerseSfx.cardOpen(haptic, motion.soundEnabled)
             onClick()
         }
     } else Modifier
+
     Surface(
-        modifier = modifier.clip(shape).then(clickMod),
+        modifier = modifier
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
+            .clip(shape)
+            .then(clickMod),
         shape = shape,
-        color = containerColor,
+        color = Color.Transparent,
         border = BorderStroke(borderWidth, borderColor),
-        tonalElevation = 1.dp,
-        shadowElevation = 2.dp
+        shadowElevation = 6.dp
     ) {
-        Box(modifier = Modifier.padding(contentPadding)) {
-            content()
+        Box(
+            modifier = Modifier
+                .background(Brush.verticalGradient(listOf(topSheen, containerColor)))
+        ) {
+            // Subtle glossy top inner edge
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(2.dp)
+                    .padding(horizontal = 24.dp)
+                    .align(Alignment.TopCenter)
+                    .background(
+                        Brush.horizontalGradient(
+                            listOf(Color.Transparent, Color.White.copy(alpha = 0.22f), Color.Transparent)
+                        )
+                    )
+            )
+            Box(modifier = Modifier.padding(contentPadding)) {
+                content()
+            }
         }
     }
 }
@@ -370,7 +594,7 @@ fun MentionHashtagText(
 }
 
 /**
- * Illustrated empty state using our generated 2D cartoon artwork.
+ * Framed glowing stage empty state with animated Bloom mascot halo and vivid 3D CTA button.
  */
 @Composable
 fun RoseEmptyState(
@@ -379,43 +603,95 @@ fun RoseEmptyState(
     modifier: Modifier = Modifier,
     @DrawableRes illustrationRes: Int = R.drawable.img_star_empty,
     actionLabel: String? = null,
+    actionIcon: ImageVector? = Icons.Rounded.AutoAwesome,
+    accentColor: Color = MaterialTheme.colorScheme.primary,
+    shadowColor: Color = RoseVerseTokens.extra.roseDeep,
     onAction: (() -> Unit)? = null
 ) {
-    val bobY = rememberMascotBob(amplitudeDp = 5f, durationMs = 2600)
-    Column(
-        modifier = modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 28.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(10.dp)
+    val extra = RoseVerseTokens.extra
+    val bobY = rememberMascotBob(amplitudeDp = 4f, durationMs = 2400)
+    Surface(
+        shape = RoundedCornerShape(28.dp),
+        color = Color.Transparent,
+        border = BorderStroke(1.75.dp, accentColor.copy(alpha = 0.55f)),
+        shadowElevation = 10.dp,
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 14.dp)
     ) {
-        AnimatedRoseMascot(
-            size = 128.dp,
-            mood = MascotMood.GUIDE,
-            showBook = false,
-            showGlasses = false,
-            showGroundShadow = true,
-            contentDescriptionText = title
-        )
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.onBackground,
-            textAlign = TextAlign.Center
-        )
-        Text(
-            text = subtitle,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center
-        )
-        if (actionLabel != null && onAction != null) {
-            Spacer(Modifier.height(4.dp))
-            Playful3DButton(
-                text = actionLabel,
-                onClick = onAction,
-                containerColor = RoseVerseTokens.extra.lavender,
-                shadowColor = RoseVerseTokens.extra.lavenderDeep,
-                modifier = Modifier.width(220.dp)
-            )
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    Brush.verticalGradient(
+                        listOf(
+                            Color(0xFF33204F).copy(alpha = 0.94f),
+                            Color(0xFF211438).copy(alpha = 0.96f)
+                        )
+                    )
+                )
+                .shimmerSweep(durationMs = 3600, color = Color.White.copy(alpha = 0.08f))
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 24.dp, vertical = 26.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    SunburstRaysOverlay(
+                        modifier = Modifier.size(144.dp).alpha(0.28f),
+                        rayColor = accentColor,
+                        rayCount = 12
+                    )
+                    Box(
+                        modifier = Modifier
+                            .size(106.dp)
+                            .clip(CircleShape)
+                            .background(
+                                Brush.radialGradient(
+                                    listOf(accentColor.copy(alpha = 0.28f), Color.Transparent)
+                                )
+                            )
+                            .border(1.5.dp, accentColor.copy(alpha = 0.38f), CircleShape)
+                    )
+                    AnimatedRoseMascot(
+                        size = 114.dp,
+                        mood = MascotMood.GUIDE,
+                        showBook = false,
+                        showGlasses = false,
+                        showGroundShadow = true,
+                        contentDescriptionText = title,
+                        modifier = Modifier.offset(y = bobY.dp)
+                    )
+                }
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold),
+                    color = Color.White,
+                    textAlign = TextAlign.Center
+                )
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Color(0xFFDCD1F5),
+                    textAlign = TextAlign.Center
+                )
+                if (actionLabel != null && onAction != null) {
+                    Spacer(Modifier.height(6.dp))
+                    Playful3DButton(
+                        text = actionLabel,
+                        icon = actionIcon,
+                        onClick = onAction,
+                        containerColor = if (accentColor == extra.lavender) Color(0xFF7B57E0) else accentColor,
+                        shadowColor = if (shadowColor == extra.lavenderDeep) Color(0xFF4B2FA0) else shadowColor,
+                        contentColor = Color.White,
+                        shimmer = true,
+                        modifier = Modifier.width(228.dp)
+                    )
+                }
+            }
         }
     }
 }
@@ -556,21 +832,35 @@ fun RoseTopBar(
 fun RoleBadgeChip(role: String, modifier: Modifier = Modifier) {
     val isTeacher = role == "teacher"
     val extra = RoseVerseTokens.extra
-    val bg = if (isTeacher) extra.goldContainer else extra.lavenderContainer
+    val bgTop = if (isTeacher) Color(0xFF5C4212) else Color(0xFF452E78)
+    val bgBottom = if (isTeacher) Color(0xFF3E2B08) else Color(0xFF2D1E52)
     val fg = if (isTeacher) Color(0xFFFFE58F) else Color(0xFFEDE4FF)
     val border = if (isTeacher) extra.gold else extra.lavender
     val label = if (isTeacher) "Teacher" else "Class 7 – Rose"
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(50),
-        color = bg,
-        border = BorderStroke(1.75.dp, border.copy(alpha = 0.85f))
+        color = Color.Transparent,
+        border = BorderStroke(1.5.dp, border.copy(alpha = 0.85f))
     ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-            color = fg,
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
-        )
+        Row(
+            modifier = Modifier
+                .background(Brush.horizontalGradient(listOf(bgTop, bgBottom)))
+                .padding(horizontal = 12.dp, vertical = 5.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(5.dp)
+        ) {
+            Icon(
+                imageVector = if (isTeacher) Icons.Rounded.AutoAwesome else Icons.Rounded.School,
+                contentDescription = null,
+                tint = border,
+                modifier = Modifier.size(14.dp)
+            )
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                color = fg
+            )
+        }
     }
 }

@@ -4,7 +4,13 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -42,6 +48,7 @@ import androidx.compose.material.icons.rounded.PushPin
 import androidx.compose.material.icons.rounded.SportsEsports
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.Tag
+import androidx.compose.material.icons.rounded.WorkspacePremium
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
@@ -50,6 +57,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -78,6 +87,7 @@ import com.example.data.Spotlight
 import com.example.data.StudyMaterial
 import com.example.data.UserProfile
 import com.example.ui.components.AnimatedRoseMascot
+import com.example.ui.components.GlowingIconMedallion
 import com.example.ui.components.MentionHashtagText
 import com.example.ui.components.Playful3DButton
 import com.example.ui.components.RoseCard
@@ -147,7 +157,7 @@ fun StudentHomeScreen(
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(bottom = 112.dp),
+        contentPadding = PaddingValues(bottom = 140.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         // ===== TWILIGHT STARLIT SKY HERO (Exact Match to Image 1 panel 5!) =====
@@ -383,7 +393,18 @@ fun StudentHomeScreen(
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text("👑", fontSize = 32.sp)
+                            GlowingIconMedallion(
+                                icon = Icons.Rounded.WorkspacePremium,
+                                contentDescription = "Royal Birthday",
+                                accentColor = Color(0xFFFFD166),
+                                containerTop = Color(0xFF8C5A10),
+                                containerBottom = Color(0xFF4D2E05),
+                                iconTint = Color(0xFFFFF3B0),
+                                borderColor = Color(0xFFFFE58F),
+                                size = 48.dp,
+                                iconSize = 26.dp,
+                                shape = CircleShape
+                            )
                             Spacer(Modifier.width(12.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(
@@ -436,9 +457,13 @@ fun StudentHomeScreen(
                                     onClick = onOpenAnnouncements
                                 ) {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Surface(shape = RoundedCornerShape(14.dp), color = MaterialTheme.colorScheme.primaryContainer) {
-                                            Icon(Icons.Rounded.Campaign, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(10.dp).size(24.dp))
-                                        }
+                                        GlowingIconMedallion(
+                                            icon = Icons.Rounded.Campaign,
+                                            contentDescription = "Updates",
+                                            accentColor = MaterialTheme.colorScheme.primary,
+                                            size = 46.dp,
+                                            iconSize = 24.dp
+                                        )
                                         Spacer(Modifier.width(12.dp))
                                         Column(Modifier.weight(1f)) {
                                             Text("No new updates yet", style = MaterialTheme.typography.titleSmall)
@@ -453,9 +478,13 @@ fun StudentHomeScreen(
                                     onClick = onOpenAnnouncements
                                 ) {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.primaryContainer) {
-                                            Icon(Icons.Rounded.Campaign, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(12.dp).size(26.dp))
-                                        }
+                                        GlowingIconMedallion(
+                                            icon = Icons.Rounded.Campaign,
+                                            contentDescription = "Latest update",
+                                            accentColor = MaterialTheme.colorScheme.primary,
+                                            size = 48.dp,
+                                            iconSize = 25.dp
+                                        )
                                         Spacer(Modifier.width(12.dp))
                                         Column(Modifier.weight(1f)) {
                                             Text(latest.title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -552,18 +581,18 @@ fun StudentHomeScreen(
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Surface(
-                            shape = CircleShape,
-                            color = Color(0xFF6B4308),
-                            border = BorderStroke(1.5.dp, Color(0xFFFFD166))
-                        ) {
-                            Icon(
-                                Icons.Rounded.AutoAwesome,
-                                contentDescription = "Roj Rockstar",
-                                tint = Color(0xFFFFE58F),
-                                modifier = Modifier.padding(10.dp).size(26.dp)
-                            )
-                        }
+                        GlowingIconMedallion(
+                            icon = Icons.Rounded.AutoAwesome,
+                            contentDescription = "Roj Rockstar",
+                            accentColor = Color(0xFFFFD166),
+                            containerTop = Color(0xFF9C6610),
+                            containerBottom = Color(0xFF5A3706),
+                            iconTint = Color(0xFFFFF3B0),
+                            borderColor = Color(0xFFFFE58F),
+                            size = 48.dp,
+                            iconSize = 25.dp,
+                            shape = CircleShape
+                        )
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
                             Text(
@@ -637,12 +666,18 @@ fun StudentHomeScreen(
                 ) {
                     Surface(
                         shape = RoundedCornerShape(24.dp),
-                        color = Color(0xFF163A5C),
-                        border = BorderStroke(2.dp, Color(0xFF4CC9F0).copy(alpha = 0.8f)),
-                        shadowElevation = 6.dp,
+                        color = Color.Transparent,
+                        border = BorderStroke(1.75.dp, Color(0xFF4CC9F0).copy(alpha = 0.85f)),
+                        shadowElevation = 8.dp,
                         modifier = Modifier
                             .weight(1f)
                             .clip(RoundedCornerShape(24.dp))
+                            .background(
+                                Brush.verticalGradient(
+                                    listOf(Color(0xFF1F4F7D), Color(0xFF12304D))
+                                )
+                            )
+                            .shimmerSweep(durationMs = 3400, color = Color(0xFF8BE9FD).copy(alpha = 0.16f))
                             .clickable {
                                 RoseVerseSfx.gameWin(haptic, motion.soundEnabled)
                                 onOpenGames()
@@ -651,16 +686,19 @@ fun StudentHomeScreen(
                     ) {
                         Column(
                             modifier = Modifier.padding(14.dp),
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Surface(shape = CircleShape, color = Color(0xFF21527E)) {
-                                Icon(
-                                    Icons.Rounded.SportsEsports,
-                                    contentDescription = "Games & Quiz Arcade",
-                                    tint = Color(0xFF8BE9FD),
-                                    modifier = Modifier.padding(9.dp).size(24.dp)
-                                )
-                            }
+                            GlowingIconMedallion(
+                                icon = Icons.Rounded.SportsEsports,
+                                contentDescription = "Games & Quiz Arcade",
+                                accentColor = Color(0xFF4CC9F0),
+                                containerTop = Color(0xFF3385B8),
+                                containerBottom = Color(0xFF1A4E75),
+                                iconTint = Color(0xFFE0F9FF),
+                                borderColor = Color(0xFF8BE9FD),
+                                size = 46.dp,
+                                iconSize = 24.dp
+                            )
                             Text("Games & Quiz", fontFamily = BubblegumFontFamily, fontSize = 18.sp, color = Color.White, maxLines = 1)
                             Text("AI Quiz • Puzzles", style = MaterialTheme.typography.labelSmall, color = Color(0xFFB8ECFF), maxLines = 1)
                         }
@@ -668,12 +706,18 @@ fun StudentHomeScreen(
 
                     Surface(
                         shape = RoundedCornerShape(24.dp),
-                        color = Color(0xFF4E1A3C),
-                        border = BorderStroke(2.dp, Color(0xFFFF66B2).copy(alpha = 0.8f)),
-                        shadowElevation = 6.dp,
+                        color = Color.Transparent,
+                        border = BorderStroke(1.75.dp, Color(0xFFFF66B2).copy(alpha = 0.85f)),
+                        shadowElevation = 8.dp,
                         modifier = Modifier
                             .weight(1f)
                             .clip(RoundedCornerShape(24.dp))
+                            .background(
+                                Brush.verticalGradient(
+                                    listOf(Color(0xFF6B2150), Color(0xFF3F1230))
+                                )
+                            )
+                            .shimmerSweep(durationMs = 3600, color = Color(0xFFFFB2D8).copy(alpha = 0.16f))
                             .clickable {
                                 RoseVerseSfx.confettiCannon(haptic, motion.soundEnabled)
                                 onOpenBirthdayCard()
@@ -682,16 +726,19 @@ fun StudentHomeScreen(
                     ) {
                         Column(
                             modifier = Modifier.padding(14.dp),
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Surface(shape = CircleShape, color = Color(0xFF702456)) {
-                                Icon(
-                                    Icons.Rounded.Cake,
-                                    contentDescription = "Birthday Video Card",
-                                    tint = Color(0xFFFFB2D8),
-                                    modifier = Modifier.padding(9.dp).size(24.dp)
-                                )
-                            }
+                            GlowingIconMedallion(
+                                icon = Icons.Rounded.Cake,
+                                contentDescription = "Birthday Video Card",
+                                accentColor = Color(0xFFFF66B2),
+                                containerTop = Color(0xFFA83578),
+                                containerBottom = Color(0xFF5D1B44),
+                                iconTint = Color(0xFFFFE5F2),
+                                borderColor = Color(0xFFFFB2D8),
+                                size = 46.dp,
+                                iconSize = 24.dp
+                            )
                             Text("Birthday Card", fontFamily = BubblegumFontFamily, fontSize = 18.sp, color = Color.White, maxLines = 1)
                             Text("Animated & Share", style = MaterialTheme.typography.labelSmall, color = Color(0xFFFFD0E8), maxLines = 1)
                         }
@@ -726,18 +773,18 @@ fun StudentHomeScreen(
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Surface(
-                            shape = CircleShape,
-                            color = Color(0xFF6B3A66),
-                            border = BorderStroke(1.5.dp, Color(0xFFFFB2CF))
-                        ) {
-                            Icon(
-                                Icons.Rounded.Chat,
-                                contentDescription = "Class Chat & Groups",
-                                tint = Color(0xFFFFE4EE),
-                                modifier = Modifier.padding(10.dp).size(26.dp)
-                            )
-                        }
+                        GlowingIconMedallion(
+                            icon = Icons.Rounded.Chat,
+                            contentDescription = "Class Chat & Groups",
+                            accentColor = Color(0xFFFFA5C7),
+                            containerTop = Color(0xFF8C4580),
+                            containerBottom = Color(0xFF542859),
+                            iconTint = Color(0xFFFFEBF3),
+                            borderColor = Color(0xFFFFCFE2),
+                            size = 48.dp,
+                            iconSize = 24.dp,
+                            shape = CircleShape
+                        )
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
                             Text(
@@ -804,11 +851,13 @@ fun StudentHomeScreen(
                             Spacer(Modifier.height(10.dp))
                             Playful3DButton(
                                 text = "View",
-                                containerColor = Color(0xFFC87E00),
+                                icon = Icons.Rounded.ChevronRight,
+                                containerColor = Color(0xFFD48806),
                                 shadowColor = Color(0xFF8A5400),
                                 contentColor = Color.White,
+                                shimmer = true,
                                 onClick = onOpenReports,
-                                modifier = Modifier.width(116.dp)
+                                modifier = Modifier.width(124.dp)
                             )
                         }
                         Spacer(Modifier.width(10.dp))
@@ -913,31 +962,70 @@ private fun QuickTile3D(
 ) {
     val haptic = LocalHapticFeedback.current
     val motion = LocalMotionSettings.current
-    Surface(
-        shape = RoundedCornerShape(22.dp),
-        color = bg,
-        border = BorderStroke(1.5.dp, accent.copy(alpha = 0.35f)),
-        shadowElevation = 4.dp,
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed by interactionSource.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (pressed && !motion.reducedMotion) 0.94f else 1f,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
+        label = "quick_tile_scale"
+    )
+    val pressOffset by animateDpAsState(
+        targetValue = if (pressed) 3.dp else 0.dp,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessHigh),
+        label = "quick_tile_depth"
+    )
+    val topBg = Color(
+        red = (bg.red + 0.10f).coerceAtMost(1f),
+        green = (bg.green + 0.09f).coerceAtMost(1f),
+        blue = (bg.blue + 0.12f).coerceAtMost(1f),
+        alpha = 1f
+    )
+    val bevel = Color(
+        red = (bg.red * 0.58f).coerceAtLeast(0f),
+        green = (bg.green * 0.58f).coerceAtLeast(0f),
+        blue = (bg.blue * 0.62f).coerceAtLeast(0f),
+        alpha = 1f
+    )
+    val shape = RoundedCornerShape(24.dp)
+
+    Box(
         modifier = modifier
-            .clip(RoundedCornerShape(22.dp))
-            .clickable {
+            .graphicsLayer { scaleX = scale; scaleY = scale }
+            .clip(shape)
+            .clickable(interactionSource = interactionSource, indication = null) {
                 RoseVerseSfx.pop(haptic, motion.soundEnabled)
                 onClick()
             }
     ) {
+        Box(
+            modifier = Modifier
+                .matchParentSize()
+                .padding(top = 4.dp)
+                .clip(shape)
+                .background(bevel)
+        )
         Column(
-            modifier = Modifier.padding(vertical = 14.dp, horizontal = 8.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .offset(y = pressOffset)
+                .padding(bottom = 4.dp)
+                .clip(shape)
+                .background(Brush.verticalGradient(listOf(topBg, bg)))
+                .border(1.75.dp, accent.copy(alpha = 0.65f), shape)
+                .padding(vertical = 14.dp, horizontal = 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(5.dp)
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            Surface(
-                shape = CircleShape,
-                color = accent.copy(alpha = 0.18f),
-                border = BorderStroke(1.5.dp, accent.copy(alpha = 0.6f))
-            ) {
-                Icon(icon, label, tint = accent, modifier = Modifier.padding(9.dp).size(24.dp))
-            }
-            Text(label, style = MaterialTheme.typography.titleSmall, color = Color.White, maxLines = 1)
+            GlowingIconMedallion(
+                icon = icon,
+                contentDescription = label,
+                accentColor = accent,
+                iconTint = Color.White,
+                size = 46.dp,
+                iconSize = 24.dp,
+                shape = CircleShape
+            )
+            Text(label, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = Color.White, maxLines = 1)
             Text(sub, style = MaterialTheme.typography.labelSmall, color = Color(0xFFE6DCFF), maxLines = 1)
         }
     }
@@ -954,23 +1042,69 @@ private fun MiniExplorePill(
 ) {
     val haptic = LocalHapticFeedback.current
     val motion = LocalMotionSettings.current
-    Surface(
-        shape = RoundedCornerShape(18.dp),
-        color = bg,
-        border = BorderStroke(1.5.dp, accent.copy(alpha = 0.55f)),
-        modifier = modifier.clickable {
-            RoseVerseSfx.tap(haptic, motion.soundEnabled)
-            onClick()
-        }
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed by interactionSource.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (pressed && !motion.reducedMotion) 0.93f else 1f,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
+        label = "mini_tile_scale"
+    )
+    val topBg = Color(
+        red = (bg.red + 0.12f).coerceAtMost(1f),
+        green = (bg.green + 0.10f).coerceAtMost(1f),
+        blue = (bg.blue + 0.14f).coerceAtMost(1f),
+        alpha = 1f
+    )
+    val bevel = Color(
+        red = (bg.red * 0.58f).coerceAtLeast(0f),
+        green = (bg.green * 0.58f).coerceAtLeast(0f),
+        blue = (bg.blue * 0.62f).coerceAtLeast(0f),
+        alpha = 1f
+    )
+    val shape = RoundedCornerShape(22.dp)
+
+    Box(
+        modifier = modifier
+            .graphicsLayer { scaleX = scale; scaleY = scale }
+            .clip(shape)
+            .clickable(interactionSource = interactionSource, indication = null) {
+                RoseVerseSfx.tap(haptic, motion.soundEnabled)
+                onClick()
+            }
     ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
-            horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically
+        Box(
+            modifier = Modifier
+                .matchParentSize()
+                .padding(top = 3.dp)
+                .clip(shape)
+                .background(bevel)
+        )
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 3.dp)
+                .clip(shape)
+                .background(Brush.verticalGradient(listOf(topBg, bg)))
+                .border(1.5.dp, accent.copy(alpha = 0.72f), shape)
+                .padding(horizontal = 8.dp, vertical = 12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            Icon(icon, label, tint = accent, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(5.dp))
-            Text(label, style = MaterialTheme.typography.labelMedium, color = Color.White, maxLines = 1)
+            GlowingIconMedallion(
+                icon = icon,
+                contentDescription = label,
+                accentColor = accent,
+                iconTint = Color.White,
+                size = 38.dp,
+                iconSize = 20.dp,
+                shape = CircleShape
+            )
+            Text(
+                label,
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                color = Color.White,
+                maxLines = 1
+            )
         }
     }
 }

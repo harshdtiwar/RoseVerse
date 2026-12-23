@@ -148,11 +148,14 @@ fun SpotlightScreen(
                                 onCreateSpotlight()
                             }
                         },
-                        containerColor = Color(0xFFC87E00),
+                        shape = CircleShape,
+                        containerColor = Color(0xFFD48806),
                         contentColor = Color.White,
-                        modifier = Modifier.padding(bottom = 12.dp)
+                        modifier = Modifier
+                            .padding(bottom = 12.dp)
+                            .border(2.dp, Color(0xFFFFE58F).copy(alpha = 0.8f), CircleShape)
                     ) {
-                        Icon(Icons.Rounded.Add, contentDescription = if (sectionTab == 1) "Add Roj Rockstar" else "Create Spotlight")
+                        Icon(Icons.Rounded.Add, contentDescription = if (sectionTab == 1) "Add Roj Rockstar" else "Create Spotlight", modifier = Modifier.size(28.dp))
                     }
                 }
             }
@@ -160,46 +163,29 @@ fun SpotlightScreen(
             Column(modifier = Modifier.fillMaxSize().padding(bottom = innerPadding.calculateBottomPadding())) {
                 RoseTopBar(title = "Rose Spotlight", subtitle = "Star of the Week & Roj Rockstar")
 
-                // Glowing Mode Switcher: Star of the Week | Roj Rockstar
+                // Glossy 3D Mode Switcher: Star of the Week | Roj Rockstar
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    listOf(0 to "Star of the Week", 1 to "Roj Rockstar").forEach { (idx, label) ->
+                    listOf(
+                        Triple(0, "Star of the Week", Icons.Rounded.Star),
+                        Triple(1, "Roj Rockstar", Icons.Rounded.AutoAwesome)
+                    ).forEach { (idx, label, icon) ->
                         val active = sectionTab == idx
-                        Surface(
-                            shape = RoundedCornerShape(50),
-                            color = if (active) Color(0xFFFFB703) else Color(0xFF281C47),
-                            border = BorderStroke(2.dp, if (active) Color(0xFFFFF3CC) else Color(0xFF7B66B8)),
-                            modifier = Modifier
-                                .weight(1f)
-                                .minimumInteractiveComponentSize()
-                                .clip(RoundedCornerShape(50))
-                                .clickable {
-                                    sectionTab = idx
-                                    RoseVerseSfx.bubblePopHeavy(haptic, motion.soundEnabled)
-                                }
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(vertical = 10.dp, horizontal = 10.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.Center
-                            ) {
-                                Icon(
-                                    if (idx == 0) Icons.Rounded.Star else Icons.Rounded.AutoAwesome,
-                                    contentDescription = null,
-                                    tint = if (active) Color(0xFF331B00) else Color(0xFFFFE58F),
-                                    modifier = Modifier.size(18.dp)
-                                )
-                                Spacer(Modifier.width(6.dp))
-                                Text(
-                                    label,
-                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = if (active) Color(0xFF2A1600) else Color.White,
-                                    maxLines = 1
-                                )
-                            }
-                        }
+                        com.example.ui.components.AnimatedPillTab(
+                            label = label,
+                            selected = active,
+                            accentColor = Color(0xFFFFB703),
+                            selectedShadow = Color(0xFF8C5A00),
+                            selectedContentColor = Color(0xFF2B1600),
+                            icon = icon,
+                            onClick = {
+                                sectionTab = idx
+                                RoseVerseSfx.bubblePopHeavy(haptic, motion.soundEnabled)
+                            },
+                            modifier = Modifier.weight(1f)
+                        )
                     }
                 }
 
@@ -232,6 +218,9 @@ fun SpotlightScreen(
                                 },
                                 illustrationRes = R.drawable.img_star_empty,
                                 actionLabel = if (isTeacher) "Create Spotlight" else null,
+                                actionIcon = Icons.Rounded.Star,
+                                accentColor = Color(0xFFD48806),
+                                shadowColor = Color(0xFF8A5400),
                                 onAction = if (isTeacher) onCreateSpotlight else null
                             )
                         } else {
@@ -350,6 +339,9 @@ private fun RojRockstarTabContent(
             else "Check back soon — your teacher spotlights daily star students right here!",
             illustrationRes = R.drawable.img_star_empty,
             actionLabel = if (isTeacher) "Add Roj Rockstar" else null,
+            actionIcon = Icons.Rounded.AutoAwesome,
+            accentColor = Color(0xFFD48806),
+            shadowColor = Color(0xFF8A5400),
             onAction = if (isTeacher) onOpenComposer else null
         )
     } else {

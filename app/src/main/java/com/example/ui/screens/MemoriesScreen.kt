@@ -27,13 +27,20 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.AddPhotoAlternate
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.BookmarkBorder
+import androidx.compose.material.icons.rounded.Cake
+import androidx.compose.material.icons.rounded.Celebration
 import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.DirectionsBus
+import androidx.compose.material.icons.rounded.Event
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
+import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.material.icons.rounded.LocationOn
 import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.SportsSoccer
 import androidx.compose.material.icons.rounded.WorkspacePremium
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
@@ -69,6 +76,13 @@ import com.example.data.LoadState
 import com.example.data.MEMORY_CATEGORIES
 import com.example.data.Memory
 import com.example.data.UserProfile
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.vector.ImageVector
+import com.example.ui.components.AnimatedPillTab
 import com.example.ui.components.HashtagChipsRow
 import com.example.ui.components.MentionHashtagText
 import com.example.ui.components.RoseCard
@@ -116,11 +130,14 @@ fun MemoriesScreen(
                     RoseVerseSfx.pop(haptic, motion.soundEnabled)
                     if (isTeacher) onTeacherCreateMemory() else showStudentSubmit = true
                 },
+                shape = CircleShape,
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = Color.White,
-                modifier = Modifier.padding(bottom = 12.dp)
+                modifier = Modifier
+                    .padding(bottom = 12.dp)
+                    .border(2.dp, Color.White.copy(alpha = 0.45f), CircleShape)
             ) {
-                Icon(Icons.Rounded.Add, contentDescription = if (isTeacher) "Add Memory" else "Submit Memory")
+                Icon(Icons.Rounded.Add, contentDescription = if (isTeacher) "Add Memory" else "Submit Memory", modifier = Modifier.size(28.dp))
             }
         }
     ) { innerPadding ->
@@ -130,7 +147,7 @@ fun MemoriesScreen(
                 subtitle = if (isTeacher) "Class 7 – Rose Scrapbook" else "Relive & submit our favourite moments"
             )
 
-            // Glossy Pill Filter Tabs matching Image 1 panel 8!
+            // Glossy 3D Pill Filter Tabs with Vector Icons
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -140,26 +157,15 @@ fun MemoriesScreen(
             ) {
                 MEMORY_CATEGORIES.forEach { cat ->
                     val active = selectedCategory == cat
-                    Surface(
-                        shape = RoundedCornerShape(50),
-                        color = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
-                        border = BorderStroke(
-                            1.5.dp,
-                            if (active) MaterialTheme.colorScheme.primary else extra.cardBorder
-                        ),
-                        shadowElevation = if (active) 4.dp else 0.dp,
-                        modifier = Modifier.clickable {
-                            RoseVerseSfx.tabSwitch(haptic, motion.soundEnabled)
-                            selectedCategory = cat
-                        }
-                    ) {
-                        Text(
-                            text = cat,
-                            style = MaterialTheme.typography.labelMedium,
-                            color = if (active) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(horizontal = 18.dp, vertical = 9.dp)
-                        )
-                    }
+                    val (catIcon, catColor) = memoryCategoryStyle(cat, extra.lavender)
+                    AnimatedPillTab(
+                        label = cat,
+                        selected = active,
+                        accentColor = if (active) MaterialTheme.colorScheme.primary else catColor,
+                        selectedShadow = extra.roseDeep,
+                        icon = catIcon,
+                        onClick = { selectedCategory = cat }
+                    )
                 }
             }
 
@@ -182,10 +188,13 @@ fun MemoriesScreen(
                             subtitle = if (isTeacher) {
                                 "Tap + to upload class photos and special moments to the scrapbook."
                             } else {
-                                "Tap + to submit a memory photo for teacher approval!"
+                                "Share your favourite Class 7 – Rose photos for teacher approval!"
                             },
                             illustrationRes = R.drawable.img_rose_mascot,
                             actionLabel = if (isTeacher) "Add Memory" else "Submit Memory",
+                            actionIcon = Icons.Rounded.AddPhotoAlternate,
+                            accentColor = MaterialTheme.colorScheme.primary,
+                            shadowColor = extra.roseDeep,
                             onAction = {
                                 if (isTeacher) onTeacherCreateMemory() else showStudentSubmit = true
                             }
@@ -461,4 +470,15 @@ private fun StudentMemorySubmitDialog(
             TextButton(onClick = onDismiss) { Text("Cancel") }
         }
     )
+}
+
+private fun memoryCategoryStyle(category: String, fallback: Color): Pair<ImageVector, Color> = when (category.lowercase()) {
+    "all" -> Icons.Rounded.AutoAwesome to Color(0xFFFF88BE)
+    "trips" -> Icons.Rounded.DirectionsBus to Color(0xFF66C7FF)
+    "events" -> Icons.Rounded.Event to Color(0xFFCBB2FF)
+    "activities" -> Icons.Rounded.Groups to Color(0xFF5BF2C2)
+    "birthdays" -> Icons.Rounded.Cake to Color(0xFFFF9EC7)
+    "sports" -> Icons.Rounded.SportsSoccer to Color(0xFFFFD166)
+    "fun" -> Icons.Rounded.Celebration to Color(0xFFFFB088)
+    else -> Icons.Rounded.AutoAwesome to fallback
 }

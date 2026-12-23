@@ -4,10 +4,15 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,9 +33,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Logout
 import androidx.compose.material.icons.rounded.AccessibilityNew
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.Brush
 import androidx.compose.material.icons.rounded.CameraAlt
 import androidx.compose.material.icons.rounded.Celebration
+import androidx.compose.material.icons.rounded.ChatBubbleOutline
+import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.DeleteForever
 import androidx.compose.material.icons.rounded.DeleteOutline
@@ -40,13 +49,21 @@ import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.HelpOutline
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Key
+import androidx.compose.material.icons.rounded.MenuBook
+import androidx.compose.material.icons.rounded.Mood
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Psychology
+import androidx.compose.material.icons.rounded.Quiz
 import androidx.compose.material.icons.rounded.Report
+import androidx.compose.material.icons.rounded.SentimentVerySatisfied
 import androidx.compose.material.icons.rounded.Star
+import androidx.compose.material.icons.rounded.StickyNote2
 import androidx.compose.material.icons.rounded.TouchApp
 import androidx.compose.material.icons.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.WavingHand
+import androidx.compose.material.icons.rounded.Weekend
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
@@ -87,7 +104,13 @@ import com.example.data.Spotlight
 import com.example.data.TeacherCodeDoc
 import com.example.data.UserPrivateInfo
 import com.example.data.UserProfile
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
+import com.example.ui.components.AnimatedPillTab
 import com.example.ui.components.AnimatedRoseMascot
+import com.example.ui.components.GlowingIconMedallion
 import com.example.ui.components.MascotMood
 import com.example.ui.components.Playful3DButton
 import com.example.ui.components.RoleBadgeChip
@@ -96,8 +119,11 @@ import com.example.ui.components.RoseTopBar
 import com.example.ui.components.SafeAvatarImage
 import com.example.ui.components.mascotMoodFromKey
 import com.example.ui.theme.FredokaFontFamily
+import com.example.ui.theme.LocalMotionSettings
 import com.example.ui.theme.RoseVerseSfx
 import com.example.ui.theme.RoseVerseTokens
+import com.example.ui.theme.SunburstRaysOverlay
+import com.example.ui.theme.shimmerSweep
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -228,19 +254,28 @@ fun ProfileSettingsScreen(
                             }
                         }
 
-                        Surface(
-                            shape = RoundedCornerShape(22.dp),
-                            color = themeAccent.copy(alpha = 0.16f),
-                            border = BorderStroke(2.dp, frameColor.copy(alpha = 0.8f)),
-                            modifier = Modifier.size(92.dp)
-                        ) {
-                            Box(contentAlignment = Alignment.Center) {
-                                AnimatedRoseMascot(
-                                    size = 80.dp,
-                                    mood = mascotMoodFromKey(profile.mascotMood),
-                                    contentDescriptionText = "Your companion flower mascot"
+                        Box(
+                            modifier = Modifier
+                                .size(98.dp)
+                                .clip(RoundedCornerShape(24.dp))
+                                .background(
+                                    Brush.verticalGradient(
+                                        listOf(themeAccent.copy(alpha = 0.28f), themeAccent.copy(alpha = 0.08f))
+                                    )
                                 )
-                            }
+                                .border(2.dp, frameColor.copy(alpha = 0.85f), RoundedCornerShape(24.dp)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            SunburstRaysOverlay(
+                                modifier = Modifier.size(92.dp).alpha(0.28f),
+                                rayColor = frameColor,
+                                rayCount = 10
+                            )
+                            AnimatedRoseMascot(
+                                size = 80.dp,
+                                mood = mascotMoodFromKey(profile.mascotMood),
+                                contentDescriptionText = "Your companion flower mascot"
+                            )
                         }
                     }
 
@@ -299,10 +334,11 @@ fun ProfileSettingsScreen(
                         )
                     }
 
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         Playful3DButton(
                             text = "Upload Photo",
                             icon = Icons.Rounded.CameraAlt,
+                            shimmer = true,
                             onClick = { avatarPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
                             modifier = Modifier.weight(1f)
                         )
@@ -333,15 +369,16 @@ fun ProfileSettingsScreen(
                         Text("Customize Profile", style = MaterialTheme.typography.titleMedium)
                     }
 
-                    // Companion Mascot Mood
+                    // Companion Mascot Mood (vector icon chips instead of emoji text!)
                     Text("Companion Mood", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         items(MascotMood.entries, key = { it.key }) { mood ->
                             val selected = profile.mascotMood.equals(mood.key, ignoreCase = true)
-                            ProfileOptionChip(
-                                label = "${mood.emoji} ${mood.label}",
+                            AnimatedPillTab(
+                                label = mood.label,
+                                icon = mascotMoodIcon(mood),
                                 selected = selected,
-                                accent = profileAccentColor(profile.profileTheme),
+                                accentColor = profileAccentColor(profile.profileTheme),
                                 onClick = {
                                     RoseVerseSfx.mascotGiggle(haptic, prefs.soundEnabled)
                                     onUpdateProfile(
@@ -375,15 +412,16 @@ fun ProfileSettingsScreen(
                         }
                     }
 
-                    // Status / Mood Tag
+                    // Status / Mood Tag with vector icons
                     Text("Status Chip", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         items(PROFILE_STATUS_TAGS, key = { it }) { tag ->
                             val selected = profile.statusTag == tag
-                            ProfileOptionChip(
+                            AnimatedPillTab(
                                 label = tag,
+                                icon = statusTagIcon(tag),
                                 selected = selected,
-                                accent = extra.lavender,
+                                accentColor = extra.lavender,
                                 onClick = {
                                     RoseVerseSfx.pop(haptic, prefs.soundEnabled)
                                     val nextTag = if (selected) "" else tag
@@ -435,56 +473,92 @@ fun ProfileSettingsScreen(
             }
         }
 
-        // Student Achievements & Report History
+        // Balanced 3D Stat Cards
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 RoseCard(
                     modifier = Modifier.weight(1f),
-                    containerColor = extra.goldContainer,
-                    borderColor = extra.goldDeep.copy(alpha = 0.55f),
-                    borderWidth = 2.dp
+                    containerColor = Color(0xFF42300F),
+                    borderColor = extra.gold.copy(alpha = 0.7f),
+                    borderWidth = 1.75.dp,
+                    contentPadding = PaddingValues(12.dp)
                 ) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-                        Icon(Icons.Rounded.Star, null, tint = extra.gold)
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(5.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        GlowingIconMedallion(
+                            icon = Icons.Rounded.Star,
+                            contentDescription = "Spotlights",
+                            accentColor = extra.gold,
+                            size = 38.dp,
+                            iconSize = 20.dp,
+                            shape = CircleShape
+                        )
                         Text(
                             "${mySpotlights.size}",
-                            style = MaterialTheme.typography.headlineMedium.copy(fontFamily = FredokaFontFamily),
+                            style = MaterialTheme.typography.headlineSmall.copy(fontFamily = FredokaFontFamily),
                             color = Color(0xFFFFE58F)
                         )
-                        Text("Spotlights", style = MaterialTheme.typography.labelSmall, color = Color.White)
+                        Text("Spotlights", style = MaterialTheme.typography.labelSmall, color = Color.White, maxLines = 1)
                     }
                 }
                 RoseCard(
                     modifier = Modifier.weight(1f),
-                    containerColor = extra.skyContainer,
-                    borderColor = extra.sky.copy(alpha = 0.55f),
-                    borderWidth = 2.dp,
+                    containerColor = Color(0xFF1A3A5C),
+                    borderColor = extra.sky.copy(alpha = 0.7f),
+                    borderWidth = 1.75.dp,
+                    contentPadding = PaddingValues(12.dp),
                     onClick = onOpenReports
                 ) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-                        Icon(Icons.Rounded.EmojiEvents, null, tint = extra.sky)
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(5.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        GlowingIconMedallion(
+                            icon = Icons.Rounded.EmojiEvents,
+                            contentDescription = "Report Cards",
+                            accentColor = extra.sky,
+                            size = 38.dp,
+                            iconSize = 20.dp,
+                            shape = CircleShape
+                        )
                         Text(
-                            "View",
-                            style = MaterialTheme.typography.headlineMedium.copy(fontFamily = FredokaFontFamily),
+                            "Open",
+                            style = MaterialTheme.typography.headlineSmall.copy(fontFamily = FredokaFontFamily),
                             color = Color(0xFFB5E0FF)
                         )
-                        Text("Report Cards", style = MaterialTheme.typography.labelSmall, color = Color.White)
+                        Text("Reports", style = MaterialTheme.typography.labelSmall, color = Color.White, maxLines = 1)
                     }
                 }
                 RoseCard(
                     modifier = Modifier.weight(1f),
-                    containerColor = extra.mintContainer,
-                    borderColor = extra.mint.copy(alpha = 0.55f),
-                    borderWidth = 2.dp
+                    containerColor = Color(0xFF15443C),
+                    borderColor = extra.mint.copy(alpha = 0.7f),
+                    borderWidth = 1.75.dp,
+                    contentPadding = PaddingValues(12.dp)
                 ) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-                        Icon(Icons.Rounded.Bookmark, null, tint = extra.mint)
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(5.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        GlowingIconMedallion(
+                            icon = Icons.Rounded.Bookmark,
+                            contentDescription = "Saved",
+                            accentColor = extra.mint,
+                            size = 38.dp,
+                            iconSize = 20.dp,
+                            shape = CircleShape
+                        )
                         Text(
                             "${bookmarks.size}",
-                            style = MaterialTheme.typography.headlineMedium.copy(fontFamily = FredokaFontFamily),
+                            style = MaterialTheme.typography.headlineSmall.copy(fontFamily = FredokaFontFamily),
                             color = Color(0xFFB0FCE0)
                         )
-                        Text("Saved", style = MaterialTheme.typography.labelSmall, color = Color.White)
+                        Text("Saved", style = MaterialTheme.typography.labelSmall, color = Color.White, maxLines = 1)
                     }
                 }
             }
@@ -643,9 +717,9 @@ fun ProfileSettingsScreen(
         item {
             RoseCard(modifier = Modifier.fillMaxWidth()) {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    SettingsActionRow("About RoseVerse", Icons.Rounded.Info) { showAbout = true }
-                    SettingsActionRow("Help & Support", Icons.Rounded.HelpOutline) { showHelp = true }
-                    SettingsActionRow("Report a Concern", Icons.Rounded.Report) { showSafetyReport = true }
+                    SettingsActionRow("About RoseVerse", Icons.Rounded.Info, extra.sky) { showAbout = true }
+                    SettingsActionRow("Help & Support", Icons.Rounded.HelpOutline, extra.lavender) { showHelp = true }
+                    SettingsActionRow("Report a Concern", Icons.Rounded.Report, extra.peach) { showSafetyReport = true }
                 }
             }
         }
@@ -658,6 +732,7 @@ fun ProfileSettingsScreen(
                 containerColor = Color(0xFF7B57E0),
                 shadowColor = Color(0xFF4E30A8),
                 contentColor = Color.White,
+                shimmer = true,
                 onClick = onSignOut,
                 modifier = Modifier.fillMaxWidth(),
                 testTag = "logout_button"
@@ -871,7 +946,7 @@ private fun SoundCategoryControl(
 private fun SettingToggleRow(
     title: String,
     subtitle: String,
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    icon: ImageVector,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit
 ) {
@@ -879,16 +954,14 @@ private fun SettingToggleRow(
         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Surface(
-            shape = RoundedCornerShape(10.dp),
-            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
-            border = BorderStroke(1.25.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)),
-            modifier = Modifier.size(34.dp)
-        ) {
-            Box(contentAlignment = Alignment.Center) {
-                Icon(icon, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
-            }
-        }
+        GlowingIconMedallion(
+            icon = icon,
+            contentDescription = null,
+            accentColor = MaterialTheme.colorScheme.primary,
+            size = 38.dp,
+            iconSize = 19.dp,
+            shape = RoundedCornerShape(12.dp)
+        )
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.titleSmall)
@@ -901,29 +974,37 @@ private fun SettingToggleRow(
 @Composable
 private fun SettingsActionRow(
     title: String,
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    icon: ImageVector,
+    accent: Color = RoseVerseTokens.extra.lavender,
     onClick: () -> Unit
 ) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed by interactionSource.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (pressed) 0.97f else 1f,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
+        label = "action_row_scale"
+    )
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
-            .clickable(onClick = onClick)
-            .padding(vertical = 10.dp, horizontal = 4.dp),
+            .graphicsLayer { scaleX = scale; scaleY = scale }
+            .clip(RoundedCornerShape(16.dp))
+            .clickable(interactionSource = interactionSource, indication = null, onClick = onClick)
+            .padding(vertical = 10.dp, horizontal = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Surface(
-            shape = RoundedCornerShape(10.dp),
-            color = RoseVerseTokens.extra.lavenderContainer.copy(alpha = 0.75f),
-            border = BorderStroke(1.25.dp, RoseVerseTokens.extra.lavender.copy(alpha = 0.65f)),
-            modifier = Modifier.size(34.dp)
-        ) {
-            Box(contentAlignment = Alignment.Center) {
-                Icon(icon, null, tint = Color(0xFFEDE4FF), modifier = Modifier.size(18.dp))
-            }
-        }
+        GlowingIconMedallion(
+            icon = icon,
+            contentDescription = null,
+            accentColor = accent,
+            size = 38.dp,
+            iconSize = 19.dp,
+            shape = RoundedCornerShape(12.dp)
+        )
         Spacer(Modifier.width(12.dp))
-        Text(title, style = MaterialTheme.typography.titleSmall)
+        Text(title, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+        Icon(Icons.Rounded.ChevronRight, contentDescription = null, tint = accent.copy(alpha = 0.8f))
     }
 }
 
@@ -1003,6 +1084,26 @@ private fun profileAccentColor(key: String): Color = when (key) {
     else -> Color(0xFFFF88BE)
 }
 
+private fun mascotMoodIcon(mood: MascotMood): ImageVector = when (mood) {
+    MascotMood.HAPPY -> Icons.Rounded.SentimentVerySatisfied
+    MascotMood.BOOKWORM -> Icons.Rounded.MenuBook
+    MascotMood.WAVE -> Icons.Rounded.WavingHand
+    MascotMood.GUIDE -> Icons.Rounded.AutoAwesome
+    MascotMood.CELEBRATE -> Icons.Rounded.Celebration
+    MascotMood.THINK -> Icons.Rounded.Psychology
+    MascotMood.CHAT -> Icons.Rounded.ChatBubbleOutline
+}
+
+private fun statusTagIcon(tag: String): ImageVector = when (tag.lowercase()) {
+    "studying" -> Icons.Rounded.MenuBook
+    "happy" -> Icons.Rounded.Mood
+    "quiz time" -> Icons.Rounded.Quiz
+    "art mode" -> Icons.Rounded.Brush
+    "chilling" -> Icons.Rounded.Weekend
+    "need notes" -> Icons.Rounded.StickyNote2
+    else -> Icons.Rounded.AutoAwesome
+}
+
 @Composable
 private fun ProfileOptionChip(
     label: String,
@@ -1011,30 +1112,49 @@ private fun ProfileOptionChip(
     showColorDot: Color? = null,
     onClick: () -> Unit
 ) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed by interactionSource.collectIsPressedAsState()
+    val motion = LocalMotionSettings.current
+    val scale by animateFloatAsState(
+        targetValue = when {
+            pressed && !motion.reducedMotion -> 0.93f
+            selected && !motion.reducedMotion -> 1.03f
+            else -> 1f
+        },
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
+        label = "profile_chip_scale"
+    )
     Surface(
         shape = RoundedCornerShape(50),
-        color = if (selected) accent.copy(alpha = 0.28f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+        color = Color.Transparent,
         border = BorderStroke(
-            width = if (selected) 2.dp else 1.dp,
-            color = if (selected) accent else MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)
+            width = if (selected) 2.dp else 1.25.dp,
+            color = if (selected) accent else Color(0xFF5D4B8C).copy(alpha = 0.7f)
         ),
         modifier = Modifier
             .minimumInteractiveComponentSize()
+            .graphicsLayer { scaleX = scale; scaleY = scale }
             .clip(RoundedCornerShape(50))
-            .clickable(onClick = onClick)
+            .background(
+                Brush.verticalGradient(
+                    if (selected) listOf(accent.copy(alpha = 0.36f), accent.copy(alpha = 0.18f))
+                    else listOf(Color(0xFF2B1F48), Color(0xFF201638))
+                )
+            )
+            .clickable(interactionSource = interactionSource, indication = null, onClick = onClick)
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 13.dp, vertical = 8.dp),
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
+            horizontalArrangement = Arrangement.spacedBy(7.dp)
         ) {
             if (showColorDot != null) {
                 Box(
                     modifier = Modifier
-                        .size(12.dp)
+                        .size(13.dp)
                         .clip(CircleShape)
                         .background(showColorDot)
-                        .border(1.dp, Color.White.copy(alpha = 0.6f), CircleShape)
+                        .border(1.25.dp, Color.White.copy(alpha = 0.8f), CircleShape)
                 )
             }
             Text(

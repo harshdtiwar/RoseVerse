@@ -16,6 +16,10 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -47,11 +51,13 @@ import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Person
+import androidx.compose.material.icons.rounded.PersonAdd
 import androidx.compose.material.icons.rounded.School
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.VisibilityOff
+import androidx.compose.material.icons.automirrored.rounded.Login
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
@@ -100,6 +106,7 @@ import com.example.data.AuthHelper
 import com.example.data.LocalAccountStore
 import com.example.data.sanitizeUserError
 import com.example.ui.components.AnimatedRoseMascot
+import com.example.ui.components.GlowingIconMedallion
 import com.example.ui.components.MascotMood
 import com.example.ui.components.Playful3DButton
 import com.example.ui.components.RoseCard
@@ -411,9 +418,11 @@ fun AuthScreen(
 
                                         Playful3DButton(
                                             text = if (isLoading) "Logging in..." else "Login",
+                                            icon = Icons.AutoMirrored.Rounded.Login,
                                             containerColor = MaterialTheme.colorScheme.primary,
                                             shadowColor = extra.roseDeep,
                                             enabled = !isLoading,
+                                            shimmer = true,
                                             testTag = "quick_login_btn",
                                             onClick = {
                                                 isLoading = true
@@ -508,34 +517,64 @@ fun AuthScreen(
                                 textAlign = TextAlign.Center
                             )
 
-                            // Glossy Login / Sign Up Switcher Pill
+                            // Glossy 3D Login / Sign Up Switcher Pill
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .clip(RoundedCornerShape(50))
-                                    .background(MaterialTheme.colorScheme.surfaceVariant)
+                                    .background(Color(0xFF24183D))
+                                    .border(1.5.dp, Color(0xFF5D4B8C).copy(alpha = 0.7f), RoundedCornerShape(50))
                                     .padding(4.dp)
                             ) {
-                                listOf(false to "Login", true to "Sign Up").forEach { (signup, label) ->
+                                listOf(
+                                    Triple(false, "Login", Icons.AutoMirrored.Rounded.Login),
+                                    Triple(true, "Sign Up", Icons.Rounded.PersonAdd)
+                                ).forEach { (signup, label, tabIcon) ->
                                     val active = isSignupTab == signup
+                                    val tabScale by animateFloatAsState(
+                                        targetValue = if (active && !motion.reducedMotion) 1f else 0.96f,
+                                        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
+                                        label = "auth_tab_scale"
+                                    )
                                     Box(
                                         modifier = Modifier
                                             .weight(1f)
+                                            .graphicsLayer { scaleX = tabScale; scaleY = tabScale }
                                             .clip(RoundedCornerShape(50))
-                                            .background(if (active) accent else Color.Transparent)
+                                            .background(
+                                                if (active) Brush.verticalGradient(listOf(accent.copy(alpha = 0.95f), accentDark))
+                                                else Brush.verticalGradient(listOf(Color.Transparent, Color.Transparent))
+                                            )
+                                            .then(
+                                                if (active) Modifier.border(1.25.dp, Color.White.copy(alpha = 0.45f), RoundedCornerShape(50))
+                                                else Modifier
+                                            )
                                             .clickable {
                                                 RoseVerseSfx.tabSwitch(haptic, motion.soundEnabled)
                                                 isSignupTab = signup
                                                 errorMsg = null
                                             }
-                                            .padding(vertical = 10.dp),
+                                            .padding(vertical = 11.dp),
                                         contentAlignment = Alignment.Center
                                     ) {
-                                        Text(
-                                            label,
-                                            style = MaterialTheme.typography.labelLarge,
-                                            color = if (active) Color.White else MaterialTheme.colorScheme.onSurfaceVariant
-                                        )
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                        ) {
+                                            Icon(
+                                                imageVector = tabIcon,
+                                                contentDescription = null,
+                                                tint = if (active) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+                                                modifier = Modifier.size(17.dp)
+                                            )
+                                            Text(
+                                                label,
+                                                style = MaterialTheme.typography.labelLarge.copy(
+                                                    fontWeight = if (active) FontWeight.ExtraBold else FontWeight.SemiBold
+                                                ),
+                                                color = if (active) Color.White else MaterialTheme.colorScheme.onSurfaceVariant
+                                            )
+                                        }
                                     }
                                 }
                             }
@@ -922,49 +961,91 @@ private fun RolePickerCard3D(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed by interactionSource.collectIsPressedAsState()
+    val motion = LocalMotionSettings.current
+    val pressOffset by animateDpAsState(
+        targetValue = if (pressed) 4.dp else 0.dp,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessHigh),
+        label = "role_depth"
+    )
+    val pressScale by animateFloatAsState(
+        targetValue = if (pressed && !motion.reducedMotion) 0.96f else 1f,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
+        label = "role_scale"
+    )
+
     Box(
         modifier = modifier
-            .height(142.dp)
+            .height(152.dp)
+            .graphicsLayer { scaleX = pressScale; scaleY = pressScale }
             .testTag(testTag)
-            .clip(RoundedCornerShape(26.dp))
-            .clickable(onClick = onClick)
+            .clip(RoundedCornerShape(28.dp))
+            .clickable(
+                interactionSource = interactionSource,
+                indication = null,
+                onClick = onClick
+            )
     ) {
+        // 3D base slab
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(top = 6.dp)
-                .clip(RoundedCornerShape(26.dp))
+                .clip(RoundedCornerShape(28.dp))
                 .background(shadowColor)
         )
-        Column(
+        // Raised glossy card face
+        Box(
             modifier = Modifier
                 .fillMaxSize()
+                .offset(y = pressOffset)
                 .padding(bottom = 6.dp)
-                .clip(RoundedCornerShape(26.dp))
+                .clip(RoundedCornerShape(28.dp))
                 .background(Brush.verticalGradient(listOf(bgTop, bgBottom)))
-                .border(2.dp, Color.White.copy(alpha = 0.65f), RoundedCornerShape(26.dp))
-                .shimmerSweep(durationMs = 3400, color = Color.White.copy(alpha = 0.25f))
-                .padding(12.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
+                .border(1.75.dp, accentColor.copy(alpha = 0.72f), RoundedCornerShape(28.dp))
+                .shimmerSweep(durationMs = 3400, color = Color.White.copy(alpha = 0.16f))
         ) {
-            Surface(
-                shape = CircleShape,
-                color = Color.White.copy(alpha = 0.72f),
-                shadowElevation = 4.dp
-            ) {
-                Icon(icon, title, tint = accentColor, modifier = Modifier.padding(12.dp).size(30.dp))
-            }
-            Spacer(Modifier.height(8.dp))
-            Text(
-                text = title,
-                fontFamily = BalooFontFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 15.sp,
-                lineHeight = 18.sp,
-                color = textColor,
-                textAlign = TextAlign.Center
+            // Subtle specular highlight rim along top
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(18.dp)
+                    .align(Alignment.TopCenter)
+                    .background(
+                        Brush.verticalGradient(
+                            listOf(Color.White.copy(alpha = 0.16f), Color.Transparent)
+                        )
+                    )
             )
+            Column(
+                modifier = Modifier.fillMaxSize().padding(12.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                GlowingIconMedallion(
+                    icon = icon,
+                    contentDescription = title,
+                    accentColor = accentColor,
+                    containerTop = accentColor.copy(alpha = 0.36f),
+                    containerBottom = shadowColor.copy(alpha = 0.55f),
+                    iconTint = Color.White,
+                    borderColor = Color.White.copy(alpha = 0.55f),
+                    size = 58.dp,
+                    iconSize = 30.dp,
+                    shape = CircleShape
+                )
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    text = title,
+                    fontFamily = BalooFontFamily,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 15.sp,
+                    lineHeight = 18.sp,
+                    color = textColor,
+                    textAlign = TextAlign.Center
+                )
+            }
         }
     }
 }

@@ -37,8 +37,12 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -1053,26 +1057,35 @@ private fun AskRiaFloatingButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val bobY = rememberMascotBob(amplitudeDp = 4f, durationMs = 1800)
+    val bobY = rememberMascotBob(amplitudeDp = 3.5f, durationMs = 1900)
     val extra = RoseVerseTokens.extra
     val motion = LocalMotionSettings.current
 
     Surface(
         shape = RoundedCornerShape(50),
-        color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(2.25.dp, extra.lavender),
-        shadowElevation = 6.dp,
+        color = Color.Transparent,
+        border = BorderStroke(1.75.dp, extra.lavender.copy(alpha = 0.9f)),
+        shadowElevation = 10.dp,
         modifier = modifier
             .offset(y = bobY.dp)
             .testTag("ask_ria_fab")
             .clip(RoundedCornerShape(50))
+            .background(
+                Brush.horizontalGradient(
+                    listOf(Color(0xFF42287A), Color(0xFF28194E))
+                )
+            )
+            .then(
+                if (!motion.reducedMotion) Modifier.shimmerSweep(durationMs = 3000, color = Color.White.copy(alpha = 0.18f))
+                else Modifier
+            )
             .clickable {
                 RoseVerseSfx.sparkle(motion.soundEnabled)
                 onClick()
             }
     ) {
         Row(
-            modifier = Modifier.padding(start = 6.dp, end = 16.dp, top = 6.dp, bottom = 6.dp),
+            modifier = Modifier.padding(start = 5.dp, end = 14.dp, top = 5.dp, bottom = 5.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Image(
@@ -1080,14 +1093,21 @@ private fun AskRiaFloatingButton(
                 contentDescription = "Ask RIA AI Assistant",
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
-                    .size(38.dp)
+                    .size(36.dp)
                     .clip(CircleShape)
             )
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.width(7.dp))
             Text(
-                text = "Ask RIA ✨",
-                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                color = extra.lavender
+                text = "Ask RIA",
+                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.ExtraBold),
+                color = Color.White
+            )
+            Spacer(Modifier.width(5.dp))
+            Icon(
+                imageVector = Icons.Rounded.AutoAwesome,
+                contentDescription = null,
+                tint = extra.gold,
+                modifier = Modifier.size(16.dp)
             )
         }
     }

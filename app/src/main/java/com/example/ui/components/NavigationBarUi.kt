@@ -21,7 +21,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.Groups
@@ -94,14 +96,18 @@ fun RoseBottomNavBar(
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        color = MaterialTheme.colorScheme.surface,
+        color = Color.Transparent,
         shadowElevation = 14.dp,
-        tonalElevation = 6.dp,
-        border = BorderStroke(2.dp, RoseVerseTokens.extra.cardBorder)
+        border = BorderStroke(1.5.dp, activeAccent.copy(alpha = 0.35f))
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .background(
+                    Brush.verticalGradient(
+                        listOf(Color(0xFF281B44).copy(alpha = 0.98f), Color(0xFF170F2B).copy(alpha = 0.99f))
+                    )
+                )
                 .windowInsetsPadding(WindowInsets.navigationBars)
                 .padding(horizontal = 10.dp, vertical = 10.dp),
             horizontalArrangement = Arrangement.SpaceAround,
@@ -142,9 +148,13 @@ fun RoseBottomNavBar(
                             .widthIn(min = 56.dp)
                             .height(34.dp)
                             .clip(RoundedCornerShape(50))
-                            .background(if (selected) activePillBg else Color.Transparent)
+                            .background(
+                                if (selected) Brush.horizontalGradient(
+                                    listOf(activeAccent.copy(alpha = 0.34f), activePillBg, activeAccent.copy(alpha = 0.24f))
+                                ) else Brush.horizontalGradient(listOf(Color.Transparent, Color.Transparent))
+                            )
                             .then(
-                                if (selected) Modifier.border(1.5.dp, activeAccent.copy(alpha = 0.45f), RoundedCornerShape(50))
+                                if (selected) Modifier.border(1.5.dp, activeAccent.copy(alpha = 0.72f), RoundedCornerShape(50))
                                 else Modifier
                             ),
                         contentAlignment = Alignment.Center
@@ -171,6 +181,15 @@ fun RoseBottomNavBar(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
+                    if (selected) {
+                        Spacer(Modifier.height(2.dp))
+                        Box(
+                            modifier = Modifier
+                                .size(width = 16.dp, height = 3.dp)
+                                .clip(CircleShape)
+                                .background(activeAccent)
+                        )
+                    }
                 }
             }
         }

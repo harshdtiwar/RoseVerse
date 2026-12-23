@@ -1,11 +1,19 @@
 package com.example.ui.screens
 
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -13,6 +21,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -34,6 +43,7 @@ import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.Science
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingActionButton
@@ -41,6 +51,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -68,6 +79,8 @@ import com.example.data.HashUtils
 import com.example.data.LoadState
 import com.example.data.STUDY_SUBJECTS
 import com.example.data.StudyMaterial
+import androidx.compose.ui.graphics.graphicsLayer
+import com.example.ui.components.GlowingIconMedallion
 import com.example.ui.components.RoseCard
 import com.example.ui.components.RoseEmptyState
 import com.example.ui.components.RoseErrorState
@@ -138,53 +151,104 @@ fun StudyZoneScreen(
                     leadingIcon = { Icon(Icons.Rounded.Search, null, tint = extra.lavender) },
                     singleLine = true,
                     shape = RoundedCornerShape(50),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = extra.lavender,
+                        unfocusedBorderColor = extra.cardBorder,
+                        focusedContainerColor = Color(0xFF2B1F48),
+                        unfocusedContainerColor = Color(0xFF22173B)
+                    ),
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
                 )
             }
 
-            // Colorful 2-column PASTEL SUBJECT GRID matching Image 1 panel 9!
+            // Glossy 3D 2-column subject grid
             item {
                 SpringEntrance(delayMillis = 70, modifier = Modifier.padding(horizontal = 16.dp)) {
-                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         val gridSubjects = listOf(
-                            Triple("Mathematics", Icons.Rounded.Calculate, extra.skyContainer to extra.sky),
-                            Triple("Science", Icons.Rounded.Science, extra.mintContainer to extra.mint),
-                            Triple("English", Icons.Rounded.MenuBook, extra.lavenderContainer to extra.lavender),
-                            Triple("Hindi", Icons.Rounded.Language, extra.peachContainer to extra.peach),
-                            Triple("Social Science", Icons.Rounded.Public, Color(0xFF193C2D) to Color(0xFF7BF0B0)),
-                            Triple("Others", Icons.Rounded.MoreHoriz, MaterialTheme.colorScheme.primaryContainer to MaterialTheme.colorScheme.primary)
+                            Triple("Mathematics", Icons.Rounded.Calculate, Color(0xFF1D4D7B) to Color(0xFF66C7FF)),
+                            Triple("Science", Icons.Rounded.Science, Color(0xFF155147) to Color(0xFF5BF2C2)),
+                            Triple("English", Icons.Rounded.MenuBook, Color(0xFF422E78) to Color(0xFFCBB2FF)),
+                            Triple("Hindi", Icons.Rounded.Language, Color(0xFF693524) to Color(0xFFFFB088)),
+                            Triple("Social Science", Icons.Rounded.Public, Color(0xFF1A4F38) to Color(0xFF7BF0B0)),
+                            Triple("Others", Icons.Rounded.MoreHoriz, Color(0xFF6A234E) to Color(0xFFFF88BE))
                         )
                         gridSubjects.chunked(2).forEach { pair ->
-                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                                 pair.forEach { (name, icon, colors) ->
                                     val selected = selectedSubject == name
-                                    Surface(
-                                        shape = RoundedCornerShape(22.dp),
-                                        color = colors.first,
-                                        border = BorderStroke(
-                                            if (selected) 2.5.dp else 1.75.dp,
-                                            if (selected) colors.second else colors.second.copy(alpha = 0.55f)
-                                        ),
-                                        shadowElevation = if (selected) 6.dp else 2.dp,
+                                    val interactionSource = remember { MutableInteractionSource() }
+                                    val pressed by interactionSource.collectIsPressedAsState()
+                                    val pressScale by animateFloatAsState(
+                                        targetValue = if (pressed && !motion.reducedMotion) 0.95f else 1f,
+                                        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
+                                        label = "subj_scale"
+                                    )
+                                    val pressOffset by animateDpAsState(
+                                        targetValue = if (pressed) 3.dp else 0.dp,
+                                        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessHigh),
+                                        label = "subj_offset"
+                                    )
+                                    val baseBg = colors.first
+                                    val accent = colors.second
+                                    val topBg = Color(
+                                        red = (baseBg.red + 0.10f).coerceAtMost(1f),
+                                        green = (baseBg.green + 0.10f).coerceAtMost(1f),
+                                        blue = (baseBg.blue + 0.12f).coerceAtMost(1f),
+                                        alpha = 1f
+                                    )
+                                    val bevel = Color(
+                                        red = (baseBg.red * 0.52f).coerceAtLeast(0f),
+                                        green = (baseBg.green * 0.52f).coerceAtLeast(0f),
+                                        blue = (baseBg.blue * 0.56f).coerceAtLeast(0f),
+                                        alpha = 1f
+                                    )
+                                    val shape = RoundedCornerShape(22.dp)
+                                    Box(
                                         modifier = Modifier
                                             .weight(1f)
-                                            .clip(RoundedCornerShape(22.dp))
-                                            .clickable {
+                                            .graphicsLayer { scaleX = pressScale; scaleY = pressScale }
+                                            .clip(shape)
+                                            .clickable(interactionSource = interactionSource, indication = null) {
                                                 RoseVerseSfx.pop(haptic, motion.soundEnabled)
                                                 selectedSubject = if (selected) "All" else name
                                             }
                                     ) {
+                                        Box(
+                                            modifier = Modifier
+                                                .matchParentSize()
+                                                .padding(top = 4.dp)
+                                                .clip(shape)
+                                                .background(if (selected) accent.copy(alpha = 0.5f) else bevel)
+                                        )
                                         Row(
-                                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 14.dp),
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .offset(y = pressOffset)
+                                                .padding(bottom = 4.dp)
+                                                .clip(shape)
+                                                .background(Brush.verticalGradient(listOf(topBg, baseBg)))
+                                                .then(
+                                                    if (selected && !motion.reducedMotion) {
+                                                        Modifier.shimmerSweep(durationMs = 2600, color = Color.White.copy(alpha = 0.2f))
+                                                    } else Modifier
+                                                )
+                                                .border(
+                                                    if (selected) 2.25.dp else 1.5.dp,
+                                                    if (selected) Color.White.copy(alpha = 0.85f) else accent.copy(alpha = 0.65f),
+                                                    shape
+                                                )
+                                                .padding(horizontal = 12.dp, vertical = 13.dp),
                                             verticalAlignment = Alignment.CenterVertically
                                         ) {
-                                            Surface(
-                                                shape = CircleShape,
-                                                color = colors.second.copy(alpha = 0.18f),
-                                                border = BorderStroke(1.5.dp, colors.second.copy(alpha = 0.55f))
-                                            ) {
-                                                Icon(icon, name, tint = colors.second, modifier = Modifier.padding(8.dp).size(22.dp))
-                                            }
+                                            GlowingIconMedallion(
+                                                icon = icon,
+                                                contentDescription = name,
+                                                accentColor = accent,
+                                                size = 40.dp,
+                                                iconSize = 21.dp,
+                                                shape = RoundedCornerShape(13.dp)
+                                            )
                                             Spacer(Modifier.width(10.dp))
                                             Text(
                                                 text = if (name == "Mathematics") "Maths" else name,
@@ -289,6 +353,9 @@ fun StudyZoneScreen(
                                 subtitle = if (isTeacher) "Tap + to share notes, worksheets, or exam prep guides." else "Ask RIA for study help while your teacher uploads notes!",
                                 illustrationRes = R.drawable.img_teacher_hero_art,
                                 actionLabel = if (isTeacher) "Add Material" else "Ask RIA",
+                                actionIcon = if (isTeacher) Icons.Rounded.Add else Icons.Rounded.AutoAwesome,
+                                accentColor = if (isTeacher) extra.sky else Color(0xFF8B5CF6),
+                                shadowColor = if (isTeacher) Color(0xFF1A5A88) else Color(0xFF4C28A8),
                                 onAction = if (isTeacher) ({ showAddDialog = true }) else onOpenRia
                             )
                         }
@@ -297,9 +364,13 @@ fun StudyZoneScreen(
                             val isSaved = savedIds.contains(mat.id)
                             RoseCard(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Surface(shape = RoundedCornerShape(14.dp), color = MaterialTheme.colorScheme.errorContainer) {
-                                        Icon(Icons.Rounded.AutoStories, null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.padding(10.dp).size(24.dp))
-                                    }
+                                    GlowingIconMedallion(
+                                        icon = Icons.Rounded.AutoStories,
+                                        contentDescription = mat.subject,
+                                        accentColor = extra.sky,
+                                        size = 46.dp,
+                                        iconSize = 24.dp
+                                    )
                                     Spacer(Modifier.width(12.dp))
                                     Column(Modifier.weight(1f)) {
                                         Text(mat.title, style = MaterialTheme.typography.titleSmall)
