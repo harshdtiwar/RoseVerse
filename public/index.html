@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=DynaPuff:wght@500;600;700&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Nunito:wght@500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #0c1b2e;
@@ -56,9 +56,11 @@
       --radius: 14px;
       --radius-sm: 10px;
       --radius-xs: 8px;
-      --font-head: 'Plus Jakarta Sans', 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
-      --font-ui: 'Inter', 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
-      --font-body: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
+      --font-pop: 'DynaPuff', 'Fredoka', 'Noto Sans Devanagari', system-ui, sans-serif;
+      --font-head: 'Fredoka', 'Baloo 2', 'Noto Sans Devanagari', system-ui, sans-serif;
+      --font-ui: 'Baloo 2', 'Nunito', 'Noto Sans Devanagari', system-ui, sans-serif;
+      --font-body: 'Nunito', 'Quicksand', 'Noto Sans Devanagari', system-ui, sans-serif;
+      --font-cute: 'Quicksand', 'Nunito', 'Noto Sans Devanagari', system-ui, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, monospace;
       --spring: cubic-bezier(.22, 1, .36, 1);
       --smooth: cubic-bezier(.2, .8, .2, 1);
@@ -1419,14 +1421,21 @@
     }
     .hero-glass-stage::before { display: none; }
     .hero-headline {
-      font-family: var(--font-head);
-      font-weight: 800;
-      letter-spacing: -0.025em;
+      font-family: var(--font-pop);
+      font-weight: 700;
+      letter-spacing: 0.01em;
       background: linear-gradient(100deg, #ffffff 10%, #a5f3fc 48%, #f9a8d4 88%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .hero-subcopy { color: #d8ecf8; font-weight: 500; font-size: 14.5px; line-height: 1.55; }
+    .brand-title { font-family: var(--font-pop) !important; letter-spacing: 0.02em; }
+    .bento-title { font-family: var(--font-pop) !important; font-weight: 600 !important; letter-spacing: 0.01em; }
+    .stat-num { font-family: var(--font-pop) !important; font-variant-numeric: tabular-nums; }
+    .page-title { font-family: var(--font-head) !important; letter-spacing: 0.015em; }
+    .ria-guide-text, .page-sub, .brand-sub, .bento-sub, .tile-sub, .fs-quote, .report-copy-text, .birthday-card-text {
+      font-family: var(--font-cute) !important;
+    }
+    .hero-subcopy { font-family: var(--font-cute); color: #d8ecf8; font-weight: 600; font-size: 15px; line-height: 1.55; }
     .hero-kicker { color: var(--aqua-bright); font-weight: 800; }
 
     .btn-3d {
@@ -2383,7 +2392,7 @@
             const safeFolder = String(folder || 'uploads').replace(/[^a-zA-Z0-9_-]/g, '_');
             const fid = uid('f');
             const path = `${safeFolder}/${fid}_${safeName}`;
-            const upHeaders = { 'apikey': c.anonKey, 'Content-Type': mime, 'x-upsert': 'true' };
+            const upHeaders = { 'apikey': c.anonKey, 'Content-Type': mime };
             if (c.anonKey && c.anonKey.startsWith('eyJ')) upHeaders['Authorization'] = 'Bearer ' + c.anonKey;
             const upRes = await fetch(c.url + '/storage/v1/object/roseverse-files/' + path.split('/').map(encodeURIComponent).join('/'), {
               method: 'POST', headers: upHeaders, body: blob
