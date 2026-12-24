@@ -1,15 +1,15 @@
 {
-  "name": "RoseVerse — Class 7 – Rose",
+  "name": "RoseVerse — Rose 7",
   "short_name": "RoseVerse",
-  "description": "Our lively classroom website for messages, notes, memories, events, games, and RIA.",
+  "description": "Our Rose 7 school community platform for notices, memory lane, birthdays, achievements, challenges, yearbook, and RIA.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
   "orientation": "any",
-  "background_color": "#0c1c2e",
-  "theme_color": "#0f2a42",
+  "background_color": "#f6f5ff",
+  "theme_color": "#eef2ff",
   "icons": [
     {
       "src": "icon-192.png",
