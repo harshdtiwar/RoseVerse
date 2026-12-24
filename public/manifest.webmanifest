@@ -1,0 +1,27 @@
+{
+  "name": "RoseVerse — Class 7 – Rose",
+  "short_name": "RoseVerse",
+  "description": "Our lively classroom website for messages, notes, memories, events, games, and RIA.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0c1c2e",
+  "theme_color": "#0f2a42",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

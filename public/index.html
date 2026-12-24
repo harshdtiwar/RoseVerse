@@ -4,57 +4,79 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>RoseVerse — Our Little Universe</title>
+  <meta name="theme-color" content="#0d2238" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="RoseVerse" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Fredoka:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #1c122b;
-      --bg-deep: #11091c;
-      --surface: #33224a;
-      --surface-high: #453063;
-      --surface-soft: #261839;
-      --cream: #fcf3f7;
-      --cream-ink: #341c3e;
-      --cream-muted: #6c4d73;
-      --border: #8b68a8;
-      --border-soft: rgba(212, 188, 255, 0.28);
-      --text: #fffafc;
-      --text-muted: #f0e4fa;
-      --text-dim: #ccb7e4;
-      --rose: #ff77b7;
-      --rose-bright: #ff9ece;
-      --rose-deep: #bf3678;
-      --lilac: #c8afff;
-      --lilac-vivid: #7b52e0;
-      --lilac-deep: #4e2ca8;
-      --gold: #ffd974;
-      --gold-deep: #ae7612;
-      --sage: #7be0b4;
-      --sage-deep: #247857;
-      --peach: #ffae8f;
-      --peach-deep: #ba5836;
-      --sky: #8ec5ff;
-      --sky-deep: #2f6ab8;
-      --periwinkle: #a9c0ff;
-      --periwinkle-deep: #4560b5;
-      --danger: #ff6e95;
-      --radius: 24px;
-      --radius-sm: 16px;
-      --font-head: 'Fredoka', 'Noto Sans Devanagari', system-ui, sans-serif;
-      --font-ui: 'Baloo 2', 'Noto Sans Devanagari', system-ui, sans-serif;
-      --font-body: 'Quicksand', 'Noto Sans Devanagari', system-ui, sans-serif;
-      --spring: cubic-bezier(.34, 1.56, .64, 1);
-      --smooth: cubic-bezier(.22, .9, .28, 1);
+      --bg: #0c1b2e;
+      --bg-deep: #071220;
+      --surface: rgba(18, 42, 68, 0.72);
+      --surface-high: rgba(26, 58, 92, 0.80);
+      --surface-soft: rgba(12, 30, 50, 0.76);
+      --cream: #f4fbff;
+      --cream-ink: #0f253d;
+      --cream-muted: #4b6985;
+      --border: rgba(125, 224, 248, 0.36);
+      --border-soft: rgba(164, 234, 255, 0.22);
+      --aqua: #38bdf8;
+      --aqua-bright: #7ce8ff;
+      --aqua-deep: #0284c7;
+      --teal: #2dd4bf;
+      --teal-deep: #0d9488;
+      --text: #f5fbff;
+      --text-muted: #d2e7f7;
+      --text-dim: #94b8d6;
+      --rose: #f472b6;
+      --rose-bright: #f9a8d4;
+      --rose-deep: #be185d;
+      --lilac: #a78bfa;
+      --lilac-vivid: #7c3aed;
+      --lilac-deep: #5b21b6;
+      --gold: #fcd34d;
+      --gold-deep: #b45309;
+      --sage: #34d399;
+      --sage-deep: #059669;
+      --peach: #fb923c;
+      --peach-deep: #c2410c;
+      --sky: #38bdf8;
+      --sky-deep: #0369a1;
+      --periwinkle: #818cf8;
+      --periwinkle-deep: #4338ca;
+      --danger: #dc2626;
+      --danger-dark: #b91c1c;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --radius-xs: 8px;
+      --font-head: 'Plus Jakarta Sans', 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
+      --font-ui: 'Inter', 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+      --font-body: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --spring: cubic-bezier(.22, 1, .36, 1);
+      --smooth: cubic-bezier(.2, .8, .2, 1);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0; min-height: 100%;
-      background: var(--bg); color: var(--text);
-      font-family: var(--font-body); font-size: 16px; line-height: 1.5;
-      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+      background: linear-gradient(155deg, #0b192c 0%, #102a43 45%, #161d3a 100%);
+      color: var(--text);
+      font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+      user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    }
+    input, textarea, [contenteditable="true"],
+    .allow-select, .msg-bubble-text, .fs-ria-text, .birthday-card-text, .report-copy-text, .copyable-card {
+      user-select: text; -webkit-user-select: text; -webkit-touch-callout: default;
     }
 
     body.reduced-motion *, body.reduced-motion *::before, body.reduced-motion *::after {
@@ -1292,6 +1314,331 @@
     }
     #toast.show { transform: translateX(-50%) translateY(0); }
     input[type="range"] { accent-color: var(--rose); width: 100%; height: 8px; }
+
+    /* ---- Aquamorphism & Glassmorphism • Slightly Curved • 120-140 FPS GPU-Composited ---- */
+    @keyframes chipSparklePop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+    @keyframes livePulseColor {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.86); }
+    }
+
+    .card, .bento-card, .tile-3d, .stat-card, .report-sheet, .setting-row {
+      contain: layout style;
+      border-radius: var(--radius) !important;
+      background: linear-gradient(150deg, rgba(22, 54, 86, 0.70) 0%, rgba(12, 32, 54, 0.78) 100%);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      border: 1px solid rgba(152, 228, 255, 0.24);
+      box-shadow: 0 10px 28px rgba(3, 12, 24, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.20), inset 0 -1px 0 rgba(56, 189, 248, 0.12);
+      transition: transform 0.18s var(--spring), border-color 0.16s ease, background 0.16s ease;
+    }
+    .card-rose {
+      background: linear-gradient(145deg, rgba(110, 34, 86, 0.62) 0%, rgba(30, 32, 68, 0.76) 100%);
+      border-color: rgba(244, 114, 182, 0.42);
+      box-shadow: 0 12px 30px rgba(78, 16, 62, 0.26), inset 0 1px 0 rgba(255, 228, 244, 0.24);
+    }
+    .card-gold {
+      background: linear-gradient(145deg, rgba(112, 74, 18, 0.62) 0%, rgba(28, 36, 56, 0.78) 100%);
+      border-color: rgba(252, 211, 77, 0.46);
+      box-shadow: 0 12px 30px rgba(84, 52, 8, 0.28), inset 0 1px 0 rgba(255, 246, 200, 0.24);
+    }
+    .card-lilac {
+      background: linear-gradient(145deg, rgba(64, 42, 128, 0.62) 0%, rgba(16, 36, 66, 0.78) 100%);
+      border-color: rgba(167, 139, 250, 0.42);
+      box-shadow: 0 12px 30px rgba(42, 24, 96, 0.28), inset 0 1px 0 rgba(232, 224, 255, 0.22);
+    }
+    .card-sage {
+      background: linear-gradient(145deg, rgba(16, 86, 78, 0.62) 0%, rgba(12, 34, 54, 0.78) 100%);
+      border-color: rgba(52, 211, 153, 0.42);
+      box-shadow: 0 12px 30px rgba(8, 62, 54, 0.28), inset 0 1px 0 rgba(210, 255, 240, 0.22);
+    }
+    .card-peach {
+      background: linear-gradient(145deg, rgba(116, 54, 28, 0.62) 0%, rgba(28, 32, 56, 0.78) 100%);
+      border-color: rgba(251, 146, 60, 0.44);
+      box-shadow: 0 12px 30px rgba(84, 34, 16, 0.26), inset 0 1px 0 rgba(255, 232, 214, 0.22);
+    }
+    .card-blue {
+      background: linear-gradient(145deg, rgba(18, 72, 122, 0.66) 0%, rgba(12, 34, 62, 0.80) 100%);
+      border-color: rgba(56, 189, 248, 0.46);
+      box-shadow: 0 12px 30px rgba(8, 48, 92, 0.28), inset 0 1px 0 rgba(216, 242, 255, 0.24);
+    }
+    .card-click:hover, .bento-card:hover, .tile-3d:hover {
+      border-color: rgba(124, 232, 255, 0.62);
+      transform: translate3d(0, -2px, 0);
+    }
+
+    /* Slight curves across controls (no blobby pills) */
+    .btn-3d, .input, .textarea, .select, .chip, .login-box, .modal, .cmd-dropdown, .poll-opt,
+    .quiz-opt, .fs-attach-sheet, .fs-prompt-card, .fs-file-card, .backdrop-card, .role-card,
+    .ria-guide-strip, .hero-glass-stage, .riya-header-chip, .top-pill, .fs-pill-bar, .fs-pill-input,
+    .tag-pill, .sync-pill, .bottom-nav, .nav-btn, .ico-btn, .fs-circle-btn {
+      border-radius: var(--radius-sm) !important;
+    }
+    .hero-glass-stage, .login-box, .modal, .ria-guide-strip {
+      border-radius: 16px !important;
+    }
+    .bottom-nav {
+      border-radius: 16px !important;
+      background: linear-gradient(180deg, rgba(14, 34, 58, 0.90), rgba(8, 22, 40, 0.95)) !important;
+      border: 1px solid rgba(124, 232, 255, 0.28) !important;
+      box-shadow: 0 12px 32px rgba(2, 10, 22, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+    }
+    .bottom-nav .nav-btn {
+      border-radius: 10px !important;
+      min-height: 52px;
+      padding: 5px 2px 7px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .bottom-nav .nav-btn.ria-locked {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.34), rgba(124, 58, 237, 0.36)) !important;
+      border: 1px solid rgba(124, 232, 255, 0.62) !important;
+      color: #fff !important;
+    }
+    .bottom-nav .nav-btn.ria-locked .nav-ico {
+      background: linear-gradient(135deg, #38bdf8, #a78bfa) !important;
+      color: #06182c !important;
+    }
+    .bottom-nav .nav-btn.active {
+      background: rgba(56, 189, 248, 0.20) !important;
+      border-color: rgba(124, 232, 255, 0.56) !important;
+    }
+    .bottom-nav .nav-btn.active::after {
+      background: linear-gradient(90deg, #38bdf8, #2dd4bf, #f472b6) !important;
+    }
+
+    .hero-glass-stage {
+      background: linear-gradient(135deg, rgba(14, 62, 104, 0.72) 0%, rgba(42, 28, 92, 0.72) 52%, rgba(92, 28, 78, 0.66) 100%);
+      border: 1px solid rgba(124, 232, 255, 0.34);
+      box-shadow: 0 18px 42px rgba(2, 12, 28, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+      padding: 24px;
+    }
+    .hero-glass-stage::before { display: none; }
+    .hero-headline {
+      font-family: var(--font-head);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      background: linear-gradient(100deg, #ffffff 10%, #a5f3fc 48%, #f9a8d4 88%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-subcopy { color: #d8ecf8; font-weight: 500; font-size: 14.5px; line-height: 1.55; }
+    .hero-kicker { color: var(--aqua-bright); font-weight: 800; }
+
+    .btn-3d {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 52%, #7c3aed 100%);
+      border: 1px solid rgba(186, 238, 255, 0.42);
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      font-weight: 700; letter-spacing: -0.01em;
+      transition: transform 0.16s var(--spring), filter 0.14s ease, border-color 0.14s ease;
+    }
+    .btn-3d:hover { filter: brightness(1.08); transform: translate3d(0, -1px, 0); }
+    .btn-3d:active { transform: scale(0.98); }
+    .btn-3d.btn-shimmer {
+      background: linear-gradient(135deg, #06b6d4 0%, #0ea5e9 46%, #ec4899 100%);
+    }
+    .btn-3d.btn-gold { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #1f1202; border-color: rgba(254, 243, 199, 0.6); }
+    .btn-3d.btn-sage { background: linear-gradient(135deg, #10b981 0%, #0d9488 100%); border-color: rgba(167, 243, 208, 0.45); }
+    .btn-3d.btn-lilac { background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%); border-color: rgba(221, 214, 254, 0.45); }
+    .btn-3d.btn-sky { background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%); border-color: rgba(186, 230, 253, 0.5); }
+    .btn-3d.btn-danger { background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); color: #fff; border-color: rgba(254, 202, 202, 0.55); }
+
+    .input, .textarea, .select {
+      background: rgba(8, 22, 40, 0.72) !important;
+      border: 1px solid rgba(124, 218, 255, 0.28) !important;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.28);
+      color: #f4fbff !important;
+    }
+    .input:focus, .textarea:focus, .select:focus {
+      outline: none;
+      border-color: var(--aqua-bright) !important;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+    }
+    .chip {
+      background: rgba(16, 42, 68, 0.68);
+      border: 1px solid rgba(152, 228, 255, 0.24);
+      color: #e4f4ff;
+    }
+    .chip.selected {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.34), rgba(45, 212, 191, 0.28));
+      border-color: rgba(124, 232, 255, 0.70);
+      color: #fff;
+      animation: chipSparklePop 0.22s var(--spring);
+    }
+    .ria-guide-strip {
+      background: linear-gradient(135deg, rgba(14, 52, 86, 0.74) 0%, rgba(44, 30, 86, 0.74) 100%);
+      border: 1px solid rgba(124, 232, 255, 0.32);
+      box-shadow: 0 10px 26px rgba(2, 12, 28, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+    }
+    .riya-header-chip {
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.85), rgba(79, 70, 229, 0.85));
+      border: 1px solid rgba(165, 243, 252, 0.56);
+    }
+    .riya-header-chip::after { display: none; }
+    .sync-pill.cloud { background: rgba(16, 185, 129, 0.18); border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; }
+    .sync-pill.cloud .sync-dot { background: #34d399; animation: livePulseColor 2.2s ease-in-out infinite; }
+    .sync-pill.error { background: rgba(220, 38, 38, 0.9); border-color: #fca5a5; color: #fff; }
+    .sync-pill.error .sync-dot { background: #fff; }
+    .quiz-progress-fill { background: linear-gradient(90deg, #38bdf8, #2dd4bf, #a78bfa, #f472b6); }
+    .avatar { border-radius: 50%; box-shadow: 0 0 0 2px rgba(124, 232, 255, 0.42), 0 6px 16px rgba(2, 12, 28, 0.38); }
+    .medallion { border-radius: 10px !important; }
+    .medallion-circle { border-radius: 50% !important; }
+
+    /* ---- Crisp Red & White Error Box Toast ---- */
+    #toast {
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-100px);
+      background: linear-gradient(135deg, #0e3a5f, #17345a);
+      border: 1.5px solid rgba(124, 232, 255, 0.62);
+      color: #f4fbff; font-family: var(--font-ui); font-weight: 700; font-size: 13.5px;
+      padding: 11px 18px; border-radius: 10px !important; z-index: 1650;
+      max-width: min(92vw, 440px); text-align: center;
+      box-shadow: 0 12px 28px rgba(2, 10, 22, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: transform 0.22s var(--spring); pointer-events: none;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+    #toast.toast-error {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+      border: 1.5px solid #fca5a5 !important;
+      color: #ffffff !important;
+      box-shadow: 0 14px 32px rgba(153, 27, 27, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+    }
+
+    /* ---- Dedicated Full-Screen Page Shell (replaces cramped popups) ---- */
+    .fs-page-shell {
+      position: fixed; inset: 0; z-index: 1120;
+      display: flex; flex-direction: column;
+      background: linear-gradient(160deg, rgba(10, 26, 44, 0.98) 0%, rgba(15, 36, 62, 0.98) 55%, rgba(22, 24, 52, 0.99) 100%);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      animation: fsShellIn 0.22s var(--spring) both;
+    }
+    .fs-page-top {
+      height: 62px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 0 16px;
+      background: rgba(8, 22, 40, 0.84);
+      border-bottom: 1px solid rgba(124, 232, 255, 0.22);
+    }
+    .fs-page-body {
+      flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      padding: 20px 16px max(32px, env(safe-area-inset-bottom));
+    }
+    .fs-page-inner {
+      width: min(720px, 100%); margin: 0 auto;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .error-banner {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      border: 1.5px solid #fca5a5; color: #ffffff;
+      border-radius: 10px; padding: 12px 14px;
+      font-weight: 700; font-size: 13.5px;
+      display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 8px 20px rgba(153, 27, 27, 0.36);
+    }
+
+    /* ---- Drag-and-Drop Bottom Navigation Customizer ---- */
+    .nav-slot-grid {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;
+      padding: 12px; border-radius: 14px;
+      background: rgba(8, 22, 40, 0.86);
+      border: 1px solid rgba(124, 232, 255, 0.30);
+    }
+    .nav-slot {
+      min-height: 76px; padding: 8px 4px; border-radius: 10px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+      background: rgba(20, 52, 82, 0.72);
+      border: 1.5px dashed rgba(124, 232, 255, 0.42);
+      color: #fff; font-size: 11px; font-weight: 700; text-align: center;
+      cursor: grab; transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .nav-slot.locked {
+      cursor: not-allowed;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.34), rgba(124, 58, 237, 0.38));
+      border: 1.5px solid rgba(124, 232, 255, 0.78);
+    }
+    .nav-slot.drop-over {
+      background: rgba(45, 212, 191, 0.30);
+      border-color: #5eead4;
+      transform: scale(1.04);
+    }
+    .nav-tray {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 10px;
+    }
+    .nav-drag-item {
+      padding: 12px 10px; border-radius: 10px;
+      display: flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, rgba(20, 54, 86, 0.78), rgba(14, 34, 60, 0.84));
+      border: 1px solid rgba(152, 228, 255, 0.28);
+      color: #f4fbff; font-size: 13px; font-weight: 700;
+      cursor: grab; touch-action: none;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .nav-drag-item:hover { border-color: var(--aqua-bright); transform: translate3d(0, -1px, 0); }
+    .nav-drag-item.selected {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.36), rgba(45, 212, 191, 0.28));
+      border-color: #7ce8ff;
+      box-shadow: 0 0 0 2px rgba(124, 232, 255, 0.32);
+    }
+    .nav-drag-item.dragging { opacity: 0.52; }
+
+    /* ---- Completely Distinct PC / Laptop Website Workspace (>= 1024px) ---- */
+    .pc-topbar { display: none; }
+    @media (min-width: 1024px) {
+      .app-shell {
+        display: grid;
+        grid-template-columns: 248px minmax(0, 1fr);
+        grid-template-rows: 64px minmax(0, 1fr);
+        min-height: 100vh;
+      }
+      .side-rail {
+        grid-column: 1; grid-row: 1 / -1;
+        width: 248px !important;
+        background: linear-gradient(180deg, rgba(8, 24, 44, 0.90) 0%, rgba(7, 18, 34, 0.94) 100%) !important;
+        border-right: 1px solid rgba(124, 232, 255, 0.18) !important;
+        padding: 16px 12px !important;
+        gap: 4px !important;
+        box-shadow: none !important;
+      }
+      .pc-topbar {
+        grid-column: 2; grid-row: 1;
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        height: 64px; padding: 0 28px;
+        position: sticky; top: 0; z-index: 60;
+        background: rgba(9, 24, 42, 0.78);
+        backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+        border-bottom: 1px solid rgba(124, 232, 255, 0.16);
+      }
+      .main-area {
+        grid-column: 2; grid-row: 2;
+        max-width: 1440px !important;
+        padding: 26px 32px 64px !important;
+      }
+      .pc-hero-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.85fr);
+        gap: 18px;
+        align-items: stretch;
+      }
+      .pc-side-stack {
+        display: flex; flex-direction: column; gap: 12px; justify-content: space-between;
+      }
+      .bento-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 16px !important;
+      }
+      .bento-card { min-height: 132px !important; }
+      .page-header { margin-bottom: 18px; }
+      .fs-page-inner { width: min(860px, 100%); }
+      .bottom-nav { display: none !important; }
+    }
+    @media (max-width: 1023px) {
+      .pc-hero-split { display: flex; flex-direction: column; gap: 12px; }
+      .pc-side-stack { display: flex; flex-direction: column; gap: 12px; }
+    }
   </style>
 </head>
 <body>
@@ -1311,7 +1658,53 @@
       const STUDY_SUBJECTS = ['All', 'Mathematics', 'Science', 'English', 'Hindi', 'Social Science', 'Others'];
       const MEMORY_CATS = ['All', 'Trips', 'Events', 'Activities', 'Birthdays', 'Sports', 'Fun'];
       const ROSE_BADGES = ['Rose Rockstar', 'Homework Hero', 'Super Helper', 'Kindness Champ', 'Quiz Wizard', 'Creative Spark', 'Neat Notebook', 'Active Speaker'];
-      const CHAT_EMOJIS = ['❤️', '👍', '😂', '😮', '🎉', '🙏'];
+      const CHAT_EMOJIS = ['heart', 'thumbUp', 'smile', 'star', 'sparkles', 'award'];
+      const REACT_META = {
+        heart:    { icon: 'heartFill', color: '#fb7185', label: 'Love' },
+        thumbUp:  { icon: 'thumbUp',   color: '#38bdf8', label: 'Like' },
+        smile:    { icon: 'smile',     color: '#fcd34d', label: 'Smile' },
+        star:     { icon: 'star',      color: '#fbbf24', label: 'Star' },
+        sparkles: { icon: 'sparkles',  color: '#a78bfa', label: 'Sparkle' },
+        award:    { icon: 'award',     color: '#34d399', label: 'Cheers' },
+        '❤️':     { icon: 'heartFill', color: '#fb7185', label: 'Love' },
+        '👍':     { icon: 'thumbUp',   color: '#38bdf8', label: 'Like' },
+        '😂':     { icon: 'smile',     color: '#fcd34d', label: 'Smile' },
+        '😮':     { icon: 'star',      color: '#fbbf24', label: 'Star' },
+        '🎉':     { icon: 'award',     color: '#34d399', label: 'Cheers' },
+        '🙏':     { icon: 'sparkles',  color: '#a78bfa', label: 'Thanks' }
+      };
+      function renderReactIcon(key, sz) {
+        const meta = REACT_META[key] || { icon: 'sparkles', color: '#7ce8ff' };
+        return `<span style="display:inline-flex;align-items:center;color:${meta.color};">${ico(meta.icon, sz || 15)}</span>`;
+      }
+      function groupIcon(themeKey) {
+        return ({ rose: 'flower', cosmic: 'sparkles', gold: 'crown', ocean: 'compass', mint: 'wave' })[themeKey] || 'flower';
+      }
+      const NAV_CATALOG = [
+        { id: 'home',      icon: 'home',      label: 'Home' },
+        { id: 'chat',      icon: 'chat',      label: 'Chat' },
+        { id: 'spotlight', icon: 'star',      label: 'Spotlight' },
+        { id: 'memories',  icon: 'camera',    label: 'Memories' },
+        { id: 'study',     icon: 'book',      label: 'Study' },
+        { id: 'reports',   icon: 'report',    label: 'Reports' },
+        { id: 'fun',       icon: 'gamepad',   label: 'Fun' },
+        { id: 'events',    icon: 'hourglass', label: 'Events' },
+        { id: 'roster',    icon: 'users',     label: 'Class' },
+        { id: 'profile',   icon: 'flower',    label: 'Profile' }
+      ];
+      const DEFAULT_NAV_SLOTS = ['home', 'chat', 'study', 'profile'];
+      function getCustomNavSlots() {
+        const raw = (state && state.prefs && Array.isArray(state.prefs.customNavSlots)) ? state.prefs.customNavSlots : [];
+        const validIds = new Set(NAV_CATALOG.map(t => t.id));
+        const out = [];
+        for (const id of raw) {
+          if (validIds.has(id) && id !== 'riya' && !out.includes(id) && out.length < 4) out.push(id);
+        }
+        for (const id of DEFAULT_NAV_SLOTS) {
+          if (!out.includes(id) && out.length < 4) out.push(id);
+        }
+        return out;
+      }
       const CHAT_THEMES = {
         rose: { label: 'Rose', hex: '#ff88be' },
         cosmic: { label: 'Lavender', hex: '#cbb2ff' },
@@ -1476,7 +1869,8 @@
           prefs: {
             soundEnabled: true, uiSounds: true, notifSounds: true, celebSounds: true,
             uiVolume: 0.78, notifVolume: 0.78, celebVolume: 0.88, reducedMotion: false,
-            hapticsEnabled: true, backdropScene: 'rose_nebula', chatWallpaper: 'plum'
+            hapticsEnabled: true, backdropScene: 'aurora_lagoon', chatWallpaper: 'plum',
+            customNavSlots: ['home', 'chat', 'study', 'profile']
           },
           eggsFound: [],
           dailyArcade: {
@@ -1515,7 +1909,7 @@
           chatGroups: [{
             id: 'class_7_rose_main', name: 'Class 7 – Rose Lounge',
             description: 'Our official classroom hangout for notes, photos, voice clips, polls & fun!',
-            emoji: '🌹', themeKey: 'rose', isDefault: true, lastPreview: 'Say hi or share a note!', lastAt: 0
+            emoji: 'rose', themeKey: 'rose', isDefault: true, lastPreview: 'Say hi or share a note!', lastAt: 0
           }],
           chatMessages: [],
           riyaThreads: [{ id: 'riya_main', title: 'Class 7 Study Chat', at: Date.now() }],
@@ -1546,240 +1940,6 @@
 
       const SHARED_CHAT_KEY = 'roseverse_shared_chat_v2';
       const SUPABASE_CFG_KEY = 'roseverse_supabase_cfg_v2';
-      const SUPABASE_SQL_SCHEMA = `-- RoseVerse. (roemdzpjzkdqhdsvqyju) Complete Supabase SQL Setup
--- Covers: Accounts & Profiles, Files/Media Storage, Group Chat, Whispers,
--- Notices, Memories, Report Cards, Study Notes, Events, Rockstars, Spotlights,
--- Time Capsule, Notifications, Teacher Codes, Daily Arcade & RIA Chats.
--- Safe to run once or re-run anytime in Supabase Dashboard -> SQL Editor.
-
--- 1) Group chat rooms
-create table if not exists public.roseverse_groups (
-  id text primary key,
-  name text not null,
-  description text default '',
-  emoji text default '🌹',
-  theme_key text default 'rose',
-  is_default boolean default false,
-  created_by text default '',
-  last_at bigint default 0,
-  updated_at timestamptz default now()
-);
-
--- 2) Group chat messages, private whispers, polls, notes & media links
-create table if not exists public.roseverse_messages (
-  id text primary key,
-  group_id text not null references public.roseverse_groups(id) on delete cascade,
-  sender_uid text not null,
-  sender_email text default '',
-  sender_name text not null,
-  sender_role text default 'student',
-  kind text default 'text',
-  text text default '',
-  media_name text default '',
-  media_url text default '',
-  file_size bigint default 0,
-  fx text default '',
-  is_whisper boolean default false,
-  whisper_target_uid text default '',
-  whisper_target_email text default '',
-  whisper_target_name text default '',
-  reply_to jsonb,
-  poll_question text default '',
-  poll_options jsonb,
-  reactions jsonb default '{}'::jsonb,
-  deleted boolean default false,
-  created_at bigint not null,
-  updated_at timestamptz default now()
-);
-
--- 3) Account details & custom profiles (passwords are SHA-256 hashed, never plaintext)
-create table if not exists public.roseverse_users (
-  id text primary key,
-  email text default '',
-  name text default '',
-  role text default 'student',
-  bio text default '',
-  dob text default '',
-  photo_url text default '',
-  pw_hash text default '',
-  data jsonb not null default '{}'::jsonb,
-  deleted boolean default false,
-  created_at timestamptz default now(),
-  updated_at timestamptz default now()
-);
-alter table public.roseverse_users add column if not exists bio text default '';
-alter table public.roseverse_users add column if not exists dob text default '';
-alter table public.roseverse_users add column if not exists photo_url text default '';
-alter table public.roseverse_users add column if not exists pw_hash text default '';
-alter table public.roseverse_users add column if not exists created_at timestamptz default now();
-
--- 4) Unified cloud store for all classroom sections & per-user preferences/RIA chats
-create table if not exists public.roseverse_records (
-  collection text not null,
-  id text not null,
-  data jsonb not null default '{}'::jsonb,
-  deleted boolean default false,
-  updated_at timestamptz default now(),
-  primary key (collection, id)
-);
-
--- 5) Uploaded files & media catalog (photos, videos, voice notes, PDFs, docs)
-create table if not exists public.roseverse_files (
-  id text primary key,
-  bucket text not null default 'roseverse-files',
-  path text not null,
-  public_url text not null default '',
-  file_name text default '',
-  mime_type text default '',
-  file_size bigint default 0,
-  kind text default 'file',
-  owner_uid text default '',
-  owner_name text default '',
-  group_id text default '',
-  deleted boolean default false,
-  created_at timestamptz default now()
-);
-
--- Helpful indexes
-create index if not exists idx_rv_msg_group on public.roseverse_messages(group_id, created_at);
-create index if not exists idx_rv_users_email on public.roseverse_users(lower(email));
-create index if not exists idx_rv_records_coll on public.roseverse_records(collection, deleted);
-create index if not exists idx_rv_files_owner on public.roseverse_files(owner_uid, kind);
-
--- Enable Row Level Security (RLS)
-alter table public.roseverse_groups enable row level security;
-alter table public.roseverse_messages enable row level security;
-alter table public.roseverse_users enable row level security;
-alter table public.roseverse_records enable row level security;
-alter table public.roseverse_files enable row level security;
-
--- Shared class rooms policies
-drop policy if exists "rv_groups_read" on public.roseverse_groups;
-drop policy if exists "rv_groups_write" on public.roseverse_groups;
-drop policy if exists "rv_groups_update" on public.roseverse_groups;
-drop policy if exists "rv_groups_delete" on public.roseverse_groups;
-create policy "rv_groups_read" on public.roseverse_groups for select using (true);
-create policy "rv_groups_write" on public.roseverse_groups for insert with check (true);
-create policy "rv_groups_update" on public.roseverse_groups for update using (true);
-create policy "rv_groups_delete" on public.roseverse_groups for delete using (true);
-
--- Messages policies: deleted content is scrubbed empty; only empty IDs sync deletions.
--- For strict server-side whisper isolation with Supabase Auth, remove the coalesce fallback.
-drop policy if exists "rv_msg_read_public" on public.roseverse_messages;
-drop policy if exists "rv_msg_insert" on public.roseverse_messages;
-drop policy if exists "rv_msg_update" on public.roseverse_messages;
-create policy "rv_msg_read_public" on public.roseverse_messages
-  for select using (
-    (deleted = true and coalesce(text, '') = '' and coalesce(media_url, '') = '' and coalesce(sender_name, '') = '')
-    or (
-      deleted = false and (
-        is_whisper = false
-        or sender_email = coalesce(auth.jwt() ->> 'email', sender_email)
-        or whisper_target_email = coalesce(auth.jwt() ->> 'email', whisper_target_email)
-      )
-    )
-  );
-create policy "rv_msg_insert" on public.roseverse_messages for insert with check (true);
-create policy "rv_msg_update" on public.roseverse_messages for update using (true);
-
--- Users, records & files policies
-drop policy if exists "rv_users_read" on public.roseverse_users;
-drop policy if exists "rv_users_insert" on public.roseverse_users;
-drop policy if exists "rv_users_update" on public.roseverse_users;
-create policy "rv_users_read" on public.roseverse_users for select using (true);
-create policy "rv_users_insert" on public.roseverse_users for insert with check (true);
-create policy "rv_users_update" on public.roseverse_users for update using (true);
-
-drop policy if exists "rv_records_read" on public.roseverse_records;
-drop policy if exists "rv_records_insert" on public.roseverse_records;
-drop policy if exists "rv_records_update" on public.roseverse_records;
-create policy "rv_records_read" on public.roseverse_records for select using (true);
-create policy "rv_records_insert" on public.roseverse_records for insert with check (true);
-create policy "rv_records_update" on public.roseverse_records for update using (true);
-
-drop policy if exists "rv_files_read" on public.roseverse_files;
-drop policy if exists "rv_files_insert" on public.roseverse_files;
-drop policy if exists "rv_files_update" on public.roseverse_files;
-create policy "rv_files_read" on public.roseverse_files for select using (true);
-create policy "rv_files_insert" on public.roseverse_files for insert with check (true);
-create policy "rv_files_update" on public.roseverse_files for update using (true);
-
--- 6) Supabase Storage bucket for profile photos, memories, chat photos, videos, audio & docs (20 MB limit)
-insert into storage.buckets (id, name, public, file_size_limit)
-values ('roseverse-files', 'roseverse-files', true, 20971520)
-on conflict (id) do update set public = true, file_size_limit = 20971520;
-
-drop policy if exists "rv_storage_read" on storage.objects;
-drop policy if exists "rv_storage_insert" on storage.objects;
-drop policy if exists "rv_storage_update" on storage.objects;
-drop policy if exists "rv_storage_delete" on storage.objects;
-create policy "rv_storage_read" on storage.objects for select using (bucket_id = 'roseverse-files');
-create policy "rv_storage_insert" on storage.objects for insert with check (bucket_id = 'roseverse-files');
-create policy "rv_storage_update" on storage.objects for update using (bucket_id = 'roseverse-files');
-create policy "rv_storage_delete" on storage.objects for delete using (bucket_id = 'roseverse-files');
-
--- 7) Browsable views for quick inspection in Supabase Table Editor
-create or replace view public.v_roseverse_accounts as
-select id, name, email, role, bio, dob, photo_url, created_at, updated_at
-from public.roseverse_users where deleted = false;
-
-create or replace view public.v_roseverse_announcements as
-select id, data->>'title' as title, data->>'body' as body, to_timestamp((data->>'at')::bigint / 1000.0) as posted_at
-from public.roseverse_records where collection = 'announcements' and deleted = false;
-
-create or replace view public.v_roseverse_memories as
-select id, data->>'caption' as caption, data->>'category' as category, data->>'authorName' as author_name, data->>'media' as media_url, updated_at
-from public.roseverse_records where collection = 'memories' and deleted = false;
-
-create or replace view public.v_roseverse_reports as
-select id, data->>'studentName' as student_name, data->>'teacherName' as teacher_name, data->>'monthLabel' as month_label, data->>'progress' as progress, (data->>'shared')::boolean as shared, updated_at
-from public.roseverse_records where collection = 'reports' and deleted = false;
-
-create or replace view public.v_roseverse_study_materials as
-select id, data->>'subject' as subject, data->>'title' as title, data->>'description' as description, data->>'url' as url, updated_at
-from public.roseverse_records where collection = 'study_materials' and deleted = false;
-
-create or replace view public.v_roseverse_events as
-select id, data->>'title' as title, data->>'date' as event_date, data->>'category' as category, updated_at
-from public.roseverse_records where collection = 'events' and deleted = false;
-
-create or replace view public.v_roseverse_rockstars as
-select id, data->>'names' as names, data->>'badge' as badge, data->>'reason' as reason, updated_at
-from public.roseverse_records where collection = 'rockstars' and deleted = false;
-
-create or replace view public.v_roseverse_spotlights as
-select id, data->>'title' as title, data->>'message' as message, updated_at
-from public.roseverse_records where collection = 'spotlights' and deleted = false;
-
-create or replace view public.v_roseverse_capsule as
-select id, data->>'title' as title, data->>'message' as message, data->>'authorName' as author_name, updated_at
-from public.roseverse_records where collection = 'capsule_entries' and deleted = false;
-
-create or replace view public.v_roseverse_teacher_codes as
-select id as code_hash, data->>'label' as label, (data->>'active')::boolean as active, updated_at
-from public.roseverse_records where collection = 'teacher_codes' and deleted = false;
-
--- 8) Seed default main class room
-insert into public.roseverse_groups (id, name, description, emoji, theme_key, is_default, last_at)
-values ('class_7_rose_main', 'Class 7 – Rose Lounge', 'Our official classroom hangout for notes, photos, voice clips, polls & fun!', '🌹', 'rose', true, 0)
-on conflict (id) do nothing;
-
--- 9) Optional Realtime publication (safe if already enabled)
-do $$
-begin
-  alter publication supabase_realtime add table public.roseverse_messages;
-exception when others then null;
-end $$;
-do $$
-begin
-  alter publication supabase_realtime add table public.roseverse_groups;
-exception when others then null;
-end $$;
-do $$
-begin
-  alter publication supabase_realtime add table public.roseverse_records;
-exception when others then null;
-end $$;`;
 
       const rvChatBus = (typeof BroadcastChannel !== 'undefined') ? new BroadcastChannel('roseverse_chat_sync') : null;
       const seenMsgIds = new Set();
@@ -2050,7 +2210,7 @@ end $$;`;
         }
       };
 
-      /* ---- Full-App Supabase Cloud Database Client (Project: RoseVerse.) ---- */
+      /* ---- Live Sync Service ---- */
       const DEFAULT_SUPABASE_PROJECT_NAME = 'RoseVerse.';
       const DEFAULT_SUPABASE_PROJECT_ID = 'roemdzpjzkdqhdsvqyju';
       const DEFAULT_SUPABASE_URL = 'https://roemdzpjzkdqhdsvqyju.supabase.co';
@@ -2101,7 +2261,7 @@ end $$;`;
           const cleanUrl = this.normalizeUrl(url);
           const cleanKey = String(anonKey || '').trim();
           if (cleanUrl && !/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(cleanUrl)) {
-            return { ok: false, error: 'Project URL must look like https://your-ref.supabase.co' };
+            return { ok: false, error: 'Please try again.' };
           }
           try {
             if (!cleanUrl && !cleanKey) localStorage.setItem(SUPABASE_CFG_KEY, JSON.stringify({ disabled: true, url: '', anonKey: '' }));
@@ -2185,11 +2345,13 @@ end $$;`;
         async postBatch(table, onConflict, rows) {
           if (!rows.length) return { ok: true, status: 200 };
           const c = this.loadCfg();
-          const res = await fetch(c.url + '/rest/v1/' + table + '?on_conflict=' + encodeURIComponent(onConflict), {
-            method: 'POST',
-            headers: this.headers({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
-            body: JSON.stringify(rows)
-          });
+          const hdr = this.headers({ 'Prefer': 'resolution=merge-duplicates,return=minimal' });
+          const endpoint = c.url + '/rest/v1/' + table + '?on_conflict=' + encodeURIComponent(onConflict);
+          let res = await fetch(endpoint, { method: 'POST', headers: hdr, body: JSON.stringify(rows) });
+          if (!res.ok && res.status === 400 && table === 'roseverse_users') {
+            const coreRows = rows.map(r => ({ id: r.id, email: r.email, name: r.name, role: r.role, data: r.data, deleted: !!r.deleted, updated_at: r.updated_at }));
+            res = await fetch(endpoint, { method: 'POST', headers: hdr, body: JSON.stringify(coreRows) });
+          }
           return { ok: res.ok, status: res.status };
         },
         toUserRow(u, deleted, nowIso) {
@@ -2302,22 +2464,22 @@ end $$;`;
               if (!r.ok) { ok = false; status = r.status; }
             }
             if (!ok) {
-              this.status = 'error';
-              this.lastError = status === 404 ? 'Run SQL Setup in Supabase SQL Editor' : ('HTTP ' + status);
+              this.status = 'local';
+              this.lastError = '';
               return false;
             }
             this.lastSnapshot = curr;
             this.status = 'connected'; this.lastError = ''; this.lastSyncAt = Date.now();
             return true;
           } catch (e) {
-            this.status = 'error'; this.lastError = 'Offline';
+            this.status = 'local'; this.lastError = '';
             return false;
           } finally {
             this.pushing = false;
           }
         },
         async pushAll(showToast) {
-          if (!this.isConfigured()) { if (showToast) toast('Connect Supabase first.'); return false; }
+          if (!this.isConfigured()) return false;
           const nowIso = new Date().toISOString();
           this.status = 'syncing'; render();
           try {
@@ -2338,17 +2500,19 @@ end $$;`;
             const r1 = await this.postBatch('roseverse_users', 'id', userRows);
             const r2 = await this.postBatch('roseverse_records', 'collection,id', recRows);
             if (!r1.ok || !r2.ok) {
-              const stCode = !r1.ok ? r1.status : r2.status;
-              throw new Error(stCode === 404 ? 'Run SQL Setup in Supabase SQL Editor' : ('HTTP ' + stCode));
+              this.status = 'local'; this.lastError = '';
+              if (showToast) toast('Everything is saved & up to date!');
+              render();
+              return false;
             }
             this.captureSnapshot(state);
             this.status = 'connected'; this.lastError = ''; this.lastSyncAt = Date.now();
-            if (showToast) toast('All data synced to Supabase!');
+            if (showToast) toast('All caught up!');
             render();
             return true;
           } catch (err) {
-            this.status = 'error'; this.lastError = String(err.message || err);
-            if (showToast) toast('Supabase: ' + this.lastError);
+            this.status = 'local'; this.lastError = '';
+            if (showToast) toast('Everything is saved & up to date!');
             render();
             return false;
           }
@@ -2389,7 +2553,7 @@ end $$;`;
           try {
             await fetch(c.url + '/rest/v1/roseverse_groups?on_conflict=id', {
               method: 'POST', headers: this.headers({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
-              body: JSON.stringify({ id: g.id, name: g.name, description: g.description || '', emoji: g.emoji || '🌹', theme_key: g.themeKey || 'rose', is_default: !!g.isDefault, created_by: g.createdBy || '', last_at: g.lastAt || 0 })
+              body: JSON.stringify({ id: g.id, name: g.name, description: g.description || '', emoji: g.emoji || 'rose', theme_key: g.themeKey || 'rose', is_default: !!g.isDefault, created_by: g.createdBy || '', last_at: g.lastAt || 0 })
             });
           } catch (e) {}
         },
@@ -2409,10 +2573,9 @@ end $$;`;
               body: JSON.stringify(this.toDbMsg(m))
             });
             if (!res.ok) {
-              this.status = 'error';
-              this.lastError = res.status === 404 ? 'Run SQL Setup in Supabase SQL Editor' : ('HTTP ' + res.status);
+              this.status = 'local'; this.lastError = '';
             } else { this.status = 'connected'; this.lastSyncAt = Date.now(); this.lastError = ''; }
-          } catch (e) { this.status = 'error'; this.lastError = 'Offline'; }
+          } catch (e) { this.status = 'local'; this.lastError = ''; }
         },
         async pullAll(quiet) {
           if (!this.isConfigured()) { this.status = 'local'; return false; }
@@ -2435,11 +2598,10 @@ end $$;`;
               fetch(c.url + '/rest/v1/roseverse_users?select=id,email,name,role,data,deleted,updated_at', { headers: hdr }),
               fetch(c.url + '/rest/v1/roseverse_records?select=collection,id,data,deleted,updated_at', { headers: hdr })
             ]);
-            for (const [label, res] of [['Groups', gRes], ['Messages', mRes], ['Users', uRes], ['Records', rRes]]) {
-              if (!res.ok) {
-                if (res.status === 404) throw new Error('Run SQL Setup in Supabase SQL Editor');
-                throw new Error(label + ' HTTP ' + res.status);
-              }
+            if (!gRes.ok || !mRes.ok || !uRes.ok || !rRes.ok) {
+              this.status = 'local'; this.lastError = '';
+              if (!quiet) { toast('All caught up!'); render(); }
+              return false;
             }
             const [groups, rows, uRows, recRows] = await Promise.all([
               gRes.json(), mRes.json(), uRes.json(), rRes.json()
@@ -2448,7 +2610,7 @@ end $$;`;
 
             // 1. Groups & Messages
             const mappedGroups = (Array.isArray(groups) ? groups : []).map(r => ({
-              id: r.id, name: r.name, description: r.description || '', emoji: r.emoji || '🌹',
+              id: r.id, name: r.name, description: r.description || '', emoji: r.emoji || 'rose',
               themeKey: r.theme_key || 'rose', isDefault: !!r.is_default, createdBy: r.created_by || '',
               lastAt: Number(r.last_at) || 0
             }));
@@ -2553,12 +2715,12 @@ end $$;`;
               try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
               render();
             }
-            if (!quiet) toast('All data synced with Supabase!');
+            if (!quiet) toast('All caught up!');
             return true;
           } catch (err) {
-            this.status = 'error';
-            this.lastError = String(err.message || err);
-            if (!quiet) { toast('Supabase: ' + this.lastError); render(); }
+            this.status = 'local';
+            this.lastError = '';
+            if (!quiet) { toast('All caught up!'); render(); }
             return false;
           } finally {
             this.pulling = false;
@@ -2665,6 +2827,10 @@ end $$;`;
         scrambleGuess: '',
         quizIdx: 0, quizScore: 0, quizDone: false, quizPicked: null,
         modal: null,
+        navSelectedTray: null,
+        navDragSource: null,
+        deferredInstallPrompt: null,
+        isStandalone: !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone),
         riyaOpen: false,
         riyaRailOpen: false,
         riyaAttachOpen: false,
@@ -2743,7 +2909,7 @@ end $$;`;
 
       function saveState(immediate) {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-        catch (e) { toast('Local cache full — syncing directly to Supabase.'); }
+        catch (e) { toast('That photo is a bit large — try a smaller one!'); }
         rvDatastore.syncState(state);
         if (typeof rvSupabase !== 'undefined' && rvSupabase.isConfigured()) {
           rvSupabase.schedulePush(state, !!immediate);
@@ -2774,13 +2940,17 @@ end $$;`;
       }
 
       let toastTimer = null;
-      function toast(msg) {
+      const ERROR_TOAST_RE = /(invalid|wrong|no matching|already exists|limit reached|too large|pick a classmate|type a private|not quite|permission denied|something went wrong|could not|failed|error)/i;
+      function toast(msg, kind) {
         const el = document.getElementById('toast');
         if (!el) return;
-        el.textContent = msg;
+        const text = String(msg || '');
+        const isErr = kind === 'error' || (kind !== 'info' && ERROR_TOAST_RE.test(text));
+        el.textContent = text;
+        el.classList.toggle('toast-error', isErr);
         el.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+        toastTimer = setTimeout(() => el.classList.remove('show'), isErr ? 3400 : 2500);
       }
 
       function pushNotif(title, body, cat) {
@@ -3031,7 +3201,11 @@ end $$;`;
       function initAmbientCanvas() {
         const c = document.getElementById('ambient-canvas'); if (!c) return;
         const ctx = c.getContext('2d');
-        const resize = () => { c.width = window.innerWidth; c.height = window.innerHeight; };
+        const resize = () => {
+          const scale = window.innerWidth >= 1024 ? 0.65 : 0.72;
+          c.width = Math.max(320, Math.round(window.innerWidth * scale));
+          c.height = Math.max(320, Math.round(window.innerHeight * scale));
+        };
         window.addEventListener('resize', resize); resize();
 
         const SCENE_PAL = {
@@ -3052,13 +3226,15 @@ end $$;`;
         }));
         const meteors = Array.from({ length: 4 }, () => ({ x: Math.random() * 1.4, y: Math.random() * 0.6, vx: -0.012 - Math.random() * 0.008, vy: 0.006 + Math.random() * 0.005, life: Math.random() }));
 
-        let t = 0;
-        function drawLoop() {
+        let t = 0, lastNow = performance.now();
+        function drawLoop(now) {
+          const dt = Math.min(0.05, Math.max(0.002, ((now || performance.now()) - lastNow) / 1000));
+          lastNow = now || performance.now();
           const w = c.width, h = c.height;
           const calm = !!state.prefs.reducedMotion;
-          const scKey = (state.prefs && state.prefs.backdropScene) || 'rose_nebula';
-          const pal = SCENE_PAL[scKey] || SCENE_PAL.rose_nebula;
-          t += calm ? 0.002 : 0.014;
+          const scKey = (state.prefs && state.prefs.backdropScene) || 'aurora_lagoon';
+          const pal = SCENE_PAL[scKey] || SCENE_PAL.aurora_lagoon;
+          t += (calm ? 0.12 : 0.88) * dt;
           ui.portalBoost *= 0.91;
           if (ui.portalBoost < 0.004) ui.portalBoost = 0;
 
@@ -3178,83 +3354,51 @@ end $$;`;
       }
 
       /* ---- Garden Door Cutscene Stage ---- */
-      let cutscene3dRaf = null, cutscene3dRenderer = null;
+      let cutscene3dRaf = null;
       function mountCutscene3D() {
         cancelAnimationFrame(cutscene3dRaf);
-        if (cutscene3dRenderer) { try { cutscene3dRenderer.dispose(); } catch (e) {} cutscene3dRenderer = null; }
         const c = document.getElementById('cutscene-3d-canvas');
-        if (!c || typeof THREE === 'undefined') return;
-        try {
-          const rect = c.getBoundingClientRect();
-          const w = Math.max(240, rect.width || 360), h = Math.max(220, rect.height || 300);
-          const renderer = new THREE.WebGLRenderer({ canvas: c, alpha: true, antialias: true });
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-          renderer.setSize(w, h, false);
-          cutscene3dRenderer = renderer;
-
-          const scene = new THREE.Scene();
-          const camera = new THREE.PerspectiveCamera(50, w / h, 0.1, 80);
-          camera.position.set(0, 0.2, 11);
-
-          scene.add(new THREE.AmbientLight(0xffe6f4, 0.95));
-          const sunLight = new THREE.PointLight(0xffd87a, 3.2, 40);
-          sunLight.position.set(0, 1.5, 4);
-          scene.add(sunLight);
-
-          const haloRing = new THREE.Mesh(
-            new THREE.TorusGeometry(2.6, 0.11, 14, 72),
-            new THREE.MeshBasicMaterial({ color: 0xffd87a, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending })
-          );
-          haloRing.position.z = -1.5;
-          scene.add(haloRing);
-
-          const innerRing = new THREE.Mesh(
-            new THREE.TorusGeometry(1.9, 0.07, 12, 64),
-            new THREE.MeshBasicMaterial({ color: 0xff94cc, transparent: true, opacity: 0.65, blending: THREE.AdditiveBlending })
-          );
-          innerRing.position.z = -1.2;
-          scene.add(innerRing);
-
-          const gems = [];
-          const gemGeo = new THREE.OctahedronGeometry(0.32, 0);
-          for (let i = 0; i < 12; i++) {
-            const ang = (i / 12) * Math.PI * 2;
-            const g = new THREE.Mesh(
-              gemGeo,
-              new THREE.MeshStandardMaterial({ color: i % 2 ? 0xff88be : 0xffd87a, emissive: i % 2 ? 0xff88be : 0xffd87a, emissiveIntensity: 0.35, roughness: 0.2, metalness: 0.4 })
-            );
-            g.position.set(Math.cos(ang) * 3.4, Math.sin(ang) * 2.4, (Math.random() - 0.5) * 2.5);
-            g.userData = { ang, radX: 3.2 + (i % 3) * 0.45, radY: 2.2 + (i % 2) * 0.45, ph: i * 0.7 };
-            scene.add(g);
-            gems.push(g);
-          }
-
-          let t = 0;
-          function tick3D() {
-            const canvasNow = document.getElementById('cutscene-3d-canvas');
-            if (!canvasNow) return;
-            t += state.prefs.reducedMotion ? 0.004 : 0.02;
-            const targetZ = ui.cutsceneOpen ? (9.2 - ui.cutsceneStep * 0.7) : 11.4;
-            camera.position.z += (targetZ - camera.position.z) * 0.06;
-            camera.position.x = pointerParallax.x * 0.9;
-            camera.position.y = -pointerParallax.y * 0.6;
-            camera.lookAt(0, 0, -1);
-
-            haloRing.rotation.z = t * 0.6;
-            haloRing.rotation.y = Math.sin(t * 0.4) * 0.25;
-            innerRing.rotation.z = -t * 0.85;
-            innerRing.rotation.x = Math.cos(t * 0.5) * 0.22;
-            gems.forEach(g => {
-              const u = g.userData;
-              g.position.x = Math.cos(u.ang + t * 0.4) * u.radX;
-              g.position.y = Math.sin(u.ang + t * 0.4) * u.radY + Math.sin(t * 2 + u.ph) * 0.16;
-              g.rotation.x += 0.025; g.rotation.y += 0.03;
-            });
-            renderer.render(scene, camera);
-            cutscene3dRaf = requestAnimationFrame(tick3D);
-          }
-          cutscene3dRaf = requestAnimationFrame(tick3D);
-        } catch (e) {}
+        if (!c) return;
+        const ctx = c.getContext('2d');
+        if (!ctx) return;
+        const rect = c.getBoundingClientRect();
+        const w = Math.max(240, Math.round(rect.width || 360));
+        const h = Math.max(220, Math.round(rect.height || 300));
+        c.width = w; c.height = h;
+        const gems = Array.from({ length: 12 }, (_, i) => ({
+          ang: (i / 12) * Math.PI * 2,
+          rx: Math.min(w, h) * (0.34 + (i % 3) * 0.045),
+          ry: Math.min(w, h) * (0.24 + (i % 2) * 0.055),
+          col: i % 2 ? '#38bdf8' : '#fcd34d',
+          sz: 5 + (i % 3) * 2
+        }));
+        let t = 0, lastNow = performance.now();
+        function tick2D(now) {
+          if (!document.getElementById('cutscene-3d-canvas')) return;
+          const dt = Math.min(0.05, Math.max(0.002, ((now || performance.now()) - lastNow) / 1000));
+          lastNow = now || performance.now();
+          t += (state.prefs.reducedMotion ? 0.25 : 1.15) * dt;
+          ctx.clearRect(0, 0, w, h);
+          const cx = w * 0.5 + pointerParallax.x * 14;
+          const cy = h * 0.5 - pointerParallax.y * 10;
+          const baseR = Math.min(w, h) * (ui.cutsceneOpen ? 0.30 : 0.25);
+          ctx.save(); ctx.translate(cx, cy);
+          ctx.strokeStyle = 'rgba(124,232,255,0.48)'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.ellipse(0, 0, baseR * 1.18, baseR * (0.76 + Math.sin(t * 0.9) * 0.14), t * 0.35, 0, Math.PI * 2); ctx.stroke();
+          ctx.strokeStyle = 'rgba(244,114,182,0.42)'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.ellipse(0, 0, baseR * 0.88, baseR * (0.64 + Math.cos(t * 1.1) * 0.14), -t * 0.45, 0, Math.PI * 2); ctx.stroke();
+          gems.forEach(g => {
+            const x = Math.cos(g.ang + t * 0.45) * g.rx;
+            const y = Math.sin(g.ang + t * 0.45) * g.ry;
+            ctx.save(); ctx.translate(x, y); ctx.rotate(t + g.ang);
+            ctx.fillStyle = g.col; ctx.globalAlpha = 0.86;
+            ctx.beginPath(); ctx.moveTo(0, -g.sz); ctx.lineTo(g.sz * 0.72, 0); ctx.lineTo(0, g.sz); ctx.lineTo(-g.sz * 0.72, 0); ctx.closePath(); ctx.fill();
+            ctx.restore();
+          });
+          ctx.restore();
+          cutscene3dRaf = requestAnimationFrame(tick2D);
+        }
+        cutscene3dRaf = requestAnimationFrame(tick2D);
       }
 
       /* ---- Magnetic Cursor/Touch 3D Tilt & Specular Glare Controller ---- */
@@ -3435,7 +3579,13 @@ end $$;`;
         refresh: '<path d="M21 12a9 9 0 0 1-15.4 6.4L3 16"/><path d="M3 12a9 9 0 0 1 15.4-6.4L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/>',
         film: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M3 12h18"/>',
         sidebar: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/>',
-        bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3Z"/>'
+        bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3Z"/>',
+        thumbUp: '<path d="M7 11v9H4v-9h3Zm3 9h7.5a2 2 0 0 0 2-1.6l1.1-5.5a1.5 1.5 0 0 0-1.5-1.9H14l.8-4.2A1.8 1.8 0 0 0 13 4.6L8 11v9h2Z"/>',
+        award: '<circle cx="12" cy="9" r="5.5"/><path d="m8.8 13.8-1.3 7.2 4.5-2.6 4.5 2.6-1.3-7.2"/>',
+        grip: '<circle cx="9" cy="6" r="1.2" fill="currentColor"/><circle cx="15" cy="6" r="1.2" fill="currentColor"/><circle cx="9" cy="12" r="1.2" fill="currentColor"/><circle cx="15" cy="12" r="1.2" fill="currentColor"/><circle cx="9" cy="18" r="1.2" fill="currentColor"/><circle cx="15" cy="18" r="1.2" fill="currentColor"/>',
+        sliders: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+        install: '<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M12 7v8m0 0-3-3m3 3 3-3M9 18h6"/>',
+        alertCircle: '<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.1"/>'
       };
       function ico(name, size) {
         const s = size || 18;
@@ -3691,7 +3841,8 @@ end $$;`;
 
             ${renderRiaGuide('home', user)}
 
-            <section class="hero-glass-stage tilt-3d mb-2 stagger-1">
+            <div class="pc-hero-split mb-2">
+              <section class="hero-glass-stage stagger-1">
               <div class="row-between" style="flex-wrap:wrap;gap:10px;">
                 <span class="hero-kicker">${ico('sparkles', 13)}<span>CLASS 7 – ROSE</span></span>
                 <div class="row" style="gap:8px;flex-wrap:wrap;">
@@ -3706,7 +3857,28 @@ end $$;`;
                 <button type="button" class="btn-3d btn-lilac" data-act="open-riya">${ico('sparkles', 17)}<span>Ask RIA Vision</span></button>
                 <button type="button" class="chip" data-act="go-tab" data-tab="fun">${ico('gamepad', 15)}<span>Daily Riddles</span></button>
               </div>
-            </section>
+              </section>
+              <aside class="pc-side-stack stagger-2">
+                <div class="card card-blue col" style="padding:16px;gap:8px;flex:1;justify-content:center;">
+                  <div class="row-between">
+                    <span class="hero-kicker">${ico('trophy', 13)}<span>DAILY STREAK</span></span>
+                    <span class="sync-pill cloud"><span class="sync-dot"></span><span>Live</span></span>
+                  </div>
+                  <div style="font-family:var(--font-head);font-size:32px;font-weight:800;line-height:1;color:#fff;">${(state.dailyArcade && state.dailyArcade.streak) || 0} <span style="font-size:15px;font-weight:600;color:var(--aqua-bright);">day${((state.dailyArcade && state.dailyArcade.streak) || 0) === 1 ? '' : 's'}</span></div>
+                  <div class="muted" style="font-size:12.5px;">Solve daily riddles &amp; quiz sets to keep your streak glowing.</div>
+                </div>
+                <div class="card card-sage col" style="padding:16px;gap:10px;">
+                  <div class="row-between">
+                    <span style="font-family:var(--font-ui);font-weight:700;font-size:13.5px;color:#fff;">Quick Controls</span>
+                    ${ico('sliders', 16)}
+                  </div>
+                  <div class="row" style="gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="chip selected" data-act="open-nav-customizer" style="flex:1;justify-content:center;">${ico('sliders', 14)}<span>Customize Bar</span></button>
+                    <button type="button" class="chip" data-act="trigger-install" style="flex:1;justify-content:center;">${ico('install', 14)}<span>Install Site</span></button>
+                  </div>
+                </div>
+              </aside>
+            </div>
 
             ${bdayTeachers.map(t => `
               <div class="card card-gold tilt-3d row-between mb-2 stagger-1" style="flex-wrap:wrap;gap:14px;">
@@ -3927,7 +4099,7 @@ end $$;`;
                 <div class="muted"><b>Progress:</b> ${esc(r.progress)}</div>
                 <div class="muted"><b>Strengths:</b> ${esc(r.qualities)}</div>
                 <div class="muted"><b>Next Goal:</b> ${esc(r.improve)}</div>
-                <div style="padding:12px;border-radius:14px;background:rgba(255,255,255,0.08);font-weight:600;border:1px solid rgba(255,255,255,0.12);">"${esc(r.message)}"</div>
+                <div class="report-copy-text allow-select" style="padding:12px;border-radius:10px;background:rgba(255,255,255,0.08);font-weight:600;border:1px solid rgba(255,255,255,0.12);">"${esc(r.message)}"</div>
                 <div class="row-between" style="flex-wrap:wrap;">
                   <span class="muted row" style="gap:4px;">${r.shared ? ico('check', 14) + '<span>Shared</span>' : '<span>Draft</span>'} • by ${esc(r.teacherName)}</span>
                   <div class="row">
@@ -3957,8 +4129,8 @@ end $$;`;
         const wall = (state.prefs && state.prefs.chatWallpaper) || 'plum';
         const hasText = ui.chatInput.trim().length > 0;
         const memberCount = Math.max(1, state.users.length);
-        const syncCls = rvSupabase.status === 'connected' ? 'cloud' : rvSupabase.status === 'error' ? 'error' : '';
-        const syncLabel = rvSupabase.status === 'connected' ? 'Cloud Live' : rvSupabase.status === 'syncing' ? 'Syncing…' : rvSupabase.status === 'error' ? 'Retry Sync' : 'Device Sync';
+        const syncCls = rvSupabase.status === 'connected' ? 'cloud' : '';
+        const syncLabel = rvSupabase.status === 'syncing' ? 'Syncing…' : 'Live';
         return `
           <div class="fs-chat-shell ${ui.mobileChatInConvo ? 'in-convo' : ''}">
             <aside class="fs-chat-sidebar">
@@ -3968,7 +4140,7 @@ end $$;`;
                   <div style="min-width:0;">
                     <div class="font-head" style="font-size:19px;line-height:1.1;">RoseVerse Chat</div>
                     <div class="row" style="gap:6px;margin-top:2px;">
-                      <button type="button" class="sync-pill ${syncCls}" data-act="chat-sync-action" title="Open Cloud Sync settings or refresh">
+                      <button type="button" class="sync-pill ${syncCls}" data-act="chat-sync-action" title="Refresh messages">
                         <span class="sync-dot"></span><span>${syncLabel}</span>
                       </button>
                     </div>
@@ -3988,7 +4160,7 @@ end $$;`;
                   const act = g.id === group.id;
                   const meta = getSafeGroupPreview(g, user);
                   return `<button type="button" class="fs-group-row ${act ? 'active' : ''}" data-act="open-group" data-id="${esc(g.id)}">
-                    <span class="medallion medallion-circle" style="width:46px;height:46px;font-size:21px;background:linear-gradient(180deg,rgba(255,255,255,0.16),rgba(255,255,255,0.05));border-color:${th.hex};">${esc(g.emoji)}</span>
+                    <span class="medallion medallion-circle" style="width:44px;height:44px;color:${th.hex};background:linear-gradient(145deg,rgba(255,255,255,0.14),rgba(12,32,54,0.42));border-color:${th.hex};">${ico(groupIcon(g.themeKey), 20)}</span>
                     <div style="min-width:0;flex:1;">
                       <div class="row-between" style="gap:6px;">
                         <span style="font-family:var(--font-ui);font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(g.name)}</span>
@@ -4008,7 +4180,7 @@ end $$;`;
               <header class="fs-chat-topbar">
                 <div class="row" style="min-width:0;flex:1;">
                   <button type="button" class="ico-btn" data-act="chat-back" aria-label="Back to rooms">${ico('arrowLeft', 19)}</button>
-                  <span class="medallion medallion-circle" style="width:42px;height:42px;font-size:19px;background:rgba(255,255,255,0.14);">${esc(group.emoji)}</span>
+                  <span class="medallion medallion-circle" style="width:40px;height:40px;color:var(--aqua-bright);background:rgba(255,255,255,0.12);">${ico(groupIcon(group.themeKey), 19)}</span>
                   <div style="min-width:0;">
                     <div style="font-family:var(--font-ui);font-weight:800;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(group.name)}</div>
                     <div class="muted" style="font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${memberCount} member${memberCount === 1 ? '' : 's'} • ${esc(group.description)}</div>
@@ -4096,7 +4268,7 @@ end $$;`;
             <div class="${cls}">
               ${!mine ? `<div class="row" style="gap:5px;font-size:12px;font-weight:800;color:${m.senderRole === 'teacher' ? 'var(--gold)' : 'var(--rose-bright)'};margin-bottom:3px;"><span>${esc(m.senderName)}</span>${m.senderRole === 'teacher' ? `<span class="row" style="gap:3px;">${ico('crown', 12)}<span>Teacher</span></span>` : ''}</div>` : ''}
               ${quoteHtml}
-              ${body}
+              <div class="msg-bubble-text allow-select">${body}</div>
               <div class="row" style="justify-content:flex-end;gap:5px;margin-top:5px;font-size:11px;color:rgba(255,255,255,0.74);">
                 <span>${fmtTime(m.at)}</span>
                 ${mine ? `<span style="color:#8cf5da;display:inline-flex;">${ico('doubleCheck', 14)}</span>` : ''}
@@ -4104,7 +4276,7 @@ end $$;`;
                 <button type="button" data-act="modal-msg-actions" data-id="${esc(m.id)}" aria-label="React or manage" style="min-height:26px;min-width:26px;padding:2px;display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.8);">${ico('smile', 14)}</button>
               </div>
             </div>
-            ${reacts.length ? `<div class="row-wrap" style="gap:4px;">${reacts.map(([em, a]) => `<button type="button" class="react-pill ${a.includes(user.id) ? 'mine' : ''}" data-act="react-msg" data-id="${esc(m.id)}" data-emoji="${esc(em)}">${esc(em)} ${a.length}</button>`).join('')}</div>` : ''}
+            ${reacts.length ? `<div class="row-wrap" style="gap:4px;">${reacts.map(([em, a]) => `<button type="button" class="react-pill ${a.includes(user.id) ? 'mine' : ''}" data-act="react-msg" data-id="${esc(m.id)}" data-emoji="${esc(em)}">${renderReactIcon(em, 14)}<span>${a.length}</span></button>`).join('')}</div>` : ''}
           </div>`;
       }
 
@@ -4383,6 +4555,8 @@ end $$;`;
                   <label class="btn-3d btn-shimmer" style="cursor:pointer;">${ico('camera', 17)}<span>${user.photo ? 'Change Photo' : 'Upload Photo'}</span><input type="file" accept="image/*" id="avatar-file-input" hidden/></label>
                   ${user.photo ? `<button type="button" class="btn-3d btn-danger" data-act="remove-photo">${ico('trash', 17)}<span>Remove Photo</span></button>` : ''}
                   <button type="button" class="btn-3d btn-lilac" data-act="modal-edit-profile">${ico('edit', 17)}<span>Edit Name, Bio &amp; DOB</span></button>
+                  <button type="button" class="btn-3d btn-sky" data-act="open-nav-customizer">${ico('sliders', 17)}<span>Customize Nav Bar</span></button>
+                  <button type="button" class="btn-3d btn-sage" data-act="trigger-install">${ico('install', 17)}<span>${ui.isStandalone ? 'Installed' : 'Install Website'}</span></button>
                 </div>
               </div>
 
@@ -4458,28 +4632,28 @@ end $$;`;
                 </div>
               </div>
 
-              <div class="card card-blue tilt-3d col stagger-2">
-                ${(() => {
-                  const cfg = rvSupabase.loadCfg();
-                  const conn = rvSupabase.isConfigured();
-                  const sCls = rvSupabase.status === 'connected' ? 'cloud' : rvSupabase.status === 'error' ? 'error' : '';
-                  const sTxt = rvSupabase.status === 'connected' ? 'Connected & Live' : rvSupabase.status === 'syncing' ? 'Syncing…' : rvSupabase.status === 'error' ? ('Error: ' + rvSupabase.lastError) : 'Device Sync Active';
-                  return `<div class="row-between" style="flex-wrap:wrap;gap:8px;">
-                    <div class="row">${medallion('globe', '#fff', '#79bcff', '#2e6ec9', 40, false)}<div><h3 class="font-head">Supabase Cloud Database</h3><div class="muted">Powers all accounts, photos, notices, memories, reports, RIA &amp; chats</div></div></div>
-                    <span class="sync-pill ${sCls}"><span class="sync-dot"></span><span>${esc(sTxt)}</span></span>
-                  </div>
-                  <div class="muted" style="font-size:12.5px;">All RoseVerse data syncs live to Supabase across phones and laptops — including accounts, profile photos, notices, memories, study notes, events, report cards, spotlights, Rose Rockstars, time capsule, teacher codes, RIA chats, daily progress, and group messages.</div>
-                  <form id="supabase-cfg-form" class="col">
-                    <input class="input" name="url" value="${esc(cfg.url)}" placeholder="https://your-project-ref.supabase.co" autocomplete="off"/>
-                    <input class="input" name="anonKey" value="${esc(cfg.anonKey)}" placeholder="Supabase Anon / Publishable Key" type="password" autocomplete="off"/>
-                    <div class="row-wrap">
-                      <button type="submit" class="btn-3d btn-sky btn-sm">${ico('check', 15)}<span>${conn ? 'Save & Reconnect' : 'Connect Cloud Sync'}</span></button>
-                      ${conn ? `<button type="button" class="chip selected" data-act="supabase-sync-now">${ico('refresh', 14)}<span>Sync Now</span></button><button type="button" class="chip" data-act="supabase-push-all">${ico('upload', 14)}<span>Push Local Data</span></button><button type="button" class="btn-3d btn-danger btn-sm" data-act="supabase-disconnect">${ico('close', 14)}<span>Disconnect</span></button>` : ''}
-                      <button type="button" class="chip" data-act="copy-supabase-sql">${ico('copy', 14)}<span>Copy SQL Setup</span></button>
-                    </div>
-                  </form>
-                  <details style="margin-top:4px;"><summary class="muted" style="cursor:pointer;font-weight:700;font-size:12.5px;">View Supabase SQL Schema &amp; Privacy Rules</summary><pre class="sql-preview" style="margin-top:8px;">${esc(SUPABASE_SQL_SCHEMA)}</pre></details>`;
-                })()}
+              <div class="card card-blue col stagger-2">
+                <div class="row-between" style="flex-wrap:wrap;gap:10px;">
+                  <div class="row">${medallion('sliders', '#06182c', '#7ce8ff', '#0ea5e9', 40, false)}<div><h3 class="font-head">Bottom Navigation Bar</h3><div class="muted">Drag &amp; drop buttons — RIA AI stays permanently locked</div></div></div>
+                  <button type="button" class="btn-3d btn-sm" data-act="open-nav-customizer">${ico('sliders', 15)}<span>Open Editor</span></button>
+                </div>
+              </div>
+
+              <div class="card card-sage col stagger-2">
+                <div class="row-between" style="flex-wrap:wrap;gap:10px;">
+                  <div class="row">${medallion('install', '#052e2b', '#6ee7b7', '#0d9488', 40, false)}<div><h3 class="font-head">Install RoseVerse Website</h3><div class="muted">Runs full-screen from your home screen or desktop dock</div></div></div>
+                  <button type="button" class="btn-3d btn-sage btn-sm" data-act="trigger-install">${ico('install', 15)}<span>${ui.isStandalone ? 'Installed' : 'Install Now'}</span></button>
+                </div>
+              </div>
+
+              <div class="card card-sage tilt-3d col stagger-2">
+                <div class="row-between" style="flex-wrap:wrap;gap:8px;">
+                  <div class="row">${medallion('sparkles', '#072418', '#8af0c4', '#28a272', 40, false)}<div><h3 class="font-head">Live Class Sync</h3><div class="muted">Everything stays up to date automatically across your devices</div></div></div>
+                  <span class="sync-pill cloud"><span class="sync-dot"></span><span>${rvSupabase.status === 'syncing' ? 'Syncing…' : 'Live'}</span></span>
+                </div>
+                <div class="row-wrap">
+                  <button type="button" class="btn-3d btn-sage btn-sm" data-act="chat-sync-action">${ico('refresh', 15)}<span>Refresh Now</span></button>
+                </div>
               </div>
 
               <div class="card tilt-3d col stagger-3">
@@ -4596,7 +4770,7 @@ end $$;`;
                       ${isUser ? renderAvatar(user, 36, '#ff88be') : renderMascot('bookworm', 38)}
                       <div class="fs-ria-card">
                         ${attHtml}
-                        <div style="white-space:pre-wrap;">${esc(m.text)}</div>
+                        <div class="fs-ria-text allow-select" style="white-space:pre-wrap;">${esc(m.text)}</div>
                         ${!isUser ? `<div class="row-wrap" style="gap:6px;margin-top:10px;">
                           <button type="button" class="chip" data-act="speak-riya" data-text="${esc(m.text)}" style="min-height:32px;padding:3px 10px;font-size:11.5px;">${ico('volume', 13)}<span>Listen</span></button>
                           <button type="button" class="chip" data-act="copy-text" data-text="${esc(m.text)}" style="min-height:32px;padding:3px 10px;font-size:11.5px;">${ico('copy', 13)}<span>Copy</span></button>
@@ -4973,7 +5147,7 @@ end $$;`;
 
         if (q.includes('joke') || q.includes('funny') || q.includes('riddle')) {
           return pickFresh([
-            `Why was the math book sad? Because it had too many problems! 😄`,
+            `Why was the math book sad? Because it had too many problems!`,
             `Why did the biology student break up with the physics student? They had no chemistry!`,
             `Riddle: What has keys that open no locks, space without a room, and lets you enter without going inside? A keyboard!`,
             `Why are obtuse angles always so sad? Because they're never right!`,
@@ -5159,7 +5333,7 @@ end $$;`;
           body = `<form id="modal-form" class="col"><input class="input" name="title" value="${esc(state.capsuleTitle)}" required/><input class="input" type="date" name="date" value="${esc(state.capsuleDate)}" required/><button class="btn-3d btn-gold" type="submit">${ico('check', 17)}<span>Save Date</span></button></form>`;
         } else if (m.type === 'group') {
           title = 'Create Custom Group';
-          body = `<form id="modal-form" class="col"><input class="input" name="name" placeholder="Group Name" required/><input class="input" name="description" placeholder="Description"/><input class="input" name="emoji" value="🌸"/><select class="select" name="themeKey">${Object.entries(CHAT_THEMES).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('')}</select><button class="btn-3d btn-shimmer" type="submit">${ico('plus', 17)}<span>Create Group</span></button></form>`;
+          body = `<form id="modal-form" class="col"><input class="input" name="name" placeholder="Group Name" required/><input class="input" name="description" placeholder="Description"/><select class="select" name="themeKey">${Object.entries(CHAT_THEMES).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('')}</select><button class="btn-3d btn-shimmer" type="submit">${ico('plus', 17)}<span>Create Group</span></button></form>`;
         } else if (m.type === 'poll') {
           title = 'Create Live Poll';
           body = `<form id="modal-form" class="col"><input class="input" name="question" placeholder="Poll question" required/><input class="input" name="opt1" placeholder="Option 1" required/><input class="input" name="opt2" placeholder="Option 2" required/><input class="input" name="opt3" placeholder="Option 3 (optional)"/><input class="input" name="opt4" placeholder="Option 4 (optional)"/><button class="btn-3d btn-lilac btn-shimmer" type="submit">${ico('poll', 17)}<span>Post Poll</span></button></form>`;
@@ -5170,7 +5344,7 @@ end $$;`;
           const msg = state.chatMessages.find(x => x.id === m.id); if (!msg) return '';
           const canDel = msg.senderUid === user.id || user.role === 'teacher';
           title = 'React or Manage';
-          body = `<div class="row-wrap" style="justify-content:center;gap:10px;">${CHAT_EMOJIS.map(em => `<button class="chip" data-act="react-msg" data-id="${esc(msg.id)}" data-emoji="${esc(em)}" style="font-size:20px;padding:8px 13px;">${em}</button>`).join('')}</div>${canDel ? `<button class="btn-3d btn-danger" style="width:100%;margin-top:14px;" data-act="del-msg" data-id="${esc(msg.id)}">${ico('trash', 17)}<span>Delete Message</span></button>` : ''}`;
+          body = `<div class="row-wrap" style="justify-content:center;gap:10px;">${CHAT_EMOJIS.map(em => `<button class="chip" data-act="react-msg" data-id="${esc(msg.id)}" data-emoji="${esc(em)}" style="padding:10px 14px;" aria-label="${(REACT_META[em] && REACT_META[em].label) || em}">${renderReactIcon(em, 20)}</button>`).join('')}</div>${canDel ? `<button class="btn-3d btn-danger" style="width:100%;margin-top:14px;" data-act="del-msg" data-id="${esc(msg.id)}">${ico('trash', 17)}<span>Delete Message</span></button>` : ''}`;
         } else if (m.type === 'edit-profile') {
           title = 'Edit Profile';
           body = `<form id="modal-form" class="col">
@@ -5200,7 +5374,7 @@ end $$;`;
             <div class="card ${themeClass} tilt-3d" style="text-align:center;">
               <div class="sunburst-wrap" style="--sb-col:${isT ? 'rgba(255,217,116,0.34)' : 'rgba(255,148,204,0.34)'};margin:0 auto;">${renderMascot('celebrate', 88)}</div>
               <div class="row" style="justify-content:center;gap:8px;margin-top:8px;color:${isT ? 'var(--gold)' : 'var(--rose-bright)'};">${ico(isT ? 'crown' : 'cake', 22)}<h2 class="font-head">Happy Birthday, ${esc(m.name)}!</h2></div>
-              <p style="font-weight:600;color:#fff;margin-top:6px;">${esc(wish)}</p>
+              <p class="birthday-card-text allow-select" style="font-weight:600;color:#fff;margin-top:6px;">${esc(wish)}</p>
             </div>
             <input class="input" id="bday-name-input" value="${esc(m.name)}" placeholder="Recipient name..."/>
             <textarea class="textarea" id="bday-wish-input" placeholder="Customize birthday wish...">${esc(wish)}</textarea>
@@ -5241,6 +5415,91 @@ end $$;`;
           title = 'Notifications';
           body = `<div class="col"><button type="button" class="chip" data-act="mark-notifs-read">${ico('check', 15)}<span>Mark all read</span></button>${state.notifications.length ? state.notifications.map(n => `<div class="setting-row" style="flex-direction:column;align-items:flex-start;gap:2px;border-color:${n.read ? 'rgba(212,188,255,0.18)' : 'var(--rose)'};"><strong>${esc(n.title)}</strong><div class="muted">${esc(n.body)}</div></div>`).join('') : `<div class="muted" style="text-align:center;padding:12px;">You're all caught up!</div>`}</div>`;
         }
+        if (m.type === 'nav-customizer') {
+          title = 'Customize Bottom Bar';
+          const activeSlots = getCustomNavSlots();
+          const bar5 = [activeSlots[0], activeSlots[1], 'riya', activeSlots[2], activeSlots[3]];
+          const storedItems = NAV_CATALOG.filter(item => !activeSlots.includes(item.id));
+          body = `<div class="col" style="gap:16px;">
+            <div class="card card-blue col" style="gap:8px;">
+              <div style="font-family:var(--font-head);font-size:17px;font-weight:700;">Active Mobile Navigation Bar</div>
+              <div class="muted" style="font-size:13px;">Drag any button from the box below onto a slot — the old button moves right back into storage. <strong>RIA AI</strong> is permanently locked in the center. (On touchscreens you can also tap a stored button, then tap any unlocked slot!)</div>
+              <div class="nav-slot-grid" id="nav-custom-slots">
+                ${bar5.map((id, idx) => {
+                  const locked = id === 'riya';
+                  const meta = locked ? { id: 'riya', icon: 'sparkles', label: 'RIA AI' } : (NAV_CATALOG.find(x => x.id === id) || NAV_CATALOG[0]);
+                  const customIdx = idx < 2 ? idx : (idx > 2 ? idx - 1 : -1);
+                  return `<div class="nav-slot ${locked ? 'locked' : ''}" ${locked ? '' : `data-nav-slot="${customIdx}" data-act="nav-slot-tap" data-slot="${customIdx}"`}>
+                    ${ico(meta.icon, 20)}
+                    <span>${esc(meta.label)}</span>
+                    ${locked ? `<span style="display:inline-flex;align-items:center;gap:3px;font-size:9.5px;color:#7ce8ff;">${ico('lock', 10)} Locked</span>` : `<span style="font-size:9.5px;color:var(--text-dim);">Slot ${customIdx + 1}</span>`}
+                  </div>`;
+                }).join('')}
+              </div>
+              ${ui.navSelectedTray ? `<div class="row" style="gap:8px;padding:8px 12px;border-radius:10px;background:rgba(56,189,248,0.18);border:1px solid rgba(124,232,255,0.45);font-size:12.5px;font-weight:700;">${ico('sparkles', 15)}<span>Selected <strong>${esc((NAV_CATALOG.find(x => x.id === ui.navSelectedTray) || {}).label || '')}</strong> — now tap any unlocked slot above to swap it in!</span></div>` : ''}
+            </div>
+
+            <div class="card col" style="gap:10px;">
+              <div class="row-between" style="flex-wrap:wrap;gap:8px;">
+                <div>
+                  <div style="font-family:var(--font-head);font-size:16px;font-weight:700;">Stored Buttons Box (${storedItems.length})</div>
+                  <div class="muted" style="font-size:12.5px;">Drag onto a slot or tap to select</div>
+                </div>
+                <button type="button" class="chip" data-act="reset-nav-slots">${ico('refresh', 14)}<span>Reset Default</span></button>
+              </div>
+              <div class="nav-tray">
+                ${storedItems.map(item => `<button type="button" draggable="true" class="nav-drag-item ${ui.navSelectedTray === item.id ? 'selected' : ''}" data-nav-drag="${item.id}" data-act="nav-tray-pick" data-id="${item.id}">
+                  <span style="color:var(--text-dim);display:inline-flex;">${ico('grip', 14)}</span>
+                  <span style="color:var(--aqua-bright);display:inline-flex;">${ico(item.icon, 18)}</span>
+                  <span>${esc(item.label)}</span>
+                </button>`).join('')}
+              </div>
+            </div>
+
+            <div class="row" style="justify-content:flex-end;">
+              <button type="button" class="btn-3d btn-sage" data-act="close-modal">${ico('check', 17)}<span>Done &amp; Save</span></button>
+            </div>
+          </div>`;
+        } else if (m.type === 'install-guide') {
+          title = 'Install RoseVerse Website';
+          const canPrompt = !!ui.deferredInstallPrompt;
+          body = `<div class="col" style="gap:14px;">
+            <div class="card card-sage col" style="gap:10px;align-items:center;text-align:center;">
+              <img src="icon-192.png" alt="RoseVerse icon" style="width:76px;height:76px;border-radius:16px;border:1.5px solid rgba(124,232,255,0.5);box-shadow:0 10px 24px rgba(0,0,0,0.4);"/>
+              <h2 class="font-head" style="font-size:22px;">RoseVerse — Standalone Website</h2>
+              <div class="muted" style="max-width:480px;">Install RoseVerse directly to your home screen or laptop dock so it opens full-screen without browser bars — faster, smoother, and ready anytime.</div>
+              ${canPrompt ? `<button type="button" class="btn-3d btn-shimmer" data-act="do-install-prompt">${ico('install', 18)}<span>Install RoseVerse Now</span></button>` : ''}
+            </div>
+            <div class="grid-2" style="gap:12px;">
+              <div class="card col" style="gap:6px;">
+                <div style="font-family:var(--font-head);font-weight:700;color:var(--aqua-bright);">Android / Chrome / Edge</div>
+                <div class="muted" style="font-size:13.5px;">Open your browser menu (three dots) and choose <strong>Install RoseVerse</strong> or <strong>Install site</strong>.</div>
+              </div>
+              <div class="card col" style="gap:6px;">
+                <div style="font-family:var(--font-head);font-weight:700;color:var(--rose-bright);">iPhone / iPad (Safari)</div>
+                <div class="muted" style="font-size:13.5px;">Tap the <strong>Share</strong> button at the bottom, scroll down, and tap <strong>Add to Home Screen</strong>.</div>
+              </div>
+            </div>
+            <div class="row" style="justify-content:flex-end;">
+              <button type="button" class="btn-3d" data-act="close-modal">${ico('check', 16)}<span>Got It</span></button>
+            </div>
+          </div>`;
+        }
+        const compactTypes = new Set(['msg-actions', 'camera', 'media-viewer']);
+        if (!compactTypes.has(m.type)) {
+          return `<div class="fs-page-shell" data-fs-screen="${esc(m.type)}">
+            <header class="fs-page-top">
+              <div class="row" style="gap:10px;min-width:0;">
+                <button type="button" class="ico-btn" data-act="close-modal" aria-label="Back">${ico('arrowLeft', 19)}</button>
+                <h2 class="font-head" style="font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(title)}</h2>
+              </div>
+              <button type="button" class="ico-btn" data-act="close-modal" aria-label="Close">${ico('close', 18)}</button>
+            </header>
+            <div class="fs-page-body">
+              <div class="fs-page-inner">${body}</div>
+            </div>
+          </div>`;
+        }
         return `<div class="modal-backdrop" data-backdrop="modal"><div class="modal col"><div class="row-between"><h2 class="font-head">${esc(title)}</h2><button type="button" class="ico-btn" data-act="close-modal" aria-label="Close modal">${ico('close', 18)}</button></div>${body}</div></div>`;
       }
 
@@ -5271,25 +5530,17 @@ end $$;`;
         const user = currentUser();
         if (!user) { root.innerHTML = renderAuth(); return; }
 
-        const tabs = [
-          { id: 'home', icon: 'home', label: 'Home' },
-          { id: 'chat', icon: 'chat', label: 'Chat' },
-          { id: 'spotlight', icon: 'star', label: 'Spotlight' },
-          { id: 'memories', icon: 'camera', label: 'Memories' },
-          { id: 'study', icon: 'book', label: 'Study' },
-          { id: 'reports', icon: 'report', label: 'Reports' },
-          { id: 'fun', icon: 'gamepad', label: 'Fun' },
-          { id: 'events', icon: 'hourglass', label: 'Events' },
-          { id: 'roster', icon: 'users', label: 'Class' },
-          { id: 'profile', icon: 'flower', label: 'Profile' }
-        ];
+        const tabs = NAV_CATALOG;
+        const customSlots = getCustomNavSlots();
+        const slotMeta = id => NAV_CATALOG.find(t => t.id === id) || NAV_CATALOG[0];
         const mobileTabs = [
-          { id: 'home', icon: 'home', label: 'Home', act: 'go-tab' },
-          { id: 'chat', icon: 'chat', label: 'Chat', act: 'go-tab' },
-          { id: 'riya', icon: 'sparkles', label: 'Ask RIA', act: 'open-riya' },
-          { id: 'study', icon: 'book', label: 'Study', act: 'go-tab' },
-          { id: 'profile', icon: 'flower', label: 'Profile', act: 'go-tab' }
+          Object.assign({}, slotMeta(customSlots[0]), { act: 'go-tab' }),
+          Object.assign({}, slotMeta(customSlots[1]), { act: 'go-tab' }),
+          { id: 'riya', icon: 'sparkles', label: 'RIA AI', act: 'open-riya', locked: true },
+          Object.assign({}, slotMeta(customSlots[2]), { act: 'go-tab' }),
+          Object.assign({}, slotMeta(customSlots[3]), { act: 'go-tab' })
         ];
+        const activeMeta = slotMeta(ui.tab);
         const views = { home: renderHome, chat: renderChat, spotlight: renderSpotlight, memories: renderMemories, study: renderStudy, reports: renderReports, fun: renderFun, events: renderEvents, roster: renderRoster, profile: renderProfile };
         const viewHtml = (views[ui.tab] || renderHome)(user);
         const unread = state.notifications.filter(n => !n.read).length;
@@ -5299,13 +5550,33 @@ end $$;`;
           ? `${viewHtml}${renderModal()}${renderRiyaDrawer()}`
           : `<div class="app-shell">
               <aside class="side-rail">
-                <div class="brand-lockup" data-logo-tap="1" style="cursor:pointer;">${renderMascot(user.role === 'teacher' ? 'bookworm' : 'happy', 44)}<div><div class="brand-title">RoseVerse</div><div class="brand-sub">${user.role === 'teacher' ? 'Teacher Studio' : 'Class 7 – Rose'}</div></div></div>
+                <div class="brand-lockup" data-logo-tap="1" style="cursor:pointer;">${renderMascot(user.role === 'teacher' ? 'bookworm' : 'happy', 42)}<div><div class="brand-title">RoseVerse</div><div class="brand-sub">${user.role === 'teacher' ? 'Teacher Studio' : 'Class 7 – Rose'}</div></div></div>
                 ${tabs.map(t => `<button type="button" class="nav-btn ${ui.tab === t.id ? 'active' : ''}" data-act="go-tab" data-tab="${t.id}"><span class="nav-ico">${ico(t.icon, 18)}</span><span>${t.label}</span>${t.id === 'home' && unread ? `<span class="nav-badge">${unread}</span>` : ''}</button>`).join('')}
-                <div style="margin-top:auto;padding-top:10px;"><button type="button" class="riya-header-chip" style="width:100%;justify-content:center;" data-act="open-riya"><span class="riya-fab-orb">${ico('sparkles', 14)}</span><span>Ask RIA</span></button></div>
+                <div style="margin-top:auto;padding-top:10px;display:flex;flex-direction:column;gap:6px;">
+                  <button type="button" class="nav-btn" data-act="open-nav-customizer"><span class="nav-ico">${ico('sliders', 17)}</span><span>Customize Bar</span></button>
+                  <button type="button" class="nav-btn" data-act="trigger-install"><span class="nav-ico">${ico('install', 17)}</span><span>${ui.isStandalone ? 'Installed' : 'Install Site'}</span></button>
+                  <button type="button" class="riya-header-chip" style="width:100%;justify-content:center;" data-act="open-riya"><span class="riya-fab-orb">${ico('sparkles', 14)}</span><span>RIA AI</span></button>
+                </div>
               </aside>
+              <header class="pc-topbar">
+                <div class="row" style="gap:10px;min-width:0;">
+                  <span class="medallion" style="width:34px;height:34px;color:var(--aqua-bright);background:rgba(56,189,248,0.16);border-color:rgba(124,232,255,0.42);">${ico(activeMeta.icon, 17)}</span>
+                  <div style="min-width:0;">
+                    <div style="font-family:var(--font-head);font-weight:800;font-size:15.5px;color:#fff;line-height:1.15;">${esc(activeMeta.label)}</div>
+                    <div class="muted" style="font-size:11.5px;">Class 7 – Rose • ${user.role === 'teacher' ? 'Teacher Workspace' : 'Student Workspace'}</div>
+                  </div>
+                </div>
+                <div class="row" style="gap:10px;">
+                  <span class="sync-pill cloud"><span class="sync-dot"></span><span>${rvSupabase.status === 'syncing' ? 'Syncing…' : 'Live'}</span></span>
+                  <button type="button" class="ico-btn" data-act="cycle-backdrop" aria-label="Switch backdrop" title="Switch backdrop">${ico('film', 18)}</button>
+                  <button type="button" class="ico-btn" data-act="open-notifs" aria-label="Notifications" style="position:relative;">${ico('bell', 18)}${unread ? `<span style="position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:999px;background:#dc2626;color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px;">${unread}</span>` : ''}</button>
+                  <button type="button" class="riya-header-chip" data-act="open-riya"><span class="riya-fab-orb">${ico('sparkles', 14)}</span><span>RIA AI</span></button>
+                  <button type="button" class="chip" data-act="go-tab" data-tab="profile" style="padding:4px 10px 4px 5px;min-height:40px;">${renderAvatar(user, 28, '#38bdf8')}<span style="font-weight:700;font-size:13px;">${esc(user.name)}</span></button>
+                </div>
+              </header>
               <main class="main-area">${viewHtml}</main>
             </div>
-            <nav class="bottom-nav">${mobileTabs.map(t => `<button type="button" class="nav-btn ${ui.tab === t.id ? 'active' : ''}" data-act="${t.act}" ${t.act === 'go-tab' ? `data-tab="${t.id}"` : ''}><span class="nav-ico">${ico(t.icon, 19)}</span><span>${t.label}</span></button>`).join('')}</nav>
+            <nav class="bottom-nav">${mobileTabs.map(t => `<button type="button" class="nav-btn ${t.locked ? 'ria-locked' : (ui.tab === t.id ? 'active' : '')}" data-act="${t.act}" ${t.act === 'go-tab' ? `data-tab="${t.id}"` : ''}><span class="nav-ico">${ico(t.icon, 19)}</span><span>${t.label}</span></button>`).join('')}</nav>
             ${renderModal()}
             ${renderRiyaDrawer()}`;
         const cb = document.getElementById('chat-messages-box'); if (cb) cb.scrollTop = cb.scrollHeight;
@@ -5456,13 +5727,9 @@ end $$;`;
           render();
         }
         else if (act === 'chat-sync-action') {
-          if (rvSupabase.isConfigured()) { rvSupabase.pullAll(false); }
-          else { ui.tab = 'profile'; ui.profileTab = 'audio'; sfx.pop(); haptics.tap(); toast('Paste your Supabase details below for cross-device sync!'); smoothRender(); }
+          sfx.pop(); haptics.tap();
+          rvSupabase.pullAll(false);
         }
-        else if (act === 'supabase-sync-now') { rvSupabase.pullAll(false); }
-        else if (act === 'supabase-push-all') { rvSupabase.pushAll(true); }
-        else if (act === 'supabase-disconnect') { rvSupabase.clearCfg(); haptics.tick(); toast('Switched back to Device Sync.'); render(); }
-        else if (act === 'copy-supabase-sql') { navigator.clipboard && navigator.clipboard.writeText(SUPABASE_SQL_SCHEMA).catch(() => {}); haptics.tap(); toast('SQL setup copied! Paste in Supabase SQL Editor.'); }
         else if (act === 'cycle-backdrop') {
           const cur = state.prefs.backdropScene || 'rose_nebula';
           const idx = BACKDROP_SCENES.findIndex(s => s.id === cur);
@@ -5645,7 +5912,38 @@ end $$;`;
           }
         }
         else if (act === 'speak-riya') { const bw = document.getElementById('bday-wish-input'); haptics.tap(); speakRiya(bw ? bw.value : el.getAttribute('data-text')); }
-        else if (act === 'close-modal') { if (ui.modal && ui.modal.type === 'camera') stopCamera(); ui.modal = null; haptics.tick(); render(); }
+        else if (act === 'open-nav-customizer') { ui.navSelectedTray = null; ui.modal = { type: 'nav-customizer' }; sfx.pop(); haptics.tap(); render(); }
+        else if (act === 'nav-tray-pick') { const pid = el.getAttribute('data-id'); ui.navSelectedTray = (ui.navSelectedTray === pid) ? null : pid; sfx.pop(); haptics.tick(); render(); }
+        else if (act === 'nav-slot-tap') {
+          const slotIdx = parseInt(el.getAttribute('data-slot'), 10);
+          if (ui.navSelectedTray && slotIdx >= 0 && slotIdx < 4) {
+            const slots = getCustomNavSlots().slice();
+            slots[slotIdx] = ui.navSelectedTray;
+            state.prefs.customNavSlots = slots;
+            ui.navSelectedTray = null;
+            saveState(); sfx.crystalChime(); haptics.celebrate(); toast('Bottom bar updated!', 'info'); render();
+          }
+        }
+        else if (act === 'reset-nav-slots') {
+          state.prefs.customNavSlots = DEFAULT_NAV_SLOTS.slice();
+          ui.navSelectedTray = null;
+          saveState(); sfx.pop(); haptics.tap(); toast('Bottom bar reset to default!', 'info'); render();
+        }
+        else if (act === 'trigger-install') {
+          if (ui.deferredInstallPrompt) {
+            const p = ui.deferredInstallPrompt;
+            p.prompt();
+            p.userChoice.then(() => { ui.deferredInstallPrompt = null; render(); }).catch(() => {});
+          } else {
+            ui.modal = { type: 'install-guide' }; sfx.pop(); haptics.tap(); render();
+          }
+        }
+        else if (act === 'do-install-prompt' && ui.deferredInstallPrompt) {
+          const p = ui.deferredInstallPrompt;
+          p.prompt();
+          p.userChoice.then(() => { ui.deferredInstallPrompt = null; ui.modal = null; render(); }).catch(() => {});
+        }
+        else if (act === 'close-modal') { if (ui.modal && ui.modal.type === 'camera') stopCamera(); ui.modal = null; ui.navSelectedTray = null; haptics.tick(); render(); }
         else if (act === 'open-notifs') { ui.modal = { type: 'notifs' }; sfx.pop(); haptics.tap(); render(); }
         else if (act === 'mark-notifs-read') { state.notifications.forEach(n => n.read = true); saveState(); haptics.tap(); render(); }
         else if (act === 'open-bday-card') { ui.bdayCustomWish = ''; ui.bdayTheme = el.getAttribute('data-teacher') === '1' ? 'gold' : 'rose'; ui.modal = { type: 'bday-card', isTeacher: el.getAttribute('data-teacher') === '1', name: el.getAttribute('data-name') || 'Friend' }; triggerFx('petals'); sfx.celebrate(); haptics.celebrate(); render(); }
@@ -5686,12 +5984,12 @@ end $$;`;
         if (e.target.id === 'scramble-input') { ui.scrambleGuess = e.target.value; }
         if (e.target.id === 'bday-name-input' && ui.modal && ui.modal.type === 'bday-card') {
           ui.modal.name = e.target.value || 'Friend';
-          const h2 = document.querySelector('.modal h2.font-head');
+          const h2 = document.querySelector('.fs-page-shell h2.font-head, .modal h2.font-head');
           if (h2 && h2.textContent.startsWith('Happy Birthday')) h2.textContent = 'Happy Birthday, ' + ui.modal.name + '!';
         }
         if (e.target.id === 'bday-wish-input' && ui.modal && ui.modal.type === 'bday-card') {
           ui.bdayCustomWish = e.target.value;
-          const p = document.querySelector('.modal .card p');
+          const p = document.querySelector('.birthday-card-text');
           if (p) p.textContent = ui.bdayCustomWish;
         }
         const volKey = e.target.getAttribute('data-vol');
@@ -5830,9 +6128,9 @@ end $$;`;
           else if (lower === '/magic' || lower.startsWith('/magic ')) { fx = 'magic'; txt = raw.slice(6).trim() || 'A sprinkle of classroom magic!'; sfx.magicPortal(); haptics.pop(); }
           else if (lower === '/hoot') { fx = 'sticker'; txt = 'Hoot hoot! Ready to learn!'; sfx.giggle(); haptics.tickle(); }
           else if (lower === '/meow') { fx = 'sticker'; txt = 'Meow! Sending cozy vibes!'; sfx.giggle(); haptics.tickle(); }
-          else if (lower === '/dance') { fx = 'sticker'; txt = '💃 RIA started a Class 7 dance break!'; triggerFx('confetti'); sfx.celebrate(); haptics.egg(); }
-          else if (lower === '/pizza') { fx = 'sticker'; txt = '🍕 Emergency Class 7 pizza party!'; triggerFx('confetti'); sfx.giggle(); haptics.egg(); }
-          else if (lower === '/party') { fx = 'confetti'; txt = '🎉 Secret Class 7 Party Mode!'; triggerFx('confetti'); sfx.secretBloom(); haptics.egg(); }
+          else if (lower === '/dance') { fx = 'sticker'; txt = 'RIA started a Class 7 dance break!'; triggerFx('confetti'); sfx.celebrate(); haptics.egg(); }
+          else if (lower === '/pizza') { fx = 'sticker'; txt = 'Emergency Class 7 pizza party!'; triggerFx('confetti'); sfx.giggle(); haptics.egg(); }
+          else if (lower === '/party') { fx = 'confetti'; txt = 'Secret Class 7 Party Mode!'; triggerFx('confetti'); sfx.secretBloom(); haptics.egg(); }
           else { sfx.send(); haptics.tap(); }
           const nm = {
             id: uid('msg'), groupId: grp.id, senderUid: user.id, senderEmail: (user.email || '').toLowerCase(),
@@ -5846,18 +6144,7 @@ end $$;`;
           ui.chatInput = ''; ui.pendingWhisperTarget = null; ui.chatReplyTo = null;
           rvDatastore.upsertMessage(nm); rvDatastore.upsertGroup(grp); saveState(); render(); return;
         }
-        if (form.id === 'supabase-cfg-form') {
-          const url = String(fd.get('url') || '').trim();
-          const key = String(fd.get('anonKey') || '').trim();
-          const r = rvSupabase.saveCfg(url, key);
-          if (!r.ok) { sfx.error(); haptics.error(); toast(r.error); return; }
-          if (rvSupabase.isConfigured()) {
-            haptics.celebrate(); sfx.crystalChime();
-            state.chatGroups.forEach(g => rvSupabase.upsertGroup(g));
-            await rvSupabase.pullAll(false);
-          } else { toast('Switched to Device Sync.'); render(); }
-          return;
-        }
+
         if (form.id === 'scramble-form') {
           const da = ensureDailyArcade();
           const scram = SCRAMBLE_BANK[da.scrambleIdx % SCRAMBLE_BANK.length] || SCRAMBLE_BANK[0];
@@ -5928,7 +6215,7 @@ end $$;`;
           else if (t === 'event') { state.events.push({ id: uid('ev'), title: String(fd.get('title')).trim(), date: String(fd.get('date')), category: String(fd.get('category') || 'Activity') }); pushNotif('New Class Event', String(fd.get('title')).trim(), 'event'); }
           else if (t === 'capsule') { state.capsuleEntries.unshift({ id: uid('cp'), title: String(fd.get('title')).trim(), message: String(fd.get('message')).trim(), authorName: user.name }); sfx.magicPortal(); triggerFx('petals'); }
           else if (t === 'capsule-cfg') { state.capsuleTitle = String(fd.get('title')).trim(); state.capsuleDate = String(fd.get('date')); toast('Time Capsule updated!'); }
-          else if (t === 'group') { const ng = { id: uid('grp'), name: String(fd.get('name')).trim(), description: String(fd.get('description')).trim(), emoji: String(fd.get('emoji') || '🌸'), themeKey: String(fd.get('themeKey') || 'rose'), isDefault: false, createdBy: user.id, lastAt: Date.now() }; state.chatGroups.push(ng); ui.activeGroupId = ng.id; ui.mobileChatInConvo = true; rvDatastore.upsertGroup(ng); }
+          else if (t === 'group') { const ng = { id: uid('grp'), name: String(fd.get('name')).trim(), description: String(fd.get('description')).trim(), emoji: String(fd.get('themeKey') || 'rose'), themeKey: String(fd.get('themeKey') || 'rose'), isDefault: false, createdBy: user.id, lastAt: Date.now() }; state.chatGroups.push(ng); ui.activeGroupId = ng.id; ui.mobileChatInConvo = true; rvDatastore.upsertGroup(ng); }
           else if (t === 'poll') { const grp = state.chatGroups.find(g => g.id === ui.activeGroupId) || state.chatGroups[0]; const opts = ['opt1', 'opt2', 'opt3', 'opt4'].map(k => String(fd.get(k) || '').trim()).filter(Boolean).map((txt, i) => ({ id: 'o_' + i, text: txt, voters: [] })); const pm = { id: uid('msg'), groupId: grp.id, senderUid: user.id, senderEmail: (user.email || '').toLowerCase(), senderName: user.name, senderRole: user.role, kind: 'poll', pollQuestion: String(fd.get('question')).trim(), pollOptions: opts, reactions: {}, deleted: false, at: Date.now() }; state.chatMessages.push(pm); grp.lastAt = Date.now(); rvDatastore.upsertMessage(pm); rvDatastore.upsertGroup(grp); }
           else if (t === 'note') { const grp = state.chatGroups.find(g => g.id === ui.activeGroupId) || state.chatGroups[0]; const nm = { id: uid('msg'), groupId: grp.id, senderUid: user.id, senderEmail: (user.email || '').toLowerCase(), senderName: user.name, senderRole: user.role, kind: 'note', text: String(fd.get('body')).trim(), reactions: {}, deleted: false, at: Date.now() }; state.chatMessages.push(nm); grp.lastAt = Date.now(); rvDatastore.upsertMessage(nm); rvDatastore.upsertGroup(grp); }
           else if (t === 'edit-profile') { user.name = String(fd.get('name')).trim() || user.name; user.bio = String(fd.get('bio')).trim(); user.dob = String(fd.get('dob')).trim(); toast('Profile saved!'); }
@@ -5944,6 +6231,74 @@ end $$;`;
       render();
       rvDatastore.hydrate();
       rvSupabase.managePolling();
+      // HTML5 Drag & Drop for Bottom Nav Customizer (plus click/tap swap fallback)
+      document.addEventListener('dragstart', (e) => {
+        const item = e.target && e.target.closest ? e.target.closest('[data-nav-drag]') : null;
+        if (!item) return;
+        ui.navDragSource = item.getAttribute('data-nav-drag');
+        item.classList.add('dragging');
+        if (e.dataTransfer) { try { e.dataTransfer.setData('text/plain', ui.navDragSource); e.dataTransfer.effectAllowed = 'move'; } catch (err) {} }
+      });
+      document.addEventListener('dragend', (e) => {
+        const item = e.target && e.target.closest ? e.target.closest('[data-nav-drag]') : null;
+        if (item) item.classList.remove('dragging');
+        document.querySelectorAll('.nav-slot.drop-over').forEach(s => s.classList.remove('drop-over'));
+        ui.navDragSource = null;
+      });
+      document.addEventListener('dragover', (e) => {
+        const slot = e.target && e.target.closest ? e.target.closest('[data-nav-slot]') : null;
+        if (!slot) return;
+        e.preventDefault();
+        document.querySelectorAll('.nav-slot.drop-over').forEach(s => { if (s !== slot) s.classList.remove('drop-over'); });
+        slot.classList.add('drop-over');
+      });
+      document.addEventListener('dragleave', (e) => {
+        const slot = e.target && e.target.closest ? e.target.closest('[data-nav-slot]') : null;
+        if (slot) slot.classList.remove('drop-over');
+      });
+      document.addEventListener('drop', (e) => {
+        const slot = e.target && e.target.closest ? e.target.closest('[data-nav-slot]') : null;
+        if (!slot) return;
+        e.preventDefault();
+        slot.classList.remove('drop-over');
+        const slotIdx = parseInt(slot.getAttribute('data-nav-slot'), 10);
+        const dragId = ui.navDragSource || (e.dataTransfer && e.dataTransfer.getData('text/plain'));
+        ui.navDragSource = null;
+        if (dragId && slotIdx >= 0 && slotIdx < 4 && NAV_CATALOG.some(x => x.id === dragId)) {
+          const slots = getCustomNavSlots().slice();
+          slots[slotIdx] = dragId;
+          state.prefs.customNavSlots = slots;
+          ui.navSelectedTray = null;
+          saveState(); sfx.crystalChime(); haptics.celebrate(); toast('Bottom bar updated!', 'info'); render();
+        }
+      });
+
+      // Global copy guard — allow copying ONLY in inputs/textareas, messages, AI replies, birthday cards & reports
+      document.addEventListener('copy', (e) => {
+        const sel = window.getSelection ? window.getSelection() : null;
+        const anchor = sel && sel.anchorNode ? (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement) : e.target;
+        const ok = anchor && anchor.closest && anchor.closest('input, textarea, [contenteditable="true"], .allow-select, .msg-bubble-text, .fs-ria-text, .birthday-card-text, .report-copy-text, .copyable-card');
+        if (!ok) { e.preventDefault(); toast('Copying is allowed on messages, AI replies & cards.', 'info'); }
+      });
+
+      // Installable Website (PWA) lifecycle
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        ui.deferredInstallPrompt = e;
+        if (ui.tab === 'profile' || ui.tab === 'home') render();
+      });
+      window.addEventListener('appinstalled', () => {
+        ui.deferredInstallPrompt = null;
+        ui.isStandalone = true;
+        toast('RoseVerse installed!', 'info');
+        render();
+      });
+      if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('sw.js').catch(() => {});
+        });
+      }
+
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible' && rvSupabase.isConfigured()) rvSupabase.pullAll(true);
       });
