@@ -90,9 +90,9 @@
       transition-duration: 0.001ms !important;
     }
 
-    #ambient-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    #ambient-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
     #fx-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1500; pointer-events: none; }
-    #app-root { position: relative; z-index: 1; min-height: 100vh; }
+    #app-root { position: relative; min-height: 100vh; }
 
     h1, h2, h3, .font-head { font-family: var(--font-head); margin: 0; letter-spacing: 0.01em; color: var(--text); }
     button, input, textarea, select { font-family: var(--font-ui); color: var(--text); }
@@ -130,9 +130,10 @@
       from { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.97); }
       to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
+
     @keyframes rippleBurst {
-      from { transform: translate(-50%, -50%) scale(0); opacity: 0.45; }
-      to { transform: translate(-50%, -50%) scale(3.1); opacity: 0; }
+      0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.65; }
+      100% { transform: translate(-50%, -50%) scale(3.5); opacity: 0; }
     }
     @keyframes dotBounce {
       0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
@@ -144,7 +145,7 @@
     }
     @keyframes haloBreath {
       0%, 100% { transform: scale(1); opacity: 0.55; }
-      50% { transform: scale(1.14); opacity: 0.92; }
+      50% { transform: scale(1.16); opacity: 0.96; }
     }
     @keyframes sunburstSpin {
       from { transform: rotate(0deg); }
@@ -152,7 +153,7 @@
     }
     @keyframes shimmerSweep {
       0% { transform: translateX(-140%) skewX(-18deg); }
-      40%, 100% { transform: translateX(220%) skewX(-18deg); }
+      45%, 100% { transform: translateX(240%) skewX(-18deg); }
     }
     @keyframes navDotPop {
       0% { transform: scaleX(0); opacity: 0; }
@@ -164,8 +165,8 @@
       100% { transform: scale(1.03) translate3d(0, 0, 0); }
     }
     @keyframes badgeBurst {
-      0% { opacity: 0; transform: scale(0.35) rotate(-14deg); }
-      62% { opacity: 1; transform: scale(1.10) rotate(3deg); }
+      0% { opacity: 0; transform: scale(0.32) rotate(-14deg); }
+      62% { opacity: 1; transform: scale(1.12) rotate(3deg); }
       84% { transform: scale(0.96) rotate(-1deg); }
       100% { opacity: 1; transform: scale(1) rotate(0deg); }
     }
@@ -180,34 +181,68 @@
       0% { background-position: 100% 50%; }
       100% { background-position: 0% 50%; }
     }
+    @keyframes rvBarRise {
+      0% { opacity: 0.25; transform: scaleY(0.12); }
+      72% { opacity: 1; transform: scaleY(1.05); }
+      100% { opacity: 1; transform: scaleY(1); }
+    }
+    @keyframes rvGlowOrbit {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.05); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+    @keyframes rvNavBounce {
+      0% { transform: scale(0.84) translateY(2px); }
+      58% { transform: scale(1.14) translateY(-3px); }
+      100% { transform: scale(1.04) translateY(-1px); }
+    }
+    .rv-float-icon { animation: floatSoft 3.6s ease-in-out infinite; will-change: transform; }
     .rv-ripple {
-      position: fixed; width: 38px; height: 38px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.42), rgba(139, 92, 246, 0.24) 55%, transparent 72%);
-      pointer-events: none; z-index: 1550;
-      animation: rippleBurst 0.52s cubic-bezier(.16, 1, .3, 1) forwards;
+      position: fixed; width: 42px; height: 42px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.45), rgba(167, 139, 250, 0.28) 52%, transparent 72%);
+      border: 1.5px solid rgba(196, 181, 253, 0.42);
+      pointer-events: none; z-index: 1550; will-change: transform, opacity;
+      animation: rippleBurst 0.56s cubic-bezier(.16, 1, .3, 1) forwards;
     }
     @keyframes viewBloom {
-      0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.99); }
+      0% { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.98); }
       100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
+    @keyframes swipeInRight {
+      0% { opacity: 0; transform: translate3d(52px, 0, 0) scale(0.985); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes swipeInLeft {
+      0% { opacity: 0; transform: translate3d(-52px, 0, 0) scale(0.985); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes swipeOutLeft {
+      0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      100% { opacity: 0; transform: translate3d(-44px, 0, 0) scale(0.985); }
+    }
+    @keyframes swipeOutRight {
+      0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      100% { opacity: 0; transform: translate3d(44px, 0, 0) scale(0.985); }
+    }
     @keyframes fsShellIn {
-      0% { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.98); }
+      0% { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.97); }
       100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
     @keyframes roomCrossfade {
-      0% { opacity: 0; transform: translate3d(14px, 0, 0); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+      0% { opacity: 0; transform: translate3d(16px, 0, 0) scale(0.99); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
     @keyframes msgArriveRight {
-      0% { opacity: 0; transform: translate3d(16px, 8px, 0) scale(0.95); }
+      0% { opacity: 0; transform: translate3d(18px, 8px, 0) scale(0.94); }
       100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
     @keyframes msgArriveLeft {
-      0% { opacity: 0; transform: translate3d(-16px, 8px, 0) scale(0.95); }
+      0% { opacity: 0; transform: translate3d(-18px, 8px, 0) scale(0.94); }
       100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
     @keyframes modalSpring {
-      0% { opacity: 0; transform: translate3d(0, 20px, 0) scale(0.93); }
+      0% { opacity: 0; transform: translate3d(0, 24px, 0) scale(0.92); }
+      70% { opacity: 1; transform: translate3d(0, -2px, 0) scale(1.01); }
       100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
     @keyframes backdropFade {
@@ -218,12 +253,16 @@
       0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
       50% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); }
     }
-    ::view-transition-old(root) { animation: 0.18s cubic-bezier(0.4, 0, 0.2, 1) both fadeOutSoft; }
-    ::view-transition-new(root) { animation: 0.28s cubic-bezier(0.22, 1, 0.36, 1) both viewBloom; }
-    @keyframes fadeOutSoft { from { opacity: 1; } to { opacity: 0; } }
+    ::view-transition-old(root) { animation: 0.22s cubic-bezier(0.4, 0, 0.2, 1) both fadeOutSoft; }
+    ::view-transition-new(root) { animation: 0.30s cubic-bezier(0.22, 1, 0.36, 1) both viewBloom; }
+    html.swipe-next::view-transition-old(root) { animation: 0.22s cubic-bezier(0.4, 0, 0.2, 1) both swipeOutLeft; }
+    html.swipe-next::view-transition-new(root) { animation: 0.30s cubic-bezier(0.22, 1, 0.36, 1) both swipeInRight; }
+    html.swipe-prev::view-transition-old(root) { animation: 0.22s cubic-bezier(0.4, 0, 0.2, 1) both swipeOutRight; }
+    html.swipe-prev::view-transition-new(root) { animation: 0.30s cubic-bezier(0.22, 1, 0.36, 1) both swipeInLeft; }
+    @keyframes fadeOutSoft { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(0.985); } }
     @keyframes floatSoft {
       0%, 100% { transform: translateY(0px) rotate(-1deg); }
-      50% { transform: translateY(-6px) rotate(1.2deg); }
+      50% { transform: translateY(-7px) rotate(1.4deg); }
     }
     @keyframes mascotGiggle {
       0% { transform: scale(1) rotate(0deg); }
@@ -240,14 +279,16 @@
     @keyframes leafWaveR { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(9deg); } }
     @keyframes twinkle { 0%,100% { transform: scale(0.86); opacity: 0.58; } 50% { transform: scale(1.18); opacity: 1; } }
 
-    .view-enter { animation: viewBloom 0.36s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .stagger-1 { animation: cardStagger 0.34s var(--spring) 0.03s both; }
-    .stagger-2 { animation: cardStagger 0.36s var(--spring) 0.07s both; }
-    .stagger-3 { animation: cardStagger 0.38s var(--spring) 0.11s both; }
-    .stagger-4 { animation: cardStagger 0.40s var(--spring) 0.15s both; }
-    .stagger-5 { animation: cardStagger 0.42s var(--spring) 0.19s both; }
-    .stagger-6 { animation: cardStagger 0.44s var(--spring) 0.23s both; }
-    .room-swap { animation: roomCrossfade 0.26s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .view-enter { animation: viewBloom 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; will-change: transform, opacity; }
+    .view-enter.swipe-next { animation: swipeInRight 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .view-enter.swipe-prev { animation: swipeInLeft 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .stagger-1 { animation: cardStagger 0.34s var(--spring) 0.03s both; will-change: transform, opacity; }
+    .stagger-2 { animation: cardStagger 0.38s var(--spring) 0.08s both; will-change: transform, opacity; }
+    .stagger-3 { animation: cardStagger 0.42s var(--spring) 0.13s both; will-change: transform, opacity; }
+    .stagger-4 { animation: cardStagger 0.44s var(--spring) 0.18s both; will-change: transform, opacity; }
+    .stagger-5 { animation: cardStagger 0.46s var(--spring) 0.23s both; will-change: transform, opacity; }
+    .stagger-6 { animation: cardStagger 0.48s var(--spring) 0.28s both; will-change: transform, opacity; }
+    .room-swap { animation: roomCrossfade 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .sync-pill {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
@@ -548,27 +589,32 @@
     .bottom-nav .nav-btn .nav-ico { width: 32px; height: 26px; border-radius: 8px; }
     .bottom-nav .nav-btn:hover { transform: none; }
     .bottom-nav .nav-btn.active {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(139, 92, 246, 0.24));
-      border-color: rgba(167, 139, 250, 0.48);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(139, 92, 246, 0.26));
+      border-color: rgba(167, 139, 250, 0.52); color: #ffffff;
+    }
+    .bottom-nav .nav-btn.active .nav-ico {
+      animation: rvNavBounce 0.34s var(--spring) both;
+      background: linear-gradient(135deg, #38bdf8, #8b5cf6); color: #ffffff;
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.38);
     }
     .bottom-nav .nav-btn.active::after {
       content: ''; position: absolute; bottom: 2px; width: 18px; height: 3px; border-radius: 999px;
       background: linear-gradient(90deg, #38bdf8, #c084fc);
       animation: navDotPop 0.24s var(--spring) both;
     }
-    .bottom-nav .nav-btn.ria-locked {
+    .bottom-nav .nav-btn.ria-center-btn {
+      position: relative; overflow: hidden;
       background: linear-gradient(135deg, #0ea5e9, #7c3aed);
       border-color: rgba(255, 255, 255, 0.35); color: #ffffff;
-      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.40);
+      box-shadow: 0 8px 22px rgba(124, 58, 237, 0.44);
     }
-    .bottom-nav .nav-btn.ria-locked .nav-ico {
+    .bottom-nav .nav-btn.ria-center-btn::after {
+      content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+      animation: shimmerSweep 4.4s ease-in-out infinite; pointer-events: none;
+    }
+    .bottom-nav .nav-btn.ria-center-btn .nav-ico {
       background: rgba(255, 255, 255, 0.22); color: #ffffff;
-    }
-    .bottom-nav .nav-btn.profile-locked {
-      border-color: rgba(167, 139, 250, 0.28);
-    }
-    .nav-lock-badge {
-      position: absolute; top: 4px; right: 6px; opacity: 0.78; display: inline-flex; pointer-events: none;
     }
     @media (max-width: 1023px) {
       .side-rail { display: none; }
@@ -931,14 +977,21 @@
     /* ---- Fullscreen Ask RIA Vision Workspace (Dark Mode) ---- */
     .fs-ria-shell {
       position: fixed; inset: 0; z-index: 1250;
-      display: grid; grid-template-columns: 272px minmax(0, 1fr);
+      width: 100%; height: 100vh; height: 100dvh; max-height: 100dvh; overflow: hidden;
+      display: grid; grid-template-columns: 272px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
       background: linear-gradient(155deg, rgba(10, 9, 26, 0.98), rgba(14, 18, 44, 0.99));
       backdrop-filter: blur(22px);
       animation: fadeSlideUp 0.24s var(--smooth) both;
     }
+    .fs-ria-main {
+      display: flex; flex-direction: column; min-width: 0; min-height: 0; height: 100%; overflow: hidden;
+    }
+    .fs-ria-rail-backdrop {
+      display: none;
+    }
     .fs-ria-rail {
-      display: flex; flex-direction: column; padding: max(14px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom));
-      gap: 10px; background: rgba(15, 13, 36, 0.92);
+      display: flex; flex-direction: column; min-height: 0; padding: max(14px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom));
+      gap: 10px; background: rgba(15, 13, 36, 0.95);
       border-right: 1px solid rgba(167, 139, 250, 0.22); overflow-y: auto;
     }
     .fs-ria-thread {
@@ -982,6 +1035,10 @@
       .fs-chat-shell:not(.in-convo) .fs-chat-main { display: none; }
       .fs-ria-shell { grid-template-columns: 1fr; }
       .fs-ria-rail { display: none; }
+      .fs-ria-shell.show-rail .fs-ria-rail-backdrop {
+        display: block; position: fixed; inset: 0; z-index: 4;
+        background: rgba(4, 3, 14, 0.62); backdrop-filter: blur(4px);
+      }
       .fs-ria-shell.show-rail .fs-ria-rail { display: flex; position: fixed; inset: 0 auto 0 0; width: min(290px, 84vw); z-index: 5; box-shadow: 18px 0 42px rgba(2, 2, 14, 0.72); }
     }
 
@@ -1068,7 +1125,15 @@
     .quiz-opt.correct { background: rgba(16, 185, 129, 0.24); border-color: var(--sage); color: #a7f3d0; }
     .quiz-opt.wrong { background: rgba(220, 38, 38, 0.24); border-color: var(--danger); color: #fecaca; }
     .quiz-progress { height: 10px; border-radius: 999px; background: rgba(167, 139, 250, 0.20); overflow: hidden; }
-    .quiz-progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #34d399, #a78bfa); transition: width 0.32s var(--smooth); }
+    .quiz-progress-fill {
+      position: relative; overflow: hidden; height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #34d399, #a78bfa); transition: width 0.36s var(--smooth);
+    }
+    .quiz-progress-fill::after {
+      content: ''; position: absolute; inset: 0 auto 0 0; width: 42%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+      animation: shimmerSweep 2.6s ease-in-out infinite;
+    }
 
     /* ---- Report Card preview ---- */
     .report-sheet {
@@ -1078,7 +1143,7 @@
       box-shadow: 0 14px 32px rgba(3, 2, 18, 0.48);
     }
 
-    /* ---- Header Ask RIA Pill & Section Guide Strip ---- */
+    /* ---- Sidebar Ask RIA Button ---- */
     .riya-header-chip {
       position: relative; overflow: hidden;
       display: inline-flex; align-items: center; gap: 8px;
@@ -1087,49 +1152,57 @@
       color: #fff; font-family: var(--font-ui); font-weight: 800; font-size: 13.5px;
       border: 1px solid rgba(255, 255, 255, 0.32);
       box-shadow: 0 8px 20px rgba(14, 165, 233, 0.32);
-      transition: transform 0.18s var(--spring);
+      transition: transform 0.18s var(--spring), filter 0.16s ease;
     }
-    .riya-header-chip:hover { transform: translateY(-1px); }
+    .riya-header-chip::after {
+      content: ''; position: absolute; inset: 0 auto 0 0; width: 42%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+      animation: shimmerSweep 4s ease-in-out infinite; pointer-events: none;
+    }
+    .riya-header-chip:hover { transform: translateY(-2px); filter: brightness(1.06); }
     .riya-fab-orb {
       width: 28px; height: 28px; border-radius: 50%;
       display: inline-flex; align-items: center; justify-content: center;
       background: rgba(255, 255, 255, 0.94); color: #4f46e5;
     }
-    .ria-guide-strip {
-      position: relative; display: flex; align-items: center; gap: 12px;
-      padding: 12px 15px; border-radius: var(--radius); margin-bottom: 16px;
-      background: rgba(24, 21, 56, 0.78);
-      border: 1px solid rgba(167, 139, 250, 0.28);
-      backdrop-filter: blur(14px);
-      box-shadow: 0 10px 24px rgba(3, 2, 18, 0.42);
-    }
-    .ria-guide-name { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-ui); font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--lilac-deep); }
-    .ria-guide-text { font-family: var(--font-cute); font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.38; margin-top: 2px; }
-    @media (max-width: 600px) { .ria-guide-strip { flex-wrap: wrap; padding: 10px 12px; } .ria-guide-actions { width: 100%; justify-content: flex-end; } }
 
-    /* ---- Portal Transition Stage ---- */
-    #portal-cutscene-hud {
-      position: fixed; inset: 0; z-index: 1450; pointer-events: none;
-      display: flex; align-items: center; justify-content: center;
-      opacity: 0; transition: opacity 0.20s ease;
+    /* ---- Bottom Nav Bar Customizer (Drag & Drop + Tool Box) ---- */
+    .nav-cust-bar {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;
+      padding: 12px; border-radius: 18px;
+      background: rgba(16, 14, 42, 0.92);
+      border: 1.5px solid rgba(167, 139, 250, 0.34);
+      box-shadow: 0 14px 32px rgba(2, 2, 14, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.10);
     }
-    #portal-cutscene-hud.active { opacity: 1; }
-    .portal-ring-3d {
-      width: min(320px, 76vw); height: min(320px, 76vw); border-radius: 50%;
-      border: 2.5px solid rgba(56, 189, 248, 0.65);
-      box-shadow: 0 0 54px rgba(139, 92, 246, 0.45), inset 0 0 42px rgba(56, 189, 248, 0.30);
-      display: flex; align-items: center; justify-content: center;
-      transform: scale(0.45); transition: transform 0.45s cubic-bezier(.16, 1, .3, 1);
-      background: radial-gradient(circle, rgba(24, 21, 56, 0.78), transparent 68%);
-      backdrop-filter: blur(8px);
+    .nav-cust-slot {
+      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+      min-height: 76px; padding: 8px 4px; border-radius: 14px; text-align: center;
+      background: rgba(28, 24, 64, 0.84); border: 1.5px dashed rgba(167, 139, 250, 0.42);
+      color: var(--text); font-family: var(--font-ui); font-size: 11px; font-weight: 800; cursor: grab;
+      transition: transform 0.18s var(--spring), border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
     }
-    #portal-cutscene-hud.active .portal-ring-3d { transform: scale(1.18); }
-    .portal-label {
-      font-family: var(--font-head); font-size: 20px; font-weight: 700; color: #ffffff;
-      padding: 8px 18px; border-radius: 999px;
-      background: rgba(24, 21, 56, 0.94); border: 1.5px solid rgba(167, 139, 250, 0.45);
-      box-shadow: 0 10px 26px rgba(3, 2, 18, 0.55);
+    .nav-cust-slot:hover { transform: translateY(-2px); border-color: var(--aqua); }
+    .nav-cust-slot.drag-over { border-style: solid; border-color: #38bdf8; background: rgba(14, 165, 233, 0.24); transform: scale(1.04); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.24); }
+    .nav-cust-slot.picked { border-style: solid; border-color: #fbbf24; background: rgba(245, 158, 11, 0.20); box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.24); }
+    .nav-cust-slot.fixed {
+      cursor: default; border-style: solid; border-color: rgba(186, 230, 253, 0.55);
+      background: linear-gradient(135deg, #0ea5e9, #7c3aed); color: #ffffff;
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.40);
     }
+    .nav-cust-box {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px;
+      padding: 14px; border-radius: 16px;
+      background: rgba(14, 12, 34, 0.80); border: 1.5px solid rgba(167, 139, 250, 0.24);
+    }
+    .nav-cust-chip {
+      display: flex; align-items: center; gap: 9px; min-height: 48px; padding: 8px 12px; border-radius: 13px;
+      background: rgba(28, 24, 62, 0.88); border: 1.2px solid rgba(167, 139, 250, 0.30);
+      color: var(--text); font-family: var(--font-ui); font-size: 12.5px; font-weight: 800; text-align: left; cursor: grab;
+      transition: transform 0.18s var(--spring), border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .nav-cust-chip:hover { border-color: var(--aqua); transform: translateY(-2px); }
+    .nav-cust-chip.picked { border-color: #fbbf24; background: rgba(245, 158, 11, 0.22); box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.24); }
+    .nav-cust-chip.drag-over { border-color: #38bdf8; background: rgba(14, 165, 233, 0.22); }
     #cutscene-3d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 
     .avatar { border-radius: 50%; object-fit: cover; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-head); font-weight: 700; background: linear-gradient(135deg, #38bdf8, #8b5cf6); color: #ffffff; flex-shrink: 0; box-shadow: 0 4px 14px rgba(79, 70, 229, 0.32); }
@@ -1256,47 +1329,62 @@
 
     /* ---- UI Image Inspired Dark-Glass Components ---- */
     .rv-classroom-banner {
+      position: relative; overflow: hidden;
       display: flex; align-items: center; justify-content: space-between; gap: 14px;
       width: 100%; text-align: left; padding: 14px 16px; border-radius: 16px;
-      background: linear-gradient(135deg, rgba(109, 40, 217, 0.72), rgba(79, 70, 229, 0.58));
-      border: 1px solid rgba(196, 181, 253, 0.42); color: #ffffff;
-      box-shadow: 0 14px 30px rgba(76, 29, 149, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-      transition: transform 0.18s var(--spring), filter 0.18s ease;
+      background: linear-gradient(135deg, rgba(109, 40, 217, 0.76), rgba(79, 70, 229, 0.62));
+      border: 1px solid rgba(196, 181, 253, 0.46); color: #ffffff;
+      box-shadow: 0 14px 30px rgba(76, 29, 149, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.20s var(--spring), filter 0.18s ease, box-shadow 0.20s ease;
     }
-    .rv-classroom-banner:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .rv-classroom-banner::after {
+      content: ''; position: absolute; inset: 0 auto 0 0; width: 38%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.16), transparent);
+      animation: shimmerSweep 5.5s ease-in-out infinite; pointer-events: none;
+    }
+    .rv-classroom-banner:hover { transform: translate3d(0, -3px, 0); filter: brightness(1.07); box-shadow: 0 18px 36px rgba(91, 33, 182, 0.52); }
+    .rv-classroom-banner:active { transform: scale(0.985); }
     .rv-memory-hero {
+      position: relative; overflow: hidden;
       display: flex; align-items: center; justify-content: space-between; gap: 14px;
       width: 100%; text-align: left; padding: 16px; border-radius: 16px;
-      background: linear-gradient(135deg, rgba(40, 32, 92, 0.84), rgba(22, 46, 86, 0.84));
-      border: 1px solid rgba(167, 139, 250, 0.34); color: #ffffff;
+      background: linear-gradient(135deg, rgba(40, 32, 92, 0.86), rgba(22, 46, 86, 0.86));
+      border: 1px solid rgba(167, 139, 250, 0.36); color: #ffffff;
       box-shadow: 0 14px 32px rgba(3, 2, 18, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      transition: transform 0.18s var(--spring), border-color 0.18s ease;
+      transition: transform 0.20s var(--spring), border-color 0.18s ease, box-shadow 0.20s ease;
     }
-    .rv-memory-hero:hover { transform: translateY(-2px); border-color: var(--aqua); }
+    .rv-memory-hero:hover { transform: translate3d(0, -3px, 0); border-color: var(--aqua); box-shadow: 0 18px 36px rgba(14, 165, 233, 0.24); }
+    .rv-memory-hero:active { transform: scale(0.985); }
     .rv-polaroid-stack { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .rv-polaroid-mini {
-      width: 48px; height: 48px; border-radius: 8px; padding: 3px; background: rgba(255, 255, 255, 0.92);
+      width: 48px; height: 48px; border-radius: 8px; padding: 3px; background: rgba(255, 255, 255, 0.94);
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.42); overflow: hidden; display: flex; align-items: center; justify-content: center;
+      transition: transform 0.28s var(--spring);
     }
     .rv-polaroid-mini img { width: 100%; height: 100%; object-fit: cover; border-radius: 5px; display: block; }
     .rv-polaroid-mini:first-child { transform: rotate(-6deg); }
     .rv-polaroid-mini:last-child { transform: rotate(6deg); }
+    .rv-memory-hero:hover .rv-polaroid-mini:first-child { transform: rotate(-11deg) translate3d(-3px, -2px, 0); }
+    .rv-memory-hero:hover .rv-polaroid-mini:last-child { transform: rotate(11deg) translate3d(3px, -2px, 0); }
 
     .rv-quick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .rv-quick-tile {
+      position: relative; overflow: hidden;
       display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
       gap: 9px; padding: 16px 12px; border-radius: 16px;
-      background: linear-gradient(155deg, rgba(32, 27, 72, 0.82), rgba(19, 17, 46, 0.88));
+      background: linear-gradient(155deg, rgba(32, 27, 72, 0.84), rgba(19, 17, 46, 0.90));
       border: 1px solid rgba(167, 139, 250, 0.28); color: var(--text);
       box-shadow: 0 12px 26px rgba(3, 2, 18, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      transition: transform 0.18s var(--spring), border-color 0.18s ease;
+      transition: transform 0.20s var(--spring), border-color 0.18s ease, box-shadow 0.20s ease;
     }
-    .rv-quick-tile:hover { transform: translateY(-2px); border-color: var(--aqua); }
+    .rv-quick-tile:hover { transform: translate3d(0, -3px, 0); border-color: var(--aqua); box-shadow: 0 16px 32px rgba(56, 189, 248, 0.22); }
+    .rv-quick-tile:hover .medallion { transform: scale(1.12) rotate(-4deg); }
+    .rv-quick-tile:active { transform: scale(0.975); }
 
     .rv-level-stage {
       text-align: center; padding: 24px 18px; border-radius: 18px;
-      background: radial-gradient(circle at 50% 25%, rgba(245, 158, 11, 0.20), rgba(28, 22, 62, 0.88) 70%);
-      border: 1.4px solid rgba(251, 191, 36, 0.38);
+      background: radial-gradient(circle at 50% 25%, rgba(245, 158, 11, 0.22), rgba(28, 22, 62, 0.88) 70%);
+      border: 1.4px solid rgba(251, 191, 36, 0.42);
       box-shadow: 0 16px 36px rgba(3, 2, 18, 0.52);
     }
     .rv-badge-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -1305,13 +1393,21 @@
       display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;
       padding: 14px 10px; border-radius: 15px;
       background: rgba(24, 21, 56, 0.84); border: 1px solid rgba(167, 139, 250, 0.24);
+      transition: transform 0.20s var(--spring), border-color 0.18s ease;
     }
+    .rv-badge-slot:hover { transform: translate3d(0, -2px, 0); }
     .rv-badge-slot.earned { border-color: rgba(251, 191, 36, 0.52); background: linear-gradient(155deg, rgba(64, 42, 18, 0.68), rgba(26, 22, 60, 0.88)); }
     .rv-badge-slot.locked { opacity: 0.72; }
 
     .rv-overview-bars { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; height: 96px; padding: 12px 10px 6px; border-radius: 14px; background: rgba(14, 12, 36, 0.72); border: 1px solid rgba(167, 139, 250, 0.18); }
     .rv-overview-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; height: 100%; justify-content: flex-end; }
-    .rv-overview-bar { width: 100%; max-width: 28px; min-height: 10px; border-radius: 7px 7px 4px 4px; background: linear-gradient(180deg, #38bdf8, #8b5cf6); box-shadow: 0 4px 12px rgba(139, 92, 246, 0.35); transition: height 0.4s var(--spring); }
+    .rv-overview-bar { width: 100%; max-width: 28px; min-height: 10px; border-radius: 7px 7px 4px 4px; background: linear-gradient(180deg, #38bdf8, #8b5cf6); box-shadow: 0 4px 12px rgba(139, 92, 246, 0.35); transform-origin: bottom center; animation: rvBarRise 0.55s var(--spring) both; }
+    .rv-overview-col:nth-child(2) .rv-overview-bar { animation-delay: 0.05s; }
+    .rv-overview-col:nth-child(3) .rv-overview-bar { animation-delay: 0.10s; }
+    .rv-overview-col:nth-child(4) .rv-overview-bar { animation-delay: 0.15s; }
+    .rv-overview-col:nth-child(5) .rv-overview-bar { animation-delay: 0.20s; }
+    .rv-overview-col:nth-child(6) .rv-overview-bar { animation-delay: 0.25s; }
+    .rv-overview-col:nth-child(7) .rv-overview-bar { animation-delay: 0.30s; }
     .rv-overview-lbl { font-size: 10px; font-weight: 800; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.03em; }
 
     .rv-yearbook-cover {
@@ -1360,9 +1456,9 @@
 <body>
   <canvas id="ambient-canvas"></canvas>
   <canvas id="fx-canvas"></canvas>
-  <div id="portal-cutscene-hud"><div class="portal-ring-3d"><span class="portal-label" id="portal-cutscene-label">RoseVerse</span></div></div>
   <div id="toast" role="status" aria-live="polite"></div>
   <div id="app-root"></div>
+  <div id="riya-overlay-root"></div>
 
   <script>
     (function () {
@@ -1681,7 +1777,8 @@
             soundEnabled: true, uiSounds: true, notifSounds: true, celebSounds: true,
             challengeSounds: true, achievementSounds: true, bdaySounds: true,
             uiVolume: 0.78, notifVolume: 0.78, celebVolume: 0.88, reducedMotion: false,
-            hapticsEnabled: true, backdropScene: 'aurora_lagoon', chatWallpaper: 'plum'
+            hapticsEnabled: true, backdropScene: 'aurora_lagoon', chatWallpaper: 'plum',
+            bottomNavTabs: ['home', 'chat', 'explore', 'profile']
           },
           eggsFound: [],
           dailyArcade: {
@@ -1846,12 +1943,21 @@
         return { merged: Array.from(byId.values()), changed };
       }
 
-      function smoothRender() {
+      function smoothRender(dir) {
+        const swipeDir = dir === 'next' || dir === 'prev' ? dir : (ui.swipeDir || '');
+        const htmlEl = document.documentElement;
+        if (swipeDir) htmlEl.classList.add('swipe-' + swipeDir);
         const canVT = typeof document !== 'undefined' && typeof document.startViewTransition === 'function' && !(state.prefs && state.prefs.reducedMotion);
         if (canVT) {
-          try { document.startViewTransition(() => render()); return; } catch (e) {}
+          try {
+            const vt = document.startViewTransition(() => render());
+            if (vt && vt.finished) vt.finished.finally(() => { htmlEl.classList.remove('swipe-next', 'swipe-prev'); ui.swipeDir = ''; });
+            return;
+          } catch (e) {}
         }
         render();
+        htmlEl.classList.remove('swipe-next', 'swipe-prev');
+        ui.swipeDir = '';
       }
 
       const rvDatastore = {
@@ -2675,12 +2781,20 @@
         riyaAttachOpen: false,
         riyaPendingAttachment: null,
         riyaThinking: false,
+        riyaThinkingThreadId: '',
         riyaInput: '',
+        riyaSpeakingMsgId: '',
+        riyaTempMedia: {},
+        riyaLastRiddle: null,
+        riyaLastQuiz: null,
+        riyaLastTopic: '',
         portalBoost: 0,
         bdayTheme: 'lilac',
         bdayCustomWish: '',
-        riaTipIdx: 0,
-        cutsceneBubbleIdx: 0
+        cutsceneBubbleIdx: 0,
+        swipeDir: '',
+        navCustSelected: null,
+        navCustDrag: null
       };
 
       function ensureDailyArcade() {
@@ -2777,7 +2891,9 @@
           });
           delete merged.spotlights;
           delete merged.memorySubmissions;
-          if (merged.prefs && 'customNavSlots' in merged.prefs) delete merged.prefs.customNavSlots;
+          if (!Array.isArray(merged.prefs.bottomNavTabs) || merged.prefs.bottomNavTabs.length !== 4) {
+            merged.prefs.bottomNavTabs = ['home', 'chat', 'explore', 'profile'];
+          }
           if (Array.isArray(merged.chatGroups) && merged.chatGroups[0] && merged.chatGroups[0].id === 'class_7_rose_main') {
             merged.chatGroups[0].name = 'Rose 7 Lounge';
           }
@@ -2979,13 +3095,40 @@
       };
 
       /* Voice pronunciation: RIA -> "Riya" */
-      function speakRiya(text) {
+      function speakRiya(text, msgId) {
         try {
-          if (!('speechSynthesis' in window)) return;
+          if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+            toast('Voice playback is not available on this device.');
+            return;
+          }
+          const id = msgId || '__custom__';
+          if (window.speechSynthesis.speaking && ui.riyaSpeakingMsgId === id) {
+            window.speechSynthesis.cancel();
+            ui.riyaSpeakingMsgId = '';
+            if (ui.riyaOpen) renderRiyaOverlay();
+            return;
+          }
           window.speechSynthesis.cancel();
-          const normalized = String(text || '').replace(/\bR\.?\s*I\.?\s*A\.?\b/gi, 'Riya');
-          const u = new SpeechSynthesisUtterance(normalized);
-          u.rate = 1.02; u.pitch = 1.12;
+          const cleaned = String(text || '')
+            .replace(/\bR\.?\s*I\.?\s*A\.?\b/gi, 'Riya')
+            .replace(/[•*_`#>]/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+          if (!cleaned) return;
+          const u = new SpeechSynthesisUtterance(cleaned);
+          const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+          const preferred = voices.find(v => /en(-|_)?(IN|US|GB)/i.test(v.lang) && /female|riya|heera|samantha|aria|zira|google/i.test(v.name))
+            || voices.find(v => /^en/i.test(v.lang));
+          if (preferred) u.voice = preferred;
+          u.rate = 1.01; u.pitch = 1.08;
+          ui.riyaSpeakingMsgId = id;
+          u.onend = u.onerror = () => {
+            if (ui.riyaSpeakingMsgId === id) {
+              ui.riyaSpeakingMsgId = '';
+              if (ui.riyaOpen) renderRiyaOverlay();
+            }
+          };
+          if (ui.riyaOpen) renderRiyaOverlay();
           window.speechSynthesis.speak(u);
         } catch (e) {}
       }
@@ -3067,19 +3210,9 @@
         pointerParallax.ty = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
       }, { passive: true });
 
-      let portalHudTimer = null;
-      function triggerPortalWarp(label) {
-        if (state.prefs.reducedMotion) return;
-        ui.portalBoost = 1.0;
-        sfx.portalWarp();
-        const hud = document.getElementById('portal-cutscene-hud');
-        const lbl = document.getElementById('portal-cutscene-label');
-        if (lbl) lbl.textContent = label || 'RoseVerse';
-        if (hud) {
-          hud.classList.add('active');
-          clearTimeout(portalHudTimer);
-          portalHudTimer = setTimeout(() => hud.classList.remove('active'), 520);
-        }
+      function triggerPageSwipe(dir) {
+        ui.swipeDir = dir === 'prev' ? 'prev' : 'next';
+        sfx.nav();
       }
 
       const TAB_3D_PALETTES = {
@@ -3589,75 +3722,6 @@
         </div>`;
       }
 
-      /* ---- RIA Guide Tips & Mascot Helper Across Every Page ---- */
-      const RIA_TAB_TIPS = {
-        home: [
-          "Welcome back to Rose 7! Check the Notice Board first so no surprise homework sneaks up on you.",
-          "Tap my petals anytime you want a smile or a quick clue!"
-        ],
-        notices: [
-          "Pinned notices stay at the top so important deadlines stay front and center!",
-          "Tap Mark Read on announcements to keep your Rose 7 inbox sparkling clean."
-        ],
-        chat: [
-          "Need to share something privately with a classmate? Type /whisper in Rose 7 Lounge!",
-          "Start a Poll to decide class themes, study topics, or fun Friday activities."
-        ],
-        memories: [
-          "Browse official Rose 7 memories by academic year or tap any photo to inspect it full-screen!"
-        ],
-        birthdays: [
-          "Add your Date of Birth in Profile so Rose 7 can celebrate your birthday countdown!"
-        ],
-        appreciation: [
-          "Celebrate kindness, creativity, helping hands, and leadership with heartfelt notes!"
-        ],
-        vault: [
-          "Every badge you earn from Rose 7 teachers lives permanently in your Achievement Vault!"
-        ],
-        challenges: [
-          "Complete weekly Rose 7 learning challenges at your own pace — curiosity wins here!"
-        ],
-        calendar: [
-          "Switch between Monthly and Weekly calendar views and tap Remind Me on important school events."
-        ],
-        yearbook: [
-          "Explore our annual Rose 7 Digital Yearbook — respecting every student's photo privacy setting."
-        ],
-        study: [
-          "Stuck on a chapter? Tap Ask RIA and I'll break it down without boring textbook talk!"
-        ],
-        reports: [
-          "Report Cards shine right here — proud teacher praise guaranteed!"
-        ],
-        fun: [
-          "Challenge your Rose 7 brainpower with daily quizzes, riddles, and word scrambles!"
-        ],
-        roster: [
-          "One classroom, one community: Rose 7! View classmate tags, birthdays, and honors here."
-        ],
-        profile: [
-          "Update your Name, Bio, DOB, photo privacy, and custom sound controls right here!"
-        ]
-      };
-      function renderRiaGuide(tab, user) {
-        const list = RIA_TAB_TIPS[tab] || RIA_TAB_TIPS.home;
-        const tip = list[Math.abs(ui.riaTipIdx || 0) % list.length];
-        const mood = tab === 'study' || tab === 'reports' || tab === 'challenges' ? 'bookworm' : (tab === 'fun' || tab === 'vault' || tab === 'birthdays' ? 'celebrate' : 'happy');
-        return `
-          <div class="ria-guide-strip tilt-3d stagger-1">
-            <div class="sunburst-wrap" style="--sb-col:rgba(139,92,246,0.16);">${renderMascot(mood, 54)}</div>
-            <div style="min-width:0;flex:1;">
-              <div class="ria-guide-name">${ico('sparkles', 12)}<span>RIA • Your Rose 7 Guide</span></div>
-              <div class="ria-guide-text">${esc(tip)}</div>
-            </div>
-            <div class="row ria-guide-actions" style="gap:6px;flex-shrink:0;">
-              <button type="button" class="chip" data-act="ria-next-tip" style="min-height:36px;padding:4px 11px;font-size:12px;"><span>Next</span>${ico('arrowRight', 13)}</button>
-              <button type="button" class="chip selected" data-act="open-riya" style="min-height:36px;padding:4px 11px;font-size:12px;"><span>Ask RIA</span></button>
-            </div>
-          </div>`;
-      }
-
       /* ---- Opening Garden Door Cutscene ---- */
       function renderCutscene() {
         const bubbles = ["Tap my petals!", "Hehe, tickles!", "Yay Rose 7!", "Ready to explore?"];
@@ -3842,8 +3906,6 @@
                 <div class="sunburst-wrap" style="--sb-col:rgba(139,92,246,0.24);">${renderMascot(isT ? 'bookworm' : 'happy', 52)}</div>
               </div>
             </div>
-
-            ${renderRiaGuide('home', user)}
 
             ${isT ? `
               <div class="grid-3 grid-3-keep mb-2 stagger-1">
@@ -4112,7 +4174,6 @@
                 ${isT ? `<button type="button" class="btn-3d btn-shimmer btn-sm" data-act="modal-announcement">${ico('plus', 16)}<span>Post Notice</span></button>` : ''}
               </div>
             </div>
-            ${renderRiaGuide('notices', user)}
             <div class="scroll-row stagger-1">
               ${NOTICE_CATS.map(c => `<button type="button" class="chip ${ui.noticeCat === c ? 'selected' : ''}" data-act="notice-cat" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}
             </div>
@@ -4153,7 +4214,6 @@
               <div><h1 class="page-title">Monthly Report Cards</h1><div class="page-sub">${isT ? 'Create, share & celebrate Rose 7 growth' : 'Your personal encouragement cards'}</div></div>
               ${isT ? `<button type="button" class="btn-3d btn-gold btn-shimmer" data-act="modal-report">${ico('plus', 17)}<span>Create Report</span></button>` : ''}
             </div>
-            ${renderRiaGuide('reports', user)}
             ${list.length ? `<div class="grid-2 stagger-1">${list.map(r => `
               <div class="report-sheet tilt-3d col">
                 <div class="row-between">
@@ -4217,9 +4277,6 @@
                   <button type="button" class="ico-btn" data-act="open-riya" aria-label="Open Ask RIA" title="Ask RIA">${ico('sparkles', 18)}</button>
                   <button type="button" class="ico-btn" data-act="modal-group" aria-label="New group" title="New Group">${ico('plus', 19)}</button>
                 </div>
-              </div>
-              <div style="padding:10px 12px 4px;">
-                ${renderRiaGuide('chat', user)}
               </div>
               <div class="fs-chat-list">
                 ${state.chatGroups.map(g => {
@@ -4364,7 +4421,6 @@
               <div><h1 class="page-title">Memory Lane</h1><div class="page-sub">Chronological moments, trips &amp; celebrations from Rose 7</div></div>
               ${isT ? `<button type="button" class="btn-3d btn-shimmer btn-sm" data-act="modal-memory">${ico('camera', 16)}<span>Publish Memory</span></button>` : ''}
             </div>
-            ${renderRiaGuide('memories', user)}
             <div class="input-icon-wrap stagger-1">
               <span class="in-ico">${ico('search', 17)}</span>
               <input id="mem-search-input" class="input" value="${esc(ui.memQuery || '')}" placeholder="Search memories, events, or captions..."/>
@@ -4415,13 +4471,12 @@
                 <button type="button" class="btn-3d btn-gold btn-sm" data-act="open-bday-card" data-name="${esc(spot ? spot.u.name : user.name)}" data-teacher="${isT ? '1' : '0'}">${ico('cake', 15)}<span>Card Studio</span></button>
               </div>
             </div>
-            ${renderRiaGuide('birthdays', user)}
 
             ${spot ? `
               <div class="grid-2 stagger-1">
                 <div class="card card-gold row-between" style="flex-wrap:wrap;gap:14px;">
                   <div class="row" style="gap:14px;">
-                    ${medallion('cake', '#fff', '#f472b6', '#db2777', 54, true)}
+                    <div class="rv-float-icon">${medallion('cake', '#fff', '#f472b6', '#db2777', 54, true)}</div>
                     <div>
                       <span class="tag-pill" style="background:rgba(251,191,36,0.22);color:#fde68a;">${ico('sparkles', 12)}<span>${spot.days === 0 ? 'Celebrating Today' : 'Birthday Countdown'}</span></span>
                       <h2 class="font-head mt-1" style="font-size:24px;">${spot.days === 0 ? 'Birthday Today!' : `Next Birthday in ${spot.days} Day${spot.days === 1 ? '' : 's'}!`}</h2>
@@ -4493,7 +4548,6 @@
               <div><h1 class="page-title">Appreciation Wall</h1><div class="page-sub">Celebrate Kindness, Creativity, Helping Hand &amp; Leadership</div></div>
               <button type="button" class="btn-3d btn-lilac btn-shimmer btn-sm" data-act="modal-appreciation">${ico('heart', 16)}<span>Send Appreciation</span></button>
             </div>
-            ${renderRiaGuide('appreciation', user)}
             <div class="scroll-row stagger-1">${APPRECIATION_CATS.map(c => `<button type="button" class="chip ${ui.appCat === c ? 'selected' : ''}" data-act="app-cat" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div>
             ${isT && openReports.length ? `<div class="card col stagger-1" style="border-color:rgba(248,113,113,0.45);background:rgba(68,18,28,0.88);">
               <div class="row">${medallion('shieldAlert', '#fff', '#f87171', '#dc2626', 38, false)}<div><h3 class="font-head" style="color:#fecaca;">Reported Messages (${openReports.length})</h3><div class="muted">Teacher moderation queue</div></div></div>
@@ -4556,10 +4610,9 @@
               </div>
               ${isT ? `<button type="button" class="btn-3d btn-gold btn-shimmer btn-sm" data-act="modal-badge-award">${ico('award', 16)}<span>Award Badge</span></button>` : ''}
             </div>
-            ${renderRiaGuide('vault', user)}
 
             <div class="rv-level-stage col stagger-1" style="gap:10px;align-items:center;">
-              <div class="sunburst-wrap" style="--sb-col:rgba(251,191,36,0.34);">${medallion('crown', '#3a2204', '#fde047', '#d97706', 74, true)}</div>
+              <div class="sunburst-wrap rv-float-icon" style="--sb-col:rgba(251,191,36,0.38);">${medallion('crown', '#3a2204', '#fde047', '#d97706', 74, true)}</div>
               <span class="tag-pill" style="background:rgba(251,191,36,0.22);color:#fde68a;font-size:14px;padding:6px 14px;">Level ${levelNum}</span>
               <div class="muted" style="font-weight:700;">Keep shining in Rose 7!</div>
             </div>
@@ -4636,11 +4689,10 @@
               <div><h1 class="page-title">Class Challenges</h1><div class="page-sub">Weekly learning adventures in Rose 7 — grow at your own pace</div></div>
               ${isT ? `<button type="button" class="btn-3d btn-sage btn-shimmer btn-sm" data-act="modal-challenge-create">${ico('plus', 16)}<span>New Challenge</span></button>` : ''}
             </div>
-            ${renderRiaGuide('challenges', user)}
 
             <div class="grid-2 stagger-1">
               <div class="card card-gold col" style="align-items:center;text-align:center;gap:10px;">
-                <div class="sunburst-wrap" style="--sb-col:rgba(251,191,36,0.32);">${medallion('trophy', '#3a2204', '#fde047', '#d97706', 64, true)}</div>
+                <div class="sunburst-wrap rv-float-icon" style="--sb-col:rgba(251,191,36,0.34);">${medallion('trophy', '#3a2204', '#fde047', '#d97706', 64, true)}</div>
                 <h2 class="font-head" style="font-size:21px;">${featured ? esc(featured.title) : 'Weekly Learning Challenge'}</h2>
                 <div class="muted">${featured ? 'Test your curiosity at your own pace!' : 'Teacher-published weekly challenges appear here!'}</div>
                 ${featured && featured.deadline ? `<span class="tag-pill" style="background:rgba(139,92,246,0.24);color:#ddd6fe;">Due: ${fmtDate(featured.deadline)}</span>` : ''}
@@ -4703,7 +4755,6 @@
               <div><h1 class="page-title">Study Zone</h1><div class="page-sub">Notes, chapters &amp; helpful links for Rose 7</div></div>
               ${isT ? `<button type="button" class="btn-3d btn-sage btn-shimmer" data-act="modal-study">${ico('plus', 17)}<span>Add Note</span></button>` : ''}
             </div>
-            ${renderRiaGuide('study', user)}
             <div class="subject-grid stagger-1">
               ${STUDY_SUBJECTS.slice(1).map(s => {
                 const sm = subjMeta(s);
@@ -4766,7 +4817,6 @@
                 <div class="sunburst-wrap" style="--sb-col:rgba(139,92,246,0.22);">${renderMascot(ui.quizDone || da.scrambleSolved ? 'celebrate' : 'happy', 64)}</div>
               </div>
             </div>
-            ${renderRiaGuide('fun', user)}
             <div class="scroll-row stagger-1">
               <button type="button" class="chip ${ui.funTab === 'quiz' ? 'selected' : ''}" data-act="fun-tab" data-ftab="quiz">${ico('gamepad', 15)}<span>Daily Quiz</span></button>
               <button type="button" class="chip ${ui.funTab === 'riddles' ? 'selected' : ''}" data-act="fun-tab" data-ftab="riddles">${ico('bulb', 15)}<span>Daily Riddles (3)</span></button>
@@ -4915,7 +4965,6 @@
                 ${isT ? `<button type="button" class="chip" data-act="modal-capsule-cfg">${ico('hourglass', 14)}<span>Capsule Date</span></button><button type="button" class="btn-3d btn-gold btn-sm" data-act="modal-event">${ico('plus', 15)}<span>Add Event</span></button>` : ''}
               </div>
             </div>
-            ${renderRiaGuide('calendar', user)}
 
             <div class="card col stagger-1">
               <div class="row-between" style="flex-wrap:wrap;gap:8px;">
@@ -5006,14 +5055,13 @@
               <div><h1 class="page-title">Digital Yearbook • ${esc(yr)}</h1><div class="page-sub">Our annual Rose 7 collection preserving memories, awards &amp; classmate portraits</div></div>
               <div class="scroll-row">${ACADEMIC_YEARS.slice(1).map(y => `<button type="button" class="chip ${yr === y ? 'selected' : ''}" data-act="yb-year" data-yr="${esc(y)}">${esc(y)}</button>`).join('')}</div>
             </div>
-            ${renderRiaGuide('yearbook', user)}
 
             <div class="rv-yearbook-cover col stagger-1" style="padding:26px 20px;gap:14px;align-items:center;">
               <div class="row-between" style="width:100%;">
                 <span class="tag-pill" style="background:rgba(167,139,250,0.24);color:#ddd6fe;">${PRIMARY_CLASSROOM} Edition</span>
                 <span class="tag-pill" style="background:rgba(16,185,129,0.20);color:#6ee7b7;">Privacy First</span>
               </div>
-              ${medallion('layers', '#fff', '#a78bfa', '#6d28d9', 64, true)}
+              <div class="rv-float-icon">${medallion('layers', '#fff', '#a78bfa', '#6d28d9', 64, true)}</div>
               <div>
                 <h2 class="font-head" style="font-size:28px;color:#ffffff;line-height:1.15;">RoseVerse Yearbook ${esc(yr)}</h2>
                 <div style="font-size:12.5px;font-weight:700;color:#cbd5e1;margin-top:6px;">Memories • Achievements • Together</div>
@@ -5135,8 +5183,6 @@
               </div>
             </div>
 
-            ${renderRiaGuide('roster', user)}
-
             ${isT && stats.totalFlagged > 0 ? `
               <div class="card card-gold row-between stagger-1" style="flex-wrap:wrap;gap:10px;">
                 <div class="row" style="gap:10px;min-width:0;flex:1;">
@@ -5195,12 +5241,9 @@
             <div class="page-header">
               <div><h1 class="page-title">Profile &amp; Settings</h1><div class="page-sub">Rose 7 Profile, Yearbook Privacy &amp; Sound Controls</div></div>
               <div class="row-wrap">
-                <button type="button" class="riya-header-chip" data-act="open-riya"><span class="riya-fab-orb">${ico('sparkles', 14)}</span><span>Ask RIA</span></button>
                 <button type="button" class="chip" data-act="replay-cutscene">${ico('door', 16)}<span>Replay Intro</span></button>
               </div>
             </div>
-
-            ${renderRiaGuide('profile', user)}
 
             <div class="scroll-row stagger-1" style="margin-bottom:2px;">
               <button type="button" class="chip ${pTab === 'overview' ? 'selected' : ''}" data-act="profile-tab" data-ptab="overview">${ico('user', 15)}<span>Overview</span></button>
@@ -5260,6 +5303,10 @@
                   <div class="row" style="gap:10px;">${medallion('user', '#fff', '#818cf8', '#4f46e5', 36, false)}<div><strong>Edit Profile</strong><div class="muted">Update display name, bio &amp; birthday</div></div></div>
                   ${ico('chevronRight', 17)}
                 </button>
+                <button type="button" class="setting-row" style="width:100%;text-align:left;" data-act="modal-nav-customizer">
+                  <div class="row" style="gap:10px;">${medallion('grid', '#fff', '#38bdf8', '#6366f1', 36, false)}<div><strong>Customize Bottom Nav Bar</strong><div class="muted">Drag &amp; drop buttons • RIA AI stays fixed in center</div></div></div>
+                  ${ico('chevronRight', 17)}
+                </button>
                 ${renderToggleRow('shield', 'Hide Photo in Digital Yearbook', 'Show privacy-safe monogram instead of photo', !!user.yearbookPhotoOptOut, 'toggle-yb-optout')}
                 <button type="button" class="setting-row" style="width:100%;text-align:left;" data-act="profile-tab" data-ptab="audio">
                   <div class="row" style="gap:10px;">${medallion('volume', '#fff', '#a78bfa', '#6d28d9', 36, false)}<div><strong>Sounds &amp; Cosmic Backdrops</strong><div class="muted">Audio comfort, haptics &amp; dark sky scenes</div></div></div>
@@ -5292,6 +5339,10 @@
                   <button type="submit" class="btn-3d btn-shimmer">${ico('check', 17)}<span>Save Profile</span></button>
                 </form>
                 <div class="divider"></div>
+                <button type="button" class="setting-row" style="width:100%;text-align:left;" data-act="modal-nav-customizer">
+                  <div class="row" style="gap:10px;">${medallion('grid', '#fff', '#38bdf8', '#6366f1', 36, false)}<div><strong>Customize Bottom Nav Bar</strong><div class="muted">Drag &amp; drop buttons with permanent RIA AI</div></div></div>
+                  ${ico('chevronRight', 17)}
+                </button>
                 ${renderToggleRow('shield', 'Hide Photo in Digital Yearbook', 'Keep your avatar private from the annual Rose 7 yearbook gallery', !!user.yearbookPhotoOptOut, 'toggle-yb-optout')}
               </div>
             ` : `
@@ -5388,13 +5439,16 @@
         const msgs = state.riyaMessages.filter(m => (m.threadId || 'riya_main') === tid);
         const promptCards = [
           { icoName: 'megaphone', title: 'Notice Board', sub: 'Pinned deadlines, homework & exam dates', q: 'Latest notices' },
-          { icoName: 'award', title: 'Achievement Vault', sub: 'Check badges & class challenge updates', q: 'Show my badges and challenges' },
-          { icoName: 'cake', title: 'Birthdays & Calendar', sub: 'Countdown to next Rose 7 birthday or event', q: 'Upcoming birthdays and events' },
-          { icoName: 'book', title: 'Quick Math & Vision', sub: 'Solve 15% of 240 or attach a photo/file', q: '15% of 240' }
+          { icoName: 'award', title: 'Badges & Challenges', sub: 'Check earned badges & class challenges', q: 'Show my badges and challenges' },
+          { icoName: 'cake', title: 'Birthdays & Calendar', sub: 'Next Rose 7 birthday & upcoming events', q: 'Upcoming birthdays and events' },
+          { icoName: 'book', title: 'Math, Science & Quiz', sub: 'Try "(15 + 5) * 3", "photosynthesis", or "quiz me"', q: 'Give me a quiz' }
         ];
         const att = ui.riyaPendingAttachment;
+        const hasInput = !!(ui.riyaInput || '').trim() || !!att;
+        const showThinkingHere = ui.riyaThinking && (!ui.riyaThinkingThreadId || ui.riyaThinkingThreadId === tid);
         return `
           <div class="fs-ria-shell ${ui.riyaRailOpen ? 'show-rail' : ''}">
+            <div class="fs-ria-rail-backdrop" data-act="riya-toggle-rail"></div>
             <aside class="fs-ria-rail">
               <div class="row-between">
                 <div class="row" style="gap:8px;">
@@ -5417,14 +5471,14 @@
               <button type="button" class="chip" style="width:100%;justify-content:center;" data-act="close-riya">${ico('arrowLeft', 15)}<span>Back to RoseVerse</span></button>
             </aside>
 
-            <section style="display:flex;flex-direction:column;min-width:0;min-height:0;height:100%;">
+            <section class="fs-ria-main">
               <header class="fs-chat-topbar">
                 <div class="row" style="min-width:0;gap:10px;">
                   <button type="button" class="ico-btn" data-act="riya-toggle-rail" aria-label="Toggle chat history">${ico('sidebar', 18)}</button>
                   <div class="sunburst-wrap" style="--sb-col:rgba(139,92,246,0.18);">${renderMascot('bookworm', 42)}</div>
                   <div style="min-width:0;">
                     <div class="font-head" style="font-size:18px;line-height:1.1;color:var(--text);">Ask RIA • Rose 7 Helper</div>
-                    <div class="muted" style="font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Notices • Study Notes • Vision • Birthdays • Q&amp;A</div>
+                    <div class="muted" style="font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Notices • Math &amp; Science • Vision • Quizzes • Q&amp;A</div>
                   </div>
                 </div>
                 <div class="row" style="gap:6px;">
@@ -5439,7 +5493,7 @@
                     <div class="col" style="align-items:center;text-align:center;padding:18px 8px 6px;gap:12px;">
                       <div class="sunburst-wrap" style="--sb-col:rgba(14,165,233,0.22);">${renderMascot('happy', 84)}</div>
                       <h2 class="font-head" style="font-size:clamp(22px,4.2vw,30px);color:var(--text);">How can RIA help, ${esc(user ? user.name : 'friend')}?</h2>
-                      <div class="muted" style="max-width:460px;">Ask about Rose 7 notices, birthdays, badges, challenges, or attach a photo, video, audio clip, or study file!</div>
+                      <div class="muted" style="max-width:480px;">Ask about Rose 7 notices, birthdays, math, science, English grammar, quizzes, or attach a photo, video, audio clip, or study file!</div>
                       <div class="fs-prompt-grid">
                         ${promptCards.map(p => `<button type="button" class="fs-prompt-card" data-act="riya-quick" data-q="${esc(p.q)}">
                           <span class="row" style="gap:7px;color:var(--lilac-deep);font-family:var(--font-ui);font-weight:800;font-size:14px;">${ico(p.icoName, 16)}<span>${esc(p.title)}</span></span>
@@ -5450,31 +5504,34 @@
                   ${msgs.map(m => {
                     const isUser = m.role === 'user';
                     const ma = m.attachment;
+                    const mediaSrc = (ma && ma.dataUrl) || (ui.riyaTempMedia && ui.riyaTempMedia[m.id]) || '';
                     let attHtml = '';
                     if (ma) {
-                      if (ma.kind === 'image' && ma.dataUrl) attHtml = `<img src="${esc(ma.dataUrl)}" alt="${esc(ma.name || 'Image')}" data-act="view-media" data-src="${esc(ma.dataUrl)}" data-name="${esc(ma.name || 'Image')}" style="max-width:min(280px,62vw);max-height:220px;border-radius:14px;display:block;margin-bottom:8px;cursor:zoom-in;border:1px solid rgba(129,140,248,0.28);"/>`;
-                      else if (ma.kind === 'video' && ma.dataUrl) attHtml = `<video src="${esc(ma.dataUrl)}" controls playsinline style="max-width:min(290px,64vw);border-radius:14px;display:block;margin-bottom:8px;"></video>`;
-                      else if (ma.kind === 'audio' && ma.dataUrl) attHtml = `<div style="margin-bottom:8px;"><div class="muted" style="font-size:11.5px;margin-bottom:4px;">${ico('music', 13)} ${esc(ma.name || 'Audio Clip')}</div><audio src="${esc(ma.dataUrl)}" controls style="max-width:min(260px,60vw);"></audio></div>`;
+                      if (ma.kind === 'image' && mediaSrc) attHtml = `<img src="${esc(mediaSrc)}" alt="${esc(ma.name || 'Image')}" data-act="view-media" data-src="${esc(mediaSrc)}" data-name="${esc(ma.name || 'Image')}" style="max-width:min(280px,62vw);max-height:220px;border-radius:14px;display:block;margin-bottom:8px;cursor:zoom-in;border:1px solid rgba(129,140,248,0.28);"/>`;
+                      else if (ma.kind === 'video' && mediaSrc) attHtml = `<video src="${esc(mediaSrc)}" controls playsinline style="max-width:min(290px,64vw);border-radius:14px;display:block;margin-bottom:8px;"></video>`;
+                      else if (ma.kind === 'audio' && mediaSrc) attHtml = `<div style="margin-bottom:8px;"><div class="muted" style="font-size:11.5px;margin-bottom:4px;">${ico('music', 13)} ${esc(ma.name || 'Audio Clip')}</div><audio src="${esc(mediaSrc)}" controls style="max-width:min(260px,60vw);"></audio></div>`;
                       else attHtml = `<div class="fs-file-card" style="margin-bottom:8px;">${medallion('file', '#fff', '#79bcff', '#2e6ec9', 34, false)}<div style="min-width:0;"><div style="font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(ma.name || 'File')}</div><div class="muted" style="font-size:11px;">${esc(fmtBytes(ma.size || 0))}</div></div></div>`;
                     }
+                    const isSpeaking = ui.riyaSpeakingMsgId === m.id;
                     return `<div class="fs-ria-msg ${isUser ? 'user' : 'riya'}">
                       ${isUser ? renderAvatar(user, 36, '#38bdf8') : renderMascot('bookworm', 38)}
                       <div class="fs-ria-card">
                         ${attHtml}
                         <div class="fs-ria-text allow-select" style="white-space:pre-wrap;">${esc(m.text)}</div>
                         ${!isUser ? `<div class="row-wrap" style="gap:6px;margin-top:10px;">
-                          <button type="button" class="chip" data-act="speak-riya" data-text="${esc(m.text)}" style="min-height:32px;padding:3px 10px;font-size:11.5px;">${ico('volume', 13)}<span>Listen</span></button>
+                          <button type="button" class="chip" data-act="speak-riya" data-mid="${esc(m.id)}" data-text="${esc(m.text)}" style="min-height:32px;padding:3px 10px;font-size:11.5px;${isSpeaking ? 'border-color:var(--aqua);background:rgba(56,189,248,0.22);color:#fff;' : ''}">${ico(isSpeaking ? 'stop' : 'volume', 13)}<span>${isSpeaking ? 'Stop' : 'Listen'}</span></button>
                           <button type="button" class="chip" data-act="copy-text" data-text="${esc(m.text)}" style="min-height:32px;padding:3px 10px;font-size:11.5px;">${ico('copy', 13)}<span>Copy</span></button>
                         </div>` : ''}
                       </div>
                     </div>`;
                   }).join('')}
-                  ${ui.riyaThinking ? `<div class="fs-ria-msg riya">${renderMascot('guide', 38)}<div class="fs-ria-card"><div class="typing-dots"><span></span><span></span><span></span></div></div></div>` : ''}
+                  ${showThinkingHere ? `<div class="fs-ria-msg riya">${renderMascot('guide', 38)}<div class="fs-ria-card"><div class="typing-dots"><span></span><span></span><span></span></div></div></div>` : ''}
                 </div>
               </div>
 
               <div class="fs-composer-wrap">
                 <div class="fs-composer-inner">
+                  <input id="riya-cam-fallback" type="file" accept="image/*" capture="environment" data-riya-file="image" hidden/>
                   ${att ? `<div class="fs-attach-preview">
                     ${att.kind === 'image' && att.dataUrl ? `<img src="${esc(att.dataUrl)}" alt="Preview"/>` : medallion(att.kind === 'video' ? 'video' : att.kind === 'audio' ? 'music' : 'file', '#fff', '#9f78ff', '#5e34c4', 40, false)}
                     <div style="min-width:0;flex:1;">
@@ -5493,13 +5550,81 @@
                   <form id="riya-form" class="fs-pill-bar">
                     <button type="button" class="fs-circle-btn ${ui.riyaAttachOpen ? 'send' : ''}" data-act="riya-toggle-attach" aria-label="Attach photo, camera, video, audio or file">${ico(ui.riyaAttachOpen ? 'close' : 'paperclip', 19)}</button>
                     <button type="button" class="fs-circle-btn" data-act="open-camera" data-cam-target="riya" aria-label="Take photo for RIA">${ico('camera', 18)}</button>
-                    <input id="riya-input" class="fs-pill-input" value="${esc(ui.riyaInput || '')}" autocomplete="off" placeholder="${ui.isRecording && ui.recTarget === 'riya' ? 'Recording voice question... ' + ui.recSeconds + 's' : att ? 'Ask anything about ' + att.name + '...' : 'Ask RIA or attach a photo, video, audio or file...'}"/>
-                    ${(ui.riyaInput || '').trim() || att ? `<button type="submit" class="fs-circle-btn send" aria-label="Send to RIA">${ico('send', 18)}</button>` : `<button type="button" class="fs-circle-btn ${ui.isRecording && ui.recTarget === 'riya' ? 'recording' : ''}" data-act="toggle-mic" data-mic-target="riya" aria-label="Record voice clip">${ico(ui.isRecording && ui.recTarget === 'riya' ? 'stop' : 'mic', 18)}</button>`}
+                    <input id="riya-input" class="fs-pill-input" value="${esc(ui.riyaInput || '')}" autocomplete="off" enterkeyhint="send" placeholder="${ui.isRecording && ui.recTarget === 'riya' ? 'Recording voice question... ' + ui.recSeconds + 's' : att ? 'Ask anything about ' + att.name + '...' : 'Ask RIA or attach a photo, video, audio or file...'}"/>
+                    <button id="riya-action-btn" type="${hasInput ? 'submit' : 'button'}" class="fs-circle-btn ${hasInput ? 'send' : (ui.isRecording && ui.recTarget === 'riya' ? 'recording' : '')}" ${hasInput ? '' : 'data-act="toggle-mic" data-mic-target="riya"'} aria-label="${hasInput ? 'Send to RIA' : 'Record voice clip'}">${ico(hasInput ? 'send' : (ui.isRecording && ui.recTarget === 'riya' ? 'stop' : 'mic'), 18)}</button>
                   </form>
                 </div>
               </div>
             </section>
           </div>`;
+      }
+
+      function renderRiyaOverlay() {
+        const box = document.getElementById('riya-overlay-root');
+        if (!box) return;
+        if (!ui.riyaOpen || !currentUser()) {
+          if (box.innerHTML) box.innerHTML = '';
+          return;
+        }
+        box.innerHTML = renderRiyaDrawer();
+        const rl = document.getElementById('riya-log');
+        if (rl) rl.scrollTop = rl.scrollHeight;
+      }
+
+      function syncRiyaActionBtn() {
+        const btn = document.getElementById('riya-action-btn');
+        if (!btn) return;
+        const hasInput = !!(ui.riyaInput || '').trim() || !!ui.riyaPendingAttachment;
+        const isRec = !!(ui.isRecording && ui.recTarget === 'riya');
+        if (hasInput) {
+          btn.type = 'submit';
+          btn.className = 'fs-circle-btn send';
+          btn.removeAttribute('data-act');
+          btn.removeAttribute('data-mic-target');
+          btn.setAttribute('aria-label', 'Send to RIA');
+          btn.innerHTML = ico('send', 18);
+        } else {
+          btn.type = 'button';
+          btn.className = 'fs-circle-btn' + (isRec ? ' recording' : '');
+          btn.setAttribute('data-act', 'toggle-mic');
+          btn.setAttribute('data-mic-target', 'riya');
+          btn.setAttribute('aria-label', 'Record voice clip');
+          btn.innerHTML = ico(isRec ? 'stop' : 'mic', 18);
+        }
+      }
+
+      async function prepareRiyaAttachmentForSave(msgId, att) {
+        if (!att) return null;
+        const clean = { kind: att.kind, name: att.name, size: att.size, mime: att.mime };
+        if (att.textContent) clean.textContent = String(att.textContent).slice(0, 8000);
+        if (att.dataUrl) {
+          ui.riyaTempMedia[msgId] = att.dataUrl;
+          if (att.kind === 'image') {
+            if (att.dataUrl.length <= 220000) {
+              clean.dataUrl = att.dataUrl;
+            } else {
+              try {
+                clean.dataUrl = await new Promise((resolve) => {
+                  const img = new Image();
+                  img.onload = () => {
+                    const max = 640;
+                    const scale = Math.min(1, max / Math.max(img.width || 1, img.height || 1));
+                    const c = document.createElement('canvas');
+                    c.width = Math.max(1, Math.round((img.width || 1) * scale));
+                    c.height = Math.max(1, Math.round((img.height || 1) * scale));
+                    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                    resolve(c.toDataURL('image/jpeg', 0.72));
+                  };
+                  img.onerror = () => resolve('');
+                  img.src = att.dataUrl;
+                });
+              } catch (e) { clean.dataUrl = ''; }
+            }
+          } else if (att.dataUrl.length <= 260000) {
+            clean.dataUrl = att.dataUrl;
+          }
+        }
+        return clean;
       }
 
       /* ---- Real Client-Side Vision & File Inspector ---- */
@@ -5643,8 +5768,15 @@
       }
       async function openCameraModal(target) {
         activeCamTarget = target || 'chat';
+        const fallbackCamera = () => {
+          if (activeCamTarget === 'riya') {
+            const fc = document.getElementById('riya-cam-fallback');
+            if (fc) { fc.click(); return true; }
+          }
+          return false;
+        };
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          toast('Camera preview is unavailable here — choose a photo from your device instead!');
+          if (!fallbackCamera()) toast('Camera preview is unavailable here — choose a photo from your device instead!');
           return;
         }
         ui.modal = { type: 'camera', target: activeCamTarget };
@@ -5656,7 +5788,7 @@
         } catch (err) {
           stopCamera();
           ui.modal = null; render();
-          toast('Camera permission denied — use Photo upload instead.');
+          if (!fallbackCamera()) toast('Camera permission denied — use Photo upload instead.');
         }
       }
       function snapCameraPhoto() {
@@ -5678,6 +5810,9 @@
           ui.riyaPendingAttachment = { kind: 'image', name, size: approxSize, mime: 'image/jpeg', dataUrl };
           ui.riyaAttachOpen = false;
           toast('Photo captured! Ask RIA anything about it.');
+          render();
+          renderRiyaOverlay();
+          return;
         } else if (user) {
           const grp = state.chatGroups.find(g => g.id === ui.activeGroupId) || state.chatGroups[0];
           const nm = {
@@ -5730,6 +5865,7 @@
               if (ui.recTarget === 'riya') {
                 ui.riyaPendingAttachment = { kind: 'audio', name, size: blob.size, mime: blob.type || 'audio/webm', dataUrl: r.result };
                 toast('Voice clip attached for RIA!');
+                renderRiyaOverlay();
               } else {
                 const user = currentUser();
                 if (user) {
@@ -5746,8 +5882,8 @@
                   ui.chatReplyTo = null; sfx.send();
                   rvDatastore.upsertMessage(nm); rvDatastore.upsertGroup(grp); saveState();
                 }
+                render();
               }
-              render();
             };
             r.readAsDataURL(blob);
           };
@@ -5758,44 +5894,246 @@
             if (inp) inp.placeholder = (ui.recTarget === 'riya' ? 'Recording voice question... ' : 'Recording voice note... ') + ui.recSeconds + 's';
             if (ui.recSeconds >= 60) stopVoiceRec();
           }, 1000);
-          render();
+          if (ui.recTarget === 'riya') syncRiyaActionBtn();
+          else render();
         } catch (err) {
           toast('Microphone permission denied — upload an audio file instead!');
         }
       }
 
+      function evalSafeArithmetic(expr) {
+        const cleaned = String(expr || '').replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/(\d)\s*%/g, '($1/100)');
+        if (!/^[0-9+\-*/^().\s]+$/.test(cleaned) || !/\d/.test(cleaned)) return null;
+        let idx = 0;
+        const peek = () => { while (cleaned[idx] === ' ') idx++; return cleaned[idx]; };
+        const parseNum = () => {
+          peek();
+          const start = idx;
+          if (cleaned[idx] === '-' || cleaned[idx] === '+') idx++;
+          let hasDigit = false;
+          while (/\d/.test(cleaned[idx] || '')) { idx++; hasDigit = true; }
+          if (cleaned[idx] === '.') { idx++; while (/\d/.test(cleaned[idx] || '')) { idx++; hasDigit = true; } }
+          if (!hasDigit) throw new Error('num');
+          return parseFloat(cleaned.slice(start, idx));
+        };
+        const parseFactor = () => {
+          const ch = peek();
+          if (ch === '(') {
+            idx++;
+            const val = parseExpr();
+            if (peek() !== ')') throw new Error('paren');
+            idx++;
+            return val;
+          }
+          if (ch === '+') { idx++; return parseFactor(); }
+          if (ch === '-') { idx++; return -parseFactor(); }
+          return parseNum();
+        };
+        const parsePower = () => {
+          const left = parseFactor();
+          if (peek() === '^') { idx++; return Math.pow(left, parsePower()); }
+          return left;
+        };
+        const parseTerm = () => {
+          let val = parsePower();
+          while (true) {
+            const ch = peek();
+            if (ch === '*' || ch === '/') {
+              idx++;
+              const right = parsePower();
+              if (ch === '/' && right === 0) throw new Error('div0');
+              val = ch === '*' ? val * right : val / right;
+            } else break;
+          }
+          return val;
+        };
+        const parseExpr = () => {
+          let val = parseTerm();
+          while (true) {
+            const ch = peek();
+            if (ch === '+' || ch === '-') {
+              idx++;
+              const right = parseTerm();
+              val = ch === '+' ? val + right : val - right;
+            } else break;
+          }
+          return val;
+        };
+        try {
+          const res = parseExpr();
+          if (peek() !== undefined) return null;
+          if (!isFinite(res)) return null;
+          return +res.toFixed(6);
+        } catch (err) {
+          return err && err.message === 'div0' ? 'DIV_ZERO' : null;
+        }
+      }
+
       function trySolveMath(raw) {
-        const clean = raw.toLowerCase().trim();
-        const pct = clean.match(/(\d+(?:\.\d+)?)\s*%\s*of\s*(\d+(?:\.\d+)?)/);
-        if (pct) {
-          const p = parseFloat(pct[1]), v = parseFloat(pct[2]);
-          const ans = +(p * v / 100).toFixed(4);
-          return `${p}% of ${v} = (${p} / 100) × ${v} = ${ans}!`;
+        const clean = String(raw || '').toLowerCase().trim();
+        const fmtN = (n) => Number.isInteger(n) ? String(n) : String(+Number(n).toFixed(4));
+
+        // 1. Percentages: "15% of 240", "20% off 500", "18 is what % of 90"
+        const pctOf = clean.match(/(\d+(?:\.\d+)?)\s*(?:%|percent)\s*of\s*(\d+(?:\.\d+)?)/);
+        if (pctOf) {
+          const p = parseFloat(pctOf[1]), v = parseFloat(pctOf[2]);
+          return `${p}% of ${v} = (${p} ÷ 100) × ${v} = ${fmtN(p * v / 100)}`;
         }
-        const sq = clean.match(/(?:sqrt|square root of)\s*(\d+(?:\.\d+)?)/);
-        if (sq) {
-          const n = parseFloat(sq[1]);
-          return `The square root of ${n} is ${+Math.sqrt(n).toFixed(4)}.`;
+        const pctOff = clean.match(/(\d+(?:\.\d+)?)\s*(?:%|percent)\s*off\s*(\d+(?:\.\d+)?)/);
+        if (pctOff) {
+          const p = parseFloat(pctOff[1]), v = parseFloat(pctOff[2]);
+          const disc = p * v / 100;
+          return `${p}% off ${v}: Discount = ${fmtN(disc)}, Final value = ${fmtN(v - disc)}`;
         }
-        const exprMatch = clean.match(/(?:what is|solve|calculate|=|\?)?\s*(-?\d+(?:\.\d+)?)\s*([\+\-\*x×÷\/\^])\s*(-?\d+(?:\.\d+)?)\s*\??$/i);
-        if (exprMatch) {
-          const a = parseFloat(exprMatch[1]), op = exprMatch[2], b = parseFloat(exprMatch[3]);
-          let res = null;
-          if (op === '+') res = a + b;
-          else if (op === '-') res = a - b;
-          else if (op === '*' || op === 'x' || op === '×') res = a * b;
-          else if (op === '/' || op === '÷') res = b === 0 ? null : a / b;
-          else if (op === '^') res = Math.pow(a, b);
-          if (res !== null && isFinite(res)) return `${a} ${op} ${b} = ${+res.toFixed(4)}!`;
-          if (b === 0 && (op === '/' || op === '÷')) return `Division by zero isn't defined in math — try a non-zero divisor!`;
+        const whatPct = clean.match(/(\d+(?:\.\d+)?)\s*is\s*(?:what|how much)\s*(?:%|percent)\s*of\s*(\d+(?:\.\d+)?)/);
+        if (whatPct) {
+          const a = parseFloat(whatPct[1]), b = parseFloat(whatPct[2]);
+          if (b === 0) return `Division by zero isn't defined — pick a non-zero total!`;
+          return `${a} out of ${b} is ${fmtN((a / b) * 100)}%`;
+        }
+
+        // 2. Square, cube, roots
+        const sqr = clean.match(/(?:square root|sqrt|√)\s*(?:of\s*)?\(?\s*(-?\d+(?:\.\d+)?)\s*\)?/);
+        if (sqr) {
+          const n = parseFloat(sqr[1]);
+          if (n < 0) return `The square root of a negative number (${n}) is imaginary (${fmtN(Math.sqrt(-n))}i)!`;
+          return `√${n} = ${fmtN(Math.sqrt(n))}`;
+        }
+        const sqNum = clean.match(/(?:square of|sq of)\s*(-?\d+(?:\.\d+)?)/);
+        if (sqNum) { const n = parseFloat(sqNum[1]); return `${n}² = ${n} × ${n} = ${fmtN(n * n)}`; }
+        const cbNum = clean.match(/(?:cube of)\s*(-?\d+(?:\.\d+)?)/);
+        if (cbNum) { const n = parseFloat(cbNum[1]); return `${n}³ = ${fmtN(n * n * n)}`; }
+
+        // 3. Multiplication table: "table of 12"
+        const tbl = clean.match(/(?:multiplication\s*)?table\s*(?:of|for)\s*(\d+)/);
+        if (tbl) {
+          const n = parseInt(tbl[1], 10);
+          if (n >= 0 && n <= 1000) {
+            return `Table of ${n}:\n` + Array.from({ length: 10 }, (_, i) => `${n} × ${i + 1} = ${n * (i + 1)}`).join('\n');
+          }
+        }
+
+        // 4. Average / Mean
+        const avg = clean.match(/(?:average|mean)\s*(?:of)?\s*([0-9.,\s]+(?:and\s*[0-9.]+)?)/);
+        if (avg) {
+          const nums = (avg[1].match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+          if (nums.length >= 2) {
+            const sum = nums.reduce((a, b) => a + b, 0);
+            return `Average of [${nums.join(', ')}] = ${fmtN(sum)} ÷ ${nums.length} = ${fmtN(sum / nums.length)}`;
+          }
+        }
+
+        // 5. Prime / Factors / GCD / LCM
+        const primeM = clean.match(/is\s+(\d+)\s+(?:a\s+)?prime/);
+        if (primeM) {
+          const n = parseInt(primeM[1], 10);
+          if (n < 2) return `${n} is neither prime nor composite.`;
+          let div = 0;
+          for (let i = 2; i * i <= n; i++) { if (n % i === 0) { div = i; break; } }
+          return div ? `${n} is composite (divisible by ${div}).` : `${n} is a prime number!`;
+        }
+        const factM = clean.match(/factors?\s+of\s+(\d+)/);
+        if (factM) {
+          const n = parseInt(factM[1], 10);
+          if (n > 0 && n <= 50000) {
+            const f = [];
+            for (let i = 1; i <= n; i++) if (n % i === 0) f.push(i);
+            return `Factors of ${n} (${f.length}): ${f.join(', ')}`;
+          }
+        }
+        const gcdLcm = clean.match(/(gcd|hcf|lcm)\s*(?:of)?\s*(\d+)\s*(?:,|and)\s*(\d+)/);
+        if (gcdLcm) {
+          const kind = gcdLcm[1], a = parseInt(gcdLcm[2], 10), b = parseInt(gcdLcm[3], 10);
+          const gcd = (x, y) => y === 0 ? x : gcd(y, x % y);
+          const g = gcd(a, b);
+          if (kind === 'lcm') return `LCM of ${a} and ${b} = ${g ? (a * b) / g : 0}`;
+          return `${kind.toUpperCase()} of ${a} and ${b} = ${g}`;
+        }
+
+        // 6. Linear equations: "solve 2x + 4 = 10" or "x - 5 = 12"
+        const lin = clean.replace(/\s+/g, '').match(/^(?:solve)?([+-]?\d*(?:\.\d+)?)x([+-]\d+(?:\.\d+)?)?=([+-]?\d+(?:\.\d+)?)$/);
+        if (lin) {
+          const aRaw = lin[1];
+          const a = aRaw === '' || aRaw === '+' ? 1 : aRaw === '-' ? -1 : parseFloat(aRaw);
+          const b = lin[2] ? parseFloat(lin[2]) : 0;
+          const c = parseFloat(lin[3]);
+          if (a === 0) return b === c ? `Any real value of x satisfies that identity!` : `No solution exists when 0·x + ${b} = ${c}.`;
+          const x = (c - b) / a;
+          return `Solving ${a}x ${b >= 0 ? '+ ' + b : '- ' + Math.abs(b)} = ${c}:\n• ${a}x = ${fmtN(c - b)}\n• x = ${fmtN(x)}`;
+        }
+
+        // 7. Geometry quick solver
+        const circ = clean.match(/(area|circumference)\s*(?:of\s*(?:a\s*)?circle)?.*?(?:radius|r)\s*(?:=|is|of)?\s*(\d+(?:\.\d+)?)/);
+        if (circ) {
+          const r = parseFloat(circ[2]);
+          if (circ[1] === 'area') return `Circle Area (r = ${r}): π × r² ≈ ${fmtN(Math.PI * r * r)} sq units`;
+          return `Circle Circumference (r = ${r}): 2 × π × r ≈ ${fmtN(2 * Math.PI * r)} units`;
+        }
+        const rect = clean.match(/(area|perimeter)\s*(?:of\s*(?:a\s*)?rectangle)?\s*(?:with|of)?\s*(\d+(?:\.\d+)?)\s*(?:by|x|×|and|,)\s*(\d+(?:\.\d+)?)/);
+        if (rect) {
+          const l = parseFloat(rect[2]), w = parseFloat(rect[3]);
+          return rect[1] === 'area'
+            ? `Rectangle Area = ${l} × ${w} = ${fmtN(l * w)} sq units`
+            : `Rectangle Perimeter = 2 × (${l} + ${w}) = ${fmtN(2 * (l + w))} units`;
+        }
+
+        // 8. Unit conversions
+        const conv = clean.match(/(?:convert\s*)?(-?\d+(?:\.\d+)?)\s*°?\s*(km|m|cm|kg|g|c|celsius|f|fahrenheit|hr|hrs|hour|hours|min|mins|minutes)\s*(?:to|in|into)\s*°?\s*(km|m|cm|kg|g|c|celsius|f|fahrenheit|hr|hrs|hour|hours|min|mins|minutes|sec|seconds)\b/);
+        if (conv) {
+          const v = parseFloat(conv[1]), u1 = conv[2], u2 = conv[3];
+          const norm = (u) => ({ celsius: 'c', fahrenheit: 'f', hrs: 'hr', hour: 'hr', hours: 'hr', mins: 'min', minutes: 'min', seconds: 'sec' }[u] || u);
+          const a = norm(u1), b = norm(u2);
+          if (a === 'c' && b === 'f') return `${v}°C = (${v} × 9/5) + 32 = ${fmtN(v * 9 / 5 + 32)}°F`;
+          if (a === 'f' && b === 'c') return `${v}°F = (${v} − 32) × 5/9 = ${fmtN((v - 32) * 5 / 9)}°C`;
+          const len = { km: 1000, m: 1, cm: 0.01 };
+          if (len[a] && len[b]) return `${v} ${a} = ${fmtN((v * len[a]) / len[b])} ${b}`;
+          const mass = { kg: 1000, g: 1 };
+          if (mass[a] && mass[b]) return `${v} ${a} = ${fmtN((v * mass[a]) / mass[b])} ${b}`;
+          const time = { hr: 3600, min: 60, sec: 1 };
+          if (time[a] && time[b]) return `${v} ${u1} = ${fmtN((v * time[a]) / time[b])} ${u2}`;
+        }
+
+        // 9. Multi-step expression parser (zero eval)
+        const stripped = clean.replace(/^(?:what is|whats|what's|solve|calculate|compute|evaluate|find|=)\s+/i, '').replace(/[?=]+$/g, '').trim();
+        if (/[+\-*×/÷^()]/.test(stripped) && /^[\d+\-*×/÷^().%\s]+$/.test(stripped)) {
+          const val = evalSafeArithmetic(stripped);
+          if (val === 'DIV_ZERO') return `Division by zero isn't defined in math — try a non-zero divisor!`;
+          if (val !== null) return `${stripped} = ${fmtN(val)}`;
         }
         return null;
       }
 
+      const RIYA_KB = [
+        { keys: ['photosynthesis', 'chlorophyll', 'plant food'], ans: `Photosynthesis is how green plants make glucose (food) inside chloroplasts using sunlight, carbon dioxide (CO₂), and water (H₂O), releasing oxygen (O₂):\n6CO₂ + 6H₂O + sunlight → C₆H₁₂O₆ + 6O₂` },
+        { keys: ['gravity', 'gravitation', 'newton'], ans: `Gravity is the attractive force between objects with mass — keeping us on Earth and planets orbiting the Sun.\nIsaac Newton's 3 Laws of Motion:\n1) Inertia: objects keep their state unless a net force acts.\n2) F = m × a (Force = mass × acceleration).\n3) Every action has an equal and opposite reaction.` },
+        { keys: ['water cycle', 'evaporation', 'condensation', 'precipitation'], ans: `The Water Cycle moves water continuously:\n1) Evaporation: Sun heats water into vapor.\n2) Condensation: Vapor cools into clouds.\n3) Precipitation: Rain, snow, or hail falls.\n4) Collection: Water gathers in rivers, lakes, and oceans.` },
+        { keys: ['solar system', 'planet', 'planets', 'sun', 'mercury', 'venus', 'mars', 'jupiter', 'saturn'], ans: `Our Solar System has 8 planets orbiting the Sun in order:\nMercury, Venus (hottest & Morning Star), Earth, Mars (Red Planet), Jupiter (largest), Saturn (famous rings), Uranus, and Neptune!` },
+        { keys: ['cell', 'mitochondria', 'nucleus', 'organelle'], ans: `Cells are the basic building blocks of all living organisms:\n• Nucleus: control center holding DNA\n• Mitochondria: powerhouse making energy (ATP)\n• Cytoplasm: jelly-like fluid\n• Cell membrane: regulates what enters/leaves (plants also have a rigid cell wall & chloroplasts).` },
+        { keys: ['heart', 'blood', 'circulation', 'oxygenated'], ans: `The human heart has 4 chambers (2 upper atria, 2 lower ventricles). Arteries carry blood away from the heart, veins return blood to the heart, and red blood cells carry oxygen via hemoglobin while white blood cells fight infections.` },
+        { keys: ['digest', 'stomach', 'intestine'], ans: `Digestion breaks food into absorbable nutrients: Mouth (saliva/amylase) → Esophagus → Stomach (acid + enzymes) → Small Intestine (most nutrient absorption) → Large Intestine (water absorption).` },
+        { keys: ['respiration', 'lungs', 'breathing'], ans: `Respiration releases energy from glucose! Breathing brings O₂ into lung alveoli and removes CO₂; cellular respiration converts glucose + oxygen into energy, water, and CO₂.` },
+        { keys: ['atom', 'molecule', 'element', 'periodic', 'proton', 'electron'], ans: `Matter is made of atoms! An atom has a nucleus of positive Protons (+) and neutral Neutrons (0), orbited by negative Electrons (−). Elements combine to form molecules like H₂O (water) and CO₂.` },
+        { keys: ['acid', 'base', 'ph', 'litmus', 'neutral'], ans: `Acids vs Bases (pH scale 0–14):\n• Acids (pH < 7): sour taste, turn blue litmus red (e.g., lemon juice, vinegar).\n• Neutral (pH = 7): pure water.\n• Bases (pH > 7): bitter/soapy feel, turn red litmus blue (e.g., soap, baking soda).` },
+        { keys: ['states of matter', 'solid', 'liquid', 'gas', 'evaporate'], ans: `Three common states of matter:\n• Solid: fixed shape & volume (tightly packed particles).\n• Liquid: fixed volume, takes container shape.\n• Gas: no fixed shape or volume, spreads freely.` },
+        { keys: ['electricity', 'circuit', 'current', 'voltage', 'ohm', 'magnet'], ans: `Electric current (measured in Amperes) flows through a closed circuit driven by voltage (Volts). Ohm's Law: V = I × R (Voltage = Current × Resistance). Conductors (copper, aluminum) let current pass; insulators (rubber, plastic) block it.` },
+        { keys: ['light', 'reflection', 'refraction', 'prism', 'rainbow'], ans: `Light travels in straight lines at ~300,000 km/s! Reflection bounces light off mirrors (angle of incidence = angle of reflection); Refraction bends light when moving between mediums (air to glass/water); Dispersion splits white light into 7 rainbow colors (VIBGYOR).` },
+        { keys: ['noun', 'verb', 'adjective', 'adverb', 'pronoun', 'preposition', 'conjunction', 'grammar', 'tense'], ans: `Parts of Speech Cheat Sheet:\n• Noun: person, place, thing, idea (Rose, Delhi, joy)\n• Pronoun: replaces a noun (she, they, it)\n• Verb: action or state (run, think, is)\n• Adjective: describes a noun (bright star)\n• Adverb: modifies verb/adj (quickly, very)\n• Preposition: shows position/relation (on, under, in)\n• Conjunction: joins words/clauses (and, but, because).` },
+        { keys: ['essay', 'paragraph', 'letter', 'writing', 'speech'], ans: `Great Essay / Paragraph Formula (PEEL):\n1) Hook & Topic Sentence: state your main idea clearly.\n2) Explain & Give Evidence: add 2–3 real facts or examples.\n3) Link / Conclude: wrap up with a memorable takeaway.\nTip: Keep sentences clear, vary starters, and proofread spelling!` },
+        { keys: ['pythagoras', 'triangle', 'area', 'perimeter', 'volume', 'circle', 'formula'], ans: `Essential Math Formulas:\n• Rectangle: Area = l × b | Perimeter = 2(l + b)\n• Square: Area = s² | Perimeter = 4s\n• Triangle: Area = ½ × base × height | Angles sum = 180°\n• Circle: Area = πr² | Circumference = 2πr\n• Pythagoras (right triangle): a² + b² = c²\n• Algebra: (a + b)² = a² + 2ab + b² | (a − b)² = a² − 2ab + b²` },
+        { keys: ['fraction', 'decimal', 'ratio', 'percentage'], ans: `Fractions, Decimals & Percentages are 3 ways to show parts of a whole:\n• ½ = 0.5 = 50%\n• ¼ = 0.25 = 25%\n• ¾ = 0.75 = 75%\n• To convert fraction → %, multiply by 100!` },
+        { keys: ['india', 'constitution', 'democracy', 'capital', 'republic', 'independence'], ans: `Quick Civics & India GK:\n• Capital of India: New Delhi (28 States & 8 Union Territories)\n• Constitution of India adopted: Nov 26, 1949; came into force: Jan 26, 1950 (Republic Day)\n• Independence Day: Aug 15, 1947\n• National Anthem ("Jana Gana Mana"): Rabindranath Tagore.` },
+        { keys: ['computer', 'cpu', 'ram', 'rom', 'binary', 'coding', 'programming', 'html', 'python', 'javascript'], ans: `Computer & Coding Basics:\n• CPU: the processor ("brain") executing instructions\n• RAM: fast temporary working memory; ROM: permanent startup firmware\n• Binary: base-2 language using 0 and 1\n• Web Trio: HTML (structure), CSS (style), JavaScript (interactivity).` },
+        { keys: ['artificial intelligence', 'what is ai', 'machine learning'], ans: `Artificial Intelligence (AI) is technology that helps computers recognize patterns, understand language or images, solve problems, and assist people! Ask me to solve math, check class updates, analyze an uploaded photo/file, or run a study quiz!` },
+        { keys: ['study tip', 'pomodoro', 'focus', 'exam', 'revision', 'timetable', 'time table'], ans: `Smart Study Routine:\n1) Try 25 min focused study + 5 min break (Pomodoro).\n2) Test yourself with active recall instead of just rereading.\n3) Teach a concept aloud in simple words.\n4) Review tough topics right after class and sleep well before exams!` }
+      ];
+
       function answerRiya(q0) {
         const user = currentUser();
         const uName = user ? user.name : 'friend';
-        const q = String(q0 || '').trim().toLowerCase();
+        const raw = String(q0 || '').trim();
+        const q = raw.toLowerCase();
+        if (!q) return `Type a question or upload a photo, audio clip, video, or note — I'm ready to help, ${uName}!`;
+
         const recentBot = state.riyaMessages.filter(m => m.role === 'riya').slice(-5).map(m => m.text);
         const pickFresh = (pool) => {
           const fresh = pool.filter(item => !recentBot.includes(item));
@@ -5803,141 +6141,220 @@
           return src[Math.floor(Math.random() * src.length)];
         };
 
-        const mathAns = trySolveMath(q0);
+        // Handle follow-ups on last riddle or quiz
+        if (ui.riyaLastRiddle && /\b(answer|reveal|solution|tell me|what is it|give up)\b/.test(q)) {
+          const r = ui.riyaLastRiddle;
+          ui.riyaLastRiddle = null;
+          return `The riddle answer is: "${r.a}"! Ask for "another riddle" anytime.`;
+        }
+        if (ui.riyaLastRiddle && /\bhint\b/.test(q)) {
+          return `Hint: ${ui.riyaLastRiddle.hint}`;
+        }
+        if (ui.riyaLastQuiz && (q.length <= 24 || /\b(answer|check|option|a|b|c|d)\b/.test(q))) {
+          const qz = ui.riyaLastQuiz;
+          const letterMap = { a: 0, b: 1, c: 2, d: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+          const cleanToken = q.replace(/[^a-z0-9]/g, '');
+          const rightAns = qz.opts[qz.ans];
+          if (cleanToken in letterMap || q.includes(rightAns.toLowerCase()) || /\b(answer|reveal)\b/.test(q)) {
+            ui.riyaLastQuiz = null;
+            if (/\b(answer|reveal)\b/.test(q)) return `The correct answer is ${String.fromCharCode(65 + qz.ans)}) ${rightAns}! Say "quiz me" for the next question.`;
+            const picked = cleanToken in letterMap ? letterMap[cleanToken] : (q.includes(rightAns.toLowerCase()) ? qz.ans : -1);
+            if (picked === qz.ans) return `Spot on, ${uName}! "${rightAns}" is right! Want another question? Just say "quiz me"!`;
+            if (picked >= 0) return `Nice try! You picked ${qz.opts[picked]}, and the right answer is ${String.fromCharCode(65 + qz.ans)}) ${rightAns}. Say "quiz me" for another!`;
+          }
+        }
+
+        // Handle "summarize: ..." pasted text
+        if (q.startsWith('summarize:') || q.startsWith('summarise:') || q.startsWith('summary:')) {
+          const body = raw.slice(raw.indexOf(':') + 1).trim();
+          if (body.length < 20) return `Paste a paragraph after "summarize:" and I'll pull out the key points for you!`;
+          const sents = body.split(/(?<=[.!?])\s+/).filter(Boolean);
+          const summary = sents.slice(0, 3).map(s => '• ' + s.trim()).join('\n');
+          return `Quick Summary (${sents.length} sentence(s), ${body.split(/\s+/).length} words):\n${summary}`;
+        }
+
+        // Exact math solver
+        const mathAns = trySolveMath(raw);
         if (mathAns) return mathAns;
 
+        // Greetings & polite chat
         if (/^(hi+|he+y+|hello+|namaste|hii+|yo+|sup|good morning|good afternoon|good evening)\b/.test(q)) {
           return pickFresh([
-            `Hey ${uName}! Welcome back to RoseVerse — I'm RIA. Want me to check today's notices, badges, challenges, or help solve a question?`,
-            `Namaste ${uName}! I'm RIA, ready to help Rose 7. Ask me about math, science, upcoming events, birthdays, or chat tricks!`,
-            `Hi ${uName}! Nice to see you here. Currently there are ${state.announcements.filter(isNoticeActive).length} notice(s) and ${state.studyMaterials.length} study note(s) saved for Rose 7.`
+            `Hey ${uName}! Welcome to RoseVerse — I'm RIA. Ask me about Rose 7 notices, upcoming birthdays, math problems, science topics, or say "quiz me"!`,
+            `Namaste ${uName}! I'm RIA, ready to help Rose 7. You can also attach a photo, audio note, or study file for instant analysis!`,
+            `Hi ${uName}! Right now Rose 7 has ${state.announcements.filter(isNoticeActive).length} active notice(s) and ${state.studyMaterials.length} study note(s). What can I check for you?`
           ]);
         }
 
-        if (q.includes('who are you') || q.includes('your name') || q === 'ria' || q === 'riya' || q.includes('what can you do')) {
-          return pickFresh([
-            `I'm RIA, your Rose 7 guide & study buddy! I check notices, Memory Lane, birthdays, Achievement Vault badges, Class Challenges, and solve quick math.`,
-            `Hi! I'm RIA! Think of me as your pocket study buddy & RoseVerse guide for Rose 7 notices, calendars, yearbooks, quizzes, and fun!`
-          ]);
+        if (q.includes('who are you') || q.includes('your name') || q === 'ria' || q === 'riya' || q.includes('what can you do') || q === 'help') {
+          return `I'm RIA, your Rose 7 study buddy & school guide! Here's what I can do right now:\n• Check Rose 7 Notice Board, Birthdays, Calendar Events, Achievement Vault & Challenges\n• Solve multi-step math, percentages, tables, equations & unit conversions\n• Explain Science, Math, English grammar, History/Geography & Computer topics\n• Inspect uploaded photos, camera snaps, videos, audio clips & text files\n• Run quick quizzes & brain-teasing riddles!`;
         }
 
         if (q.includes('how are you') || q.includes('kaise ho') || q.includes("what's up") || q.includes('whats up')) {
           return pickFresh([
             `Doing sparkling great in Rose 7, ${uName}! What are we learning or checking today?`,
-            `Feeling bright and 100% snack-powered, ${uName}! Need study notes, a badge update, or a Rose 7 calendar check?`
+            `100% charged and ready to help, ${uName}! Want to try a math challenge, study note, or riddle?`
           ]);
         }
 
         if (/^(thanks|thank you|thx|ty|ok+|okay|cool|nice|great|bye|goodbye)\b/.test(q)) {
           return pickFresh([
             `You're welcome, ${uName}! Ping me anytime in Ask RIA whenever you need help.`,
-            `Glad to help, ${uName}! Have an awesome time in Rose 7.`,
-            `Anytime, ${uName}! Don't forget to tap my petals on the home page if you want a laugh!`
+            `Glad to help, ${uName}! Keep shining in Rose 7.`,
+            `Anytime, ${uName}! Tap "New Chat" anytime for a fresh topic.`
           ]);
         }
 
-        if (q.includes('joke') || q.includes('funny') || q.includes('riddle')) {
+        // Interactive Quizzes & Riddles
+        if (q.includes('quiz') || q.includes('test me') || q.includes('question me')) {
+          const item = QUIZ_QUESTIONS[Math.floor(Math.random() * QUIZ_QUESTIONS.length)];
+          ui.riyaLastQuiz = item;
+          return `Rose 7 Quick Quiz:\n${item.q}\n` + item.opts.map((o, idx) => `${String.fromCharCode(65 + idx)}) ${o}`).join('\n') + `\n\nReply with A, B, C, or D (or type "answer" to reveal)!`;
+        }
+
+        if (q.includes('riddle') || (ui.riyaLastTopic === 'riddle' && /\b(another|more|next)\b/.test(q))) {
+          const item = RIDDLE_BANK[Math.floor(Math.random() * RIDDLE_BANK.length)];
+          ui.riyaLastRiddle = item;
+          ui.riyaLastTopic = 'riddle';
+          return `Riddle Time:\n"${item.q}"\n\nSay "hint" for a clue or "answer" when you're ready!`;
+        }
+
+        if (q.includes('joke') || q.includes('funny') || (ui.riyaLastTopic === 'joke' && /\b(another|more|next)\b/.test(q))) {
+          ui.riyaLastTopic = 'joke';
           return pickFresh([
             `Why was the math book sad? Because it had too many problems!`,
             `Why did the biology student break up with the physics student? They had no chemistry!`,
-            `Riddle: What has keys that open no locks, space without a room, and lets you enter without going inside? A keyboard!`,
             `Why are obtuse angles always so sad? Because they're never right!`,
-            `Teacher: "Why is your homework inside a freezer?" Student: "Because you said make it cool!"`
+            `Teacher: "Why is your homework inside a freezer?" Student: "Because you said make it cool!"`,
+            `What kind of tree fits in your hand? A palm tree!`
           ]);
         }
 
-        if (q.includes('fact') || q.includes('science fact') || q.includes('motivat') || q.includes('quote')) {
+        if (q.includes('fact') || q.includes('motivat') || q.includes('quote')) {
+          ui.riyaLastTopic = 'fact';
           return pickFresh([
-            `Fun fact: Venus spins backwards compared to almost every other planet in our solar system — so the sun rises in the west there!`,
+            `Fun fact: Venus spins backwards compared to almost every other planet — so the Sun rises in the west there!`,
             `Fun fact: Your heart beats roughly 100,000 times a day, pumping blood through nearly 96,000 km of vessels.`,
             `Study boost: Reviewing notes for 10 minutes right after class helps your brain remember up to 3x more!`,
-            `Fun fact: Honey never spoils — archaeologists have found 3,000-year-old honey in tombs that is still edible!`
+            `Fun fact: Honey never spoils — archaeologists have found 3,000-year-old honey that is still edible!`,
+            `Quote: "Small daily steps in Rose 7 add up to big achievements by the end of the year!"`
           ]);
         }
 
-        if (q.includes('announcement') || q.includes('homework') || q.includes('notice')) {
-          const active = state.announcements.filter(isNoticeActive);
-          if (!active.length) return `No active notices posted yet, ${uName}. Open Notice Board anytime for Rose 7 updates.`;
-          const top = active.slice(0, 3).map((a, i) => `${i + 1}) [${a.priority || 'Normal'}] "${a.title}": ${a.body}`).join(' | ');
-          return `Latest Rose 7 notice(s): ${top}`;
+        // Rose 7 live data queries
+        if (q.includes('announcement') || q.includes('notice') || q.includes('circular')) {
+          const active = state.announcements.filter(isNoticeActive).slice().sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+          if (!active.length) return `No active notices posted right now, ${uName}. Open Notice Board anytime for Rose 7 updates.`;
+          const lines = active.slice(0, 4).map((a, i) => `${i + 1}) ${a.pinned ? '[Pinned] ' : ''}[${a.category || 'General'} • ${a.priority || 'Normal'}] ${a.title}: ${a.body}`);
+          return `Latest Rose 7 Notice(s) (${active.length} active):\n${lines.join('\n')}`;
+        }
+
+        if (q.includes('homework') || q.includes('assignment')) {
+          const hw = state.announcements.filter(a => isNoticeActive(a) && ((a.category || '').toLowerCase() === 'homework' || (a.title + ' ' + a.body).toLowerCase().includes('homework')));
+          const ch = (state.challenges || []);
+          if (!hw.length && !ch.length) return `No pending homework notices found right now — check Notice Board or Study Zone to be sure!`;
+          return [
+            hw.length ? `Homework Notice(s):\n` + hw.slice(0, 3).map(a => `• ${a.title}: ${a.body}`).join('\n') : '',
+            ch.length ? `Active Class Challenge(s): ${ch.slice(0, 3).map(c => `"${c.title}" (due ${fmtDate(c.deadline)})`).join(', ')}` : ''
+          ].filter(Boolean).join('\n\n');
         }
 
         if (q.includes('study') || q.includes('note') || q.includes('material')) {
           const matchedSubj = STUDY_SUBJECTS.slice(1).find(s => q.includes(s.toLowerCase()) || (s === 'Mathematics' && q.includes('math')));
           const list = matchedSubj ? state.studyMaterials.filter(m => m.subject === matchedSubj) : state.studyMaterials;
-          if (!list.length) return matchedSubj ? `No ${matchedSubj} study notes saved yet, ${uName} — ask a Rose 7 teacher to add one or ask me a ${matchedSubj} question directly!` : 'No study notes added yet. Open Study Zone to get started, or ask me a Science, Math, or English question right here!';
-          return `Found ${list.length} ${matchedSubj || ''} study note(s): ${list.slice(0, 3).map(m => `"${m.title}" (${m.subject})`).join(', ')}.`;
+          if (!list.length) return matchedSubj ? `No ${matchedSubj} study notes uploaded yet, ${uName} — ask a Rose 7 teacher or ask me a ${matchedSubj} question right here!` : 'No study notes added yet. Open Study Zone anytime, or ask me a Math, Science, or English question directly!';
+          return `Found ${list.length} ${matchedSubj || 'Rose 7'} study note(s):\n` + list.slice(0, 4).map(m => `• ${m.title} (${m.subject})${m.description ? ': ' + m.description.slice(0, 90) : ''}`).join('\n');
         }
 
         if (q.includes('report')) {
           const mine = user && user.role !== 'teacher'
-            ? state.reports.filter(r => r.shared && (r.studentUid === user.id || r.studentName.toLowerCase() === user.name.toLowerCase()))
+            ? state.reports.filter(r => r.shared && (r.studentUid === user.id || (r.studentName || '').toLowerCase() === (user.name || '').toLowerCase()))
             : state.reports;
-          if (!mine.length) return `There are ${state.reports.length} total report card(s) in RoseVerse, and none assigned to you yet. Open Report Cards in the navigation to check anytime.`;
-          return `You have ${mine.length} report card(s)! Latest (${mine[0].monthLabel}): Progress — "${mine[0].progress}", Strengths — "${mine[0].qualities}".`;
+          if (!mine.length) return `There are ${state.reports.length} report card(s) saved in RoseVerse, and none shared with your profile yet. Check Report Cards anytime!`;
+          return `You have ${mine.length} report card(s)! Latest (${mine[0].monthLabel || 'Recent'}): Progress — "${mine[0].progress}", Strengths — "${mine[0].qualities}".`;
         }
 
         if (q.includes('badge') || q.includes('vault') || q.includes('achieve') || q.includes('challenge')) {
           const myB = user ? (state.achievements || []).filter(a => a.studentId === user.id || (a.studentName || '').toLowerCase() === (user.name || '').toLowerCase()) : [];
-          const chCount = (state.challenges || []).length;
-          return `Achievement Vault & Challenges: You have ${myB.length} badge(s) earned (${(state.achievements || []).length} total in Rose 7) and there are ${chCount} active weekly challenge(s). Check Achievement Vault or Class Challenges in Explore!`;
+          const myBadgeNames = myB.slice(0, 4).map(a => {
+            const b = ACHIEVEMENT_BADGES.find(x => x.id === a.badgeId);
+            return b ? b.name : (a.badgeName || 'Badge');
+          });
+          const chs = state.challenges || [];
+          const doneCh = user ? chs.filter(c => Array.isArray(c.completedBy) && c.completedBy.includes(user.id)).length : 0;
+          return `Achievement Vault & Challenges:\n• Your earned badges: ${myB.length}${myBadgeNames.length ? ' (' + myBadgeNames.join(', ') + ')' : ''}\n• Rose 7 total badges awarded: ${(state.achievements || []).length}\n• Weekly Class Challenges: ${chs.length} active (${doneCh} completed by you)${chs.length ? ' — latest: "' + chs[0].title + '" due ' + fmtDate(chs[0].deadline) : ''}.`;
         }
 
         if (q.includes('appreciat') || q.includes('kind')) {
           const ap = (state.appreciations || []).filter(a => a.approved);
           if (!ap.length) return `No public appreciation notes published yet — open Appreciation Wall to brighten someone's day in Rose 7!`;
-          return `There are ${ap.length} appreciation note(s) on the wall! Latest for ${ap[0].to}: "${ap[0].message}".`;
+          return `Appreciation Wall (${ap.length} note(s)):\n` + ap.slice(0, 3).map(a => `• For ${a.to} [${a.category}]: "${a.message}"`).join('\n');
         }
 
-        if (q.includes('memor') || q.includes('photo') || q.includes('yearbook')) {
+        if (q.includes('memor') || q.includes('yearbook')) {
           if (!state.memories.length) return `No Memory Lane moments published yet. Teachers can post official Rose 7 memories with multi-photo layouts!`;
-          return `Memory Lane has ${state.memories.length} Rose 7 moment(s) saved and ready in the ${currentAcademicYear()} Digital Yearbook! Latest: "${state.memories[0].title || state.memories[0].caption}".`;
+          const ybCount = state.memories.filter(m => m.inYearbook !== false).length;
+          return `Memory Lane has ${state.memories.length} Rose 7 moment(s) (${ybCount} featured in the ${currentAcademicYear()} Digital Yearbook)!\nLatest: "${state.memories[0].title || state.memories[0].caption}" (${fmtDate(state.memories[0].eventDate || state.memories[0].at)}).`;
         }
 
-        if (q.includes('event') || q.includes('calendar') || q.includes('capsule') || q.includes('time')) {
+        if (q.includes('event') || q.includes('calendar') || q.includes('capsule') || q.includes('schedule')) {
+          const today = todayKey();
+          const upcomingEvs = (state.events || []).filter(ev => !ev.date || ev.date >= today).slice().sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
           const days = Math.max(0, Math.ceil((new Date(state.capsuleDate).getTime() - Date.now()) / 86400000));
-          const evTxt = state.events.length ? `Next calendar item: "${state.events[0].title}" on ${fmtDate(state.events[0].date)}.` : 'No upcoming calendar events added yet.';
-          return `School Calendar & Time Capsule: ${evTxt} Time Capsule "${state.capsuleTitle}" opens in ${days} day(s) with ${state.capsuleEntries.length} sealed letter(s).`;
+          const evTxt = upcomingEvs.length
+            ? `Upcoming Calendar Event(s):\n` + upcomingEvs.slice(0, 3).map(e => `• ${e.title} — ${fmtDate(e.date)}${e.time ? ' at ' + e.time : ''}`).join('\n')
+            : `No upcoming calendar events scheduled after today.`;
+          return `${evTxt}\n\nTime Capsule "${state.capsuleTitle}" opens in ${days} day(s) with ${state.capsuleEntries.length} sealed letter(s).`;
         }
 
         if (q.includes('birthday') || q.includes('bday') || q.includes('dob')) {
           const upcoming = state.users.map(u => ({ u, d: daysUntilBirthday(u.dob) })).filter(x => x.d !== null).sort((a, b) => a.d - b.d);
-          if (upcoming.length) {
-            const first = upcoming[0];
-            if (first.d === 0) return `Happy Birthday today to ${first.u.name}! Open Birthday Corner to sign the wall or create a custom Birthday Card!`;
-            return `Next Rose 7 birthday is ${first.u.name} in ${first.d} day(s)! Open Birthday Corner to post wishes and prepare a card.`;
-          }
-          return `No birthdays added yet. Add your DOB under Profile -> Edit & Privacy so Rose 7 can celebrate your countdown in Birthday Corner!`;
+          if (!upcoming.length) return `No birthdays added yet! Add your date of birth under Profile -> Edit Profile so Rose 7 can count down to your birthday in Birthday Corner.`;
+          const todayList = upcoming.filter(x => x.d === 0);
+          const head = todayList.length
+            ? `Happy Birthday today to ${todayList.map(x => x.u.name).join(' & ')}! Open Birthday Corner to sign the wall or design a Birthday Card!`
+            : `Upcoming Rose 7 Birthdays:`;
+          const list = upcoming.slice(0, 4).map(x => `• ${x.u.name} — ${x.d === 0 ? 'TODAY!' : 'in ' + x.d + ' day(s)'}`).join('\n');
+          return `${head}\n${list}`;
         }
 
-        if (q.includes('teacher') || q.includes('classmate') || q.includes('roster') || q.includes('member') || q.includes('classroom') || q.includes('who is in')) {
+        if (q.includes('teacher') || q.includes('classmate') || q.includes('roster') || q.includes('member') || q.includes('classroom') || q.includes('who is in') || q.includes('rose 7')) {
           const teachers = state.users.filter(u => u.role === 'teacher').map(u => u.name);
           const students = state.users.filter(u => u.role !== 'teacher').map(u => u.name);
-          return `RoseVerse runs 1 active classroom: Rose 7! It has ${teachers.length} teacher(s)${teachers.length ? ' (' + teachers.join(', ') + ')' : ''} and ${students.length} student(s). Visit Rose 7 Directory to see everyone!`;
+          return `RoseVerse runs 1 classroom: Rose 7!\n• Teachers (${teachers.length}): ${teachers.length ? teachers.join(', ') : 'None listed yet'}\n• Students (${students.length}): ${students.length ? students.slice(0, 8).join(', ') + (students.length > 8 ? '…' : '') : 'None listed yet'}`;
         }
 
         if (q.includes('whisper') || q.includes('private') || q.includes('chat') || q.includes('poll')) {
-          return `In Class Chat, type /whisper to pick a classmate privately, or tap the + attach button to drop a Live Poll, Class Note, image, video, or audio clip!`;
+          return `In Class Chat, type /whisper to message a classmate privately, or tap the + attach button to post a Live Poll, Class Note, image, video, audio clip, or document!`;
+        }
+
+        if (q.includes('nav') || q.includes('custom') || q.includes('bottom bar') || q.includes('install') || q.includes('home screen')) {
+          return `Open Profile -> My Settings and tap "Customize Bottom Nav Bar" to drag-and-drop or swap your 4 navigation tabs (RIA AI stays centered!). You can also tap "Install Site" in Settings to add RoseVerse to your home screen.`;
         }
 
         if (q.includes('haptic') || q.includes('vibrat') || q.includes('sound') || q.includes('music')) {
-          return `Open Profile -> Sounds & Studio to customize UI, Notification, Achievement, Challenge, and Birthday sounds cleanly!`;
+          return `Open Profile -> Sounds & Studio to adjust UI, Notification, Achievement, Challenge, and Birthday sounds cleanly!`;
         }
 
-        if (q.includes('profile') || q.includes('avatar') || q.includes('bio') || q.includes('name') || q.includes('privacy')) {
-          return `Open Profile -> Edit & Privacy to update your Name, Bio, DOB, custom photo, or toggle your Digital Yearbook photo privacy!`;
+        if (q.includes('profile') || q.includes('avatar') || q.includes('bio') || q.includes('privacy')) {
+          return `Open Profile -> Edit & Privacy to update your Name, Bio, DOB, custom photo, or Digital Yearbook photo privacy!`;
         }
 
-        if (q.includes('photosynthesis')) return `Photosynthesis is how green plants make food (glucose) using sunlight, carbon dioxide (CO₂), and water (H₂O) inside chlorophyll, releasing oxygen (O₂)!`;
-        if (q.includes('heart') || q.includes('blood')) return `The human heart has 4 chambers (2 atria, 2 ventricles) and pumps oxygenated blood around the body while sending deoxygenated blood to the lungs.`;
-        if (q.includes('acid') || q.includes('base')) return `Acids taste sour and turn blue litmus red (pH < 7); bases feel soapy, taste bitter, and turn red litmus blue (pH > 7). Neutral water has pH 7!`;
-        if (q.includes('noun') || q.includes('verb') || q.includes('adjective')) return `Quick grammar check: a Noun names a person/place/thing, a Verb shows action or state, and an Adjective describes a noun!`;
-        if (q.includes('area') || q.includes('perimeter') || q.includes('triangle')) return `Handy formulas: Rectangle Perimeter = 2(l + b), Rectangle Area = l × b, Triangle Area = ½ × base × height, Circle Circumference = 2πr.`;
+        // Scored Curriculum Knowledge Base
+        let bestKb = null, bestScore = 0;
+        for (const item of RIYA_KB) {
+          let score = 0;
+          for (const k of item.keys) {
+            if (q.includes(k)) score += k.includes(' ') ? 3 : 2;
+          }
+          if (score > bestScore) { bestScore = score; bestKb = item; }
+        }
+        if (bestKb && bestScore >= 2) return bestKb.ans;
 
+        // Contextual follow-up if user asks a very short prompt
         return pickFresh([
-          `Here's what I spotted for "${q0.slice(0, 42)}": try asking me about "latest notices", "badges and challenges", "birthdays", "25% of 160", or a Science/English topic!`,
-          `Good question, ${uName}! I can look up Rose 7 notices, Memory Lane, birthdays, Achievement Vault, School Calendar events, or calculate quick math.`,
-          `Hmm, I'm not sure about "${q0.slice(0, 36)}" yet — try asking "tell me a joke", "photosynthesis", "upcoming events", or "how to whisper"!`
+          `I heard "${raw.slice(0, 48)}"! While I don't have a specific note stored on that exact phrase yet, here's how I can help right away:\n• Rose 7 live info: ask "latest notices", "upcoming birthdays", "my badges", or "events"\n• Math solver: try "(18 + 6) * 4", "20% of 450", "table of 12", or "solve 2x + 4 = 14"\n• Study Q&A & files: ask a Science/Grammar question, say "quiz me", or attach a photo/document!`,
+          `Good question, ${uName}! Try asking me:\n• "Latest notices" or "Upcoming birthdays"\n• Math like "15% of 240", "area of circle radius 7", or "is 97 prime"\n• Science/English topics (like "photosynthesis", "Newton's laws", "parts of speech"), "quiz me", or upload a photo/file to inspect!`
         ]);
       }
 
@@ -6239,6 +6656,58 @@
               <button type="button" class="btn-3d btn-lilac btn-sm" data-act="close-modal">${ico('close', 16)}<span>Close</span></button>
             </div>
           </div>`;
+        } else if (m.type === 'nav-customizer') {
+          title = 'Customize Bottom Nav Bar';
+          const barIds = getBottomNavTabs();
+          const barSet = new Set(barIds);
+          const boxItems = CUSTOM_NAV_CATALOG.filter(item => !barSet.has(item.id));
+          const sel = ui.navCustSelected;
+          const slotHtml = (slotIdx) => {
+            const meta = CUSTOM_NAV_CATALOG.find(c => c.id === barIds[slotIdx]) || CUSTOM_NAV_CATALOG[0];
+            const isPicked = sel && sel.from === 'bar' && sel.val === slotIdx;
+            return `<button type="button" class="nav-cust-slot ${isPicked ? 'picked' : ''}" draggable="true" data-cust-bar-slot="${slotIdx}" data-act="nav-pick-slot" data-slot="${slotIdx}">
+              <span class="medallion medallion-circle" style="width:34px;height:34px;background:rgba(139,92,246,0.22);color:#c4b5fd;border-color:rgba(167,139,250,0.4);">${ico(meta.icon, 17)}</span>
+              <span>${esc(meta.shortLabel)}</span>
+            </button>`;
+          };
+          body = `<div class="col" style="gap:16px;">
+            <div class="card card-lilac col" style="gap:10px;">
+              <div class="row-between" style="flex-wrap:wrap;gap:8px;">
+                <div>
+                  <h3 class="font-head">Active Bottom Bar</h3>
+                  <div class="muted">Drag any button onto a slot — or tap two buttons to swap. Replaced buttons move back to the Tool Box.</div>
+                </div>
+                <button type="button" class="chip" data-act="nav-cust-reset">${ico('refresh', 14)}<span>Reset Default</span></button>
+              </div>
+              <div class="nav-cust-bar">
+                ${slotHtml(0)}
+                ${slotHtml(1)}
+                <div class="nav-cust-slot fixed" title="RIA AI stays permanent in center">
+                  <span class="medallion medallion-circle" style="width:34px;height:34px;background:rgba(255,255,255,0.22);color:#fff;border-color:rgba(255,255,255,0.5);">${ico('sparkles', 17)}</span>
+                  <span>RIA AI</span>
+                  <span style="font-size:9px;font-weight:800;opacity:0.86;text-transform:uppercase;letter-spacing:0.04em;">Permanent</span>
+                </div>
+                ${slotHtml(2)}
+                ${slotHtml(3)}
+              </div>
+            </div>
+            <div class="col" style="gap:8px;">
+              <div class="row-between">
+                <h3 class="font-head">Navigation Tool Box (${boxItems.length})</h3>
+                ${sel ? `<span class="tag-pill" style="background:rgba(251,191,36,0.22);color:#fde68a;">Now tap a target slot to swap!</span>` : ''}
+              </div>
+              <div class="nav-cust-box">
+                ${boxItems.map(item => {
+                  const isPicked = sel && sel.from === 'box' && sel.val === item.id;
+                  return `<button type="button" class="nav-cust-chip ${isPicked ? 'picked' : ''}" draggable="true" data-cust-box-id="${esc(item.id)}" data-act="nav-pick-box" data-id="${esc(item.id)}">
+                    <span class="medallion medallion-circle" style="width:30px;height:30px;background:rgba(56,189,248,0.18);color:#7dd3fc;border-color:rgba(56,189,248,0.36);flex-shrink:0;">${ico(item.icon, 15)}</span>
+                    <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(item.label)}</span>
+                  </button>`;
+                }).join('')}
+              </div>
+            </div>
+            <button type="button" class="btn-3d btn-shimmer" data-act="close-modal">${ico('check', 17)}<span>Done</span></button>
+          </div>`;
         } else if (m.type === 'notifs') {
           title = 'Notifications';
           body = `<div class="col"><button type="button" class="chip" data-act="mark-notifs-read">${ico('check', 15)}<span>Mark all read</span></button>${state.notifications.length ? state.notifications.map(n => `<div class="setting-row" style="flex-direction:column;align-items:flex-start;gap:2px;border-color:${n.read ? 'rgba(129,140,248,0.18)' : 'var(--aqua-bright)'};"><strong>${esc(n.title)}</strong><div class="muted">${esc(n.body)}</div></div>`).join('') : `<div class="muted" style="text-align:center;padding:12px;">You're all caught up!</div>`}</div>`;
@@ -6353,13 +6822,55 @@
         { id: 'profile', icon: 'user', label: 'Profile & Settings' }
       ];
       const ALL_TABS = SIDE_TABS.concat([{ id: 'explore', icon: 'grid', label: 'Explore RoseVerse' }]);
-      const MOBILE_FIXED_TABS = [
-        { id: 'home', icon: 'home', label: 'Home', act: 'go-tab' },
-        { id: 'chat', icon: 'chat', label: 'Chat', act: 'go-tab' },
-        { id: 'riya', icon: 'sparkles', label: 'RIA AI', act: 'open-riya', riaLocked: true },
-        { id: 'explore', icon: 'grid', label: 'Explore', act: 'go-tab' },
-        { id: 'profile', icon: 'user', label: 'Profile', act: 'go-tab', profileLocked: true }
+      const DEFAULT_BOTTOM_NAV_TABS = ['home', 'chat', 'explore', 'profile'];
+      const CUSTOM_NAV_CATALOG = [
+        { id: 'home', icon: 'home', label: 'Home', shortLabel: 'Home' },
+        { id: 'chat', icon: 'chat', label: 'Class Chat', shortLabel: 'Chat' },
+        { id: 'explore', icon: 'grid', label: 'Explore', shortLabel: 'Explore' },
+        { id: 'profile', icon: 'user', label: 'Profile', shortLabel: 'Profile' },
+        { id: 'notices', icon: 'megaphone', label: 'Notice Board', shortLabel: 'Notices' },
+        { id: 'memories', icon: 'camera', label: 'Memory Lane', shortLabel: 'Memories' },
+        { id: 'birthdays', icon: 'cake', label: 'Birthday Corner', shortLabel: 'Birthdays' },
+        { id: 'appreciation', icon: 'heartFill', label: 'Appreciation', shortLabel: 'Wall' },
+        { id: 'vault', icon: 'award', label: 'Achievement Vault', shortLabel: 'Vault' },
+        { id: 'challenges', icon: 'compass', label: 'Class Challenges', shortLabel: 'Challenges' },
+        { id: 'calendar', icon: 'calendar', label: 'School Calendar', shortLabel: 'Calendar' },
+        { id: 'yearbook', icon: 'layers', label: 'Digital Yearbook', shortLabel: 'Yearbook' },
+        { id: 'study', icon: 'book', label: 'Study Zone', shortLabel: 'Study' },
+        { id: 'reports', icon: 'report', label: 'Report Cards', shortLabel: 'Reports' },
+        { id: 'fun', icon: 'gamepad', label: 'Fun Arcade', shortLabel: 'Arcade' },
+        { id: 'roster', icon: 'users', label: 'Rose 7 Directory', shortLabel: 'Directory' }
       ];
+      function getBottomNavTabs() {
+        const validIds = new Set(CUSTOM_NAV_CATALOG.map(c => c.id));
+        const raw = state && state.prefs && Array.isArray(state.prefs.bottomNavTabs) ? state.prefs.bottomNavTabs : [];
+        const clean = [];
+        raw.forEach(id => { if (validIds.has(id) && !clean.includes(id) && clean.length < 4) clean.push(id); });
+        DEFAULT_BOTTOM_NAV_TABS.forEach(id => { if (!clean.includes(id) && clean.length < 4) clean.push(id); });
+        return clean.slice(0, 4);
+      }
+      function getMobileNavItems() {
+        const slots = getBottomNavTabs().map(id => {
+          const meta = CUSTOM_NAV_CATALOG.find(c => c.id === id) || CUSTOM_NAV_CATALOG[0];
+          return { id: meta.id, icon: meta.icon, label: meta.shortLabel, act: 'go-tab' };
+        });
+        return [
+          slots[0],
+          slots[1],
+          { id: 'riya', icon: 'sparkles', label: 'RIA AI', act: 'open-riya', riaCenter: true },
+          slots[2],
+          slots[3]
+        ];
+      }
+      function getTabDirection(fromTab, toTab) {
+        const order = window.innerWidth <= 1023
+          ? getMobileNavItems().filter(t => t.act === 'go-tab').map(t => t.id).concat(SIDE_TABS.map(t => t.id))
+          : SIDE_TABS.map(t => t.id).concat(['explore']);
+        const i1 = order.indexOf(fromTab);
+        const i2 = order.indexOf(toTab);
+        if (i1 >= 0 && i2 >= 0 && i1 !== i2) return i2 > i1 ? 'next' : 'prev';
+        return 'next';
+      }
 
       let splashTimer = null;
       function render() {
@@ -6385,7 +6896,7 @@
           return;
         }
         const user = currentUser();
-        if (!user) { root.innerHTML = renderAuth(); return; }
+        if (!user) { ui.riyaOpen = false; renderRiyaOverlay(); root.innerHTML = renderAuth(); return; }
 
         const unseenBadges = getUnseenBadges(user);
         if (unseenBadges.length && !ui.unlockBadgeId && !ui.modal && !ui.lightbox) {
@@ -6406,7 +6917,7 @@
         const isFsChat = ui.tab === 'chat';
 
         root.innerHTML = isFsChat
-          ? `${viewHtml}${renderModal()}${renderMediaLightbox()}${renderBadgeUnlockModal()}${renderRiyaDrawer()}`
+          ? `${viewHtml}${renderModal()}${renderMediaLightbox()}${renderBadgeUnlockModal()}`
           : `<div class="app-shell">
               <aside class="side-rail">
                 <div class="brand-lockup" data-logo-tap="1" style="cursor:pointer;">${renderMascot(user.role === 'teacher' ? 'bookworm' : 'happy', 42)}<div><div class="brand-title">RoseVerse</div><div class="brand-sub">${user.role === 'teacher' ? 'Teacher Studio • Rose 7' : 'Rose 7 • 1 Classroom'}</div></div></div>
@@ -6428,26 +6939,33 @@
                   <span class="sync-pill cloud"><span class="sync-dot"></span><span>${rvSupabase.status === 'syncing' ? 'Syncing…' : 'Live'}</span></span>
                   <button type="button" class="ico-btn" data-act="cycle-backdrop" aria-label="Switch backdrop" title="Switch backdrop">${ico('film', 18)}</button>
                   <button type="button" class="ico-btn" data-act="open-notifs" aria-label="Notifications" style="position:relative;">${ico('bell', 18)}${unread ? `<span style="position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:999px;background:#dc2626;color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px;">${unread}</span>` : ''}</button>
-                  <button type="button" class="riya-header-chip" data-act="open-riya"><span class="riya-fab-orb">${ico('sparkles', 14)}</span><span>RIA AI</span></button>
                   <button type="button" class="chip" data-act="go-tab" data-tab="profile" style="padding:4px 10px 4px 5px;min-height:40px;">${renderAvatar(user, 28, '#38bdf8')}<span style="font-weight:700;font-size:13px;">${esc(user.name)}</span></button>
                 </div>
               </header>
               <main class="main-area">${viewHtml}</main>
             </div>
-            <nav class="bottom-nav" aria-label="Primary navigation">${MOBILE_FIXED_TABS.map(t => {
+            <nav class="bottom-nav" aria-label="Primary navigation">${getMobileNavItems().map(t => {
               const cls = ['nav-btn'];
-              if (t.riaLocked) cls.push('ria-locked');
-              if (t.profileLocked) cls.push('profile-locked');
+              if (t.riaCenter) cls.push('ria-center-btn');
               if (t.act === 'go-tab' && ui.tab === t.id) cls.push('active');
-              const isLocked = !!(t.riaLocked || t.profileLocked);
-              return `<button type="button" class="${cls.join(' ')}" data-act="${t.act}" ${t.act === 'go-tab' ? `data-tab="${t.id}"` : ''} ${isLocked ? `aria-label="${esc(t.label)} (Locked)"` : ''}><span class="nav-ico">${ico(t.icon, 19)}${isLocked ? `<span class="nav-lock-badge" aria-hidden="true">${ico('lock', 9)}</span>` : ''}</span><span>${t.label}</span></button>`;
+              return `<button type="button" class="${cls.join(' ')}" data-act="${t.act}" ${t.act === 'go-tab' ? `data-tab="${t.id}"` : ''}><span class="nav-ico">${ico(t.icon, 19)}</span><span>${t.label}</span></button>`;
             }).join('')}</nav>
             ${renderModal()}
             ${renderMediaLightbox()}
-            ${renderBadgeUnlockModal()}
-            ${renderRiyaDrawer()}`;
+            ${renderBadgeUnlockModal()}`;
+        if (ui.swipeDir) {
+          const ve = root.querySelector('.view-enter');
+          if (ve) ve.classList.add('swipe-' + ui.swipeDir);
+        }
         const cb = document.getElementById('chat-messages-box'); if (cb) cb.scrollTop = cb.scrollHeight;
-        const rl = document.getElementById('riya-log'); if (rl) rl.scrollTop = rl.scrollHeight;
+        const riyaBox = document.getElementById('riya-overlay-root');
+        if (riyaBox) {
+          if (!ui.riyaOpen) {
+            if (riyaBox.innerHTML) riyaBox.innerHTML = '';
+          } else if (!riyaBox.innerHTML) {
+            renderRiyaOverlay();
+          }
+        }
       }
 
       /* ---- Hidden Easter Eggs & Gyro/Motion Interactive Engine ---- */
@@ -6516,7 +7034,7 @@
             ui.unlockBadgeId = null; saveState(); haptics.tick(); render(); return;
           }
           if (ui.modal) { if (ui.modal.type === 'camera') stopCamera(); ui.modal = null; haptics.tick(); render(); return; }
-          if (ui.riyaOpen) { ui.riyaOpen = false; haptics.tick(); render(); return; }
+          if (ui.riyaOpen) { ui.riyaOpen = false; ui.riyaAttachOpen = false; ui.riyaRailOpen = false; haptics.tick(); renderRiyaOverlay(); return; }
         }
         const k = String(e.key || '').length === 1 ? e.key.toLowerCase() : e.key;
         if (k === konamiSeq[konamiIdx]) {
@@ -6545,7 +7063,7 @@
 
         const bd = e.target && e.target.getAttribute ? e.target.getAttribute('data-backdrop') : null;
         if (bd === 'modal') { if (ui.modal && ui.modal.type === 'camera') stopCamera(); ui.modal = null; haptics.tick(); render(); return; }
-        if (bd === 'riya') { ui.riyaOpen = false; haptics.tick(); render(); return; }
+        if (bd === 'riya') { ui.riyaOpen = false; ui.riyaAttachOpen = false; ui.riyaRailOpen = false; haptics.tick(); renderRiyaOverlay(); return; }
 
         const mc = e.target.closest('[data-mascot-tap]');
         if (mc) {
@@ -6583,10 +7101,10 @@
         const act = el.getAttribute('data-act'), user = currentUser();
 
         if (act === 'dismiss-splash') { clearTimeout(splashTimer); splashTimer = null; ui.splashDone = true; haptics.tap(); render(); }
-        else if (act === 'skip-cutscene') { state.cutsceneSeen = true; saveState(); haptics.portal(); triggerPortalWarp('Welcome to RoseVerse'); render(); }
+        else if (act === 'skip-cutscene') { state.cutsceneSeen = true; saveState(); haptics.portal(); triggerPageSwipe('next'); smoothRender('next'); }
         else if (act === 'cutscene-next') {
           if (ui.cutsceneStep < 2) { ui.cutsceneStep++; sfx.crystalChime(); haptics.pop(); render(); }
-          else { state.cutsceneSeen = true; saveState(); haptics.celebrate(); triggerPortalWarp('Rose 7'); triggerFx('petals'); render(); }
+          else { state.cutsceneSeen = true; saveState(); haptics.celebrate(); triggerPageSwipe('next'); triggerFx('petals'); smoothRender('next'); }
         } else if (act === 'replay-cutscene') { state.cutsceneSeen = false; ui.cutsceneStep = 0; ui.cutsceneOpen = false; ui.splashDone = true; saveState(); haptics.tap(); render(); }
         else if (act === 'auth-mode') { ui.authMode = el.getAttribute('data-mode'); sfx.pop(); haptics.tap(); render(); }
         else if (act === 'auth-back') { ui.authMode = 'welcome'; sfx.pop(); haptics.tick(); render(); }
@@ -6594,18 +7112,12 @@
         else if (act === 'forgot-pw') { haptics.tap(); toast('Ask your teacher or tap Continue as Student / Teacher to create a new account!'); }
         else if (act === 'go-tab') {
           const nextTab = el.getAttribute('data-tab');
-          const tabNames = {
-            home: 'Home', notices: 'Notice Board', chat: 'Class Chat', memories: 'Memory Lane',
-            birthdays: 'Birthday Corner', appreciation: 'Appreciation Wall', vault: 'Achievement Vault',
-            challenges: 'Class Challenges', calendar: 'School Calendar', yearbook: 'Digital Yearbook',
-            study: 'Study Zone', reports: 'Report Cards', fun: 'Fun Arcade',
-            roster: 'Rose 7 Directory', explore: 'Explore Hub', profile: 'Profile & Settings'
-          };
           if (nextTab !== ui.tab) {
-            ui.tab = nextTab; ui.riaTipIdx = 0; haptics.portal();
-            if (nextTab !== 'chat') triggerPortalWarp(tabNames[nextTab] || 'RoseVerse');
-            else { sfx.nav(); if (rvSupabase.isConfigured()) rvSupabase.pullAll(true); }
-            smoothRender(); return;
+            const dir = getTabDirection(ui.tab, nextTab);
+            ui.tab = nextTab; haptics.portal();
+            triggerPageSwipe(dir);
+            if (nextTab === 'chat' && rvSupabase.isConfigured()) rvSupabase.pullAll(true);
+            smoothRender(dir); return;
           } else { sfx.nav(); haptics.tick(); }
           render();
         }
@@ -6621,8 +7133,15 @@
           const found = BACKDROP_SCENES.find(s => s.id === sid);
           if (found) { state.prefs.backdropScene = found.id; saveState(); sfx.crystalChime(); haptics.pop(); toast('Backdrop: ' + found.name); render(); }
         }
-        else if (act === 'ria-next-tip') { ui.riaTipIdx = (ui.riaTipIdx || 0) + 1; sfx.pop(); haptics.tap(); render(); }
-        else if (act === 'profile-tab') { ui.profileTab = el.getAttribute('data-ptab') || 'overview'; sfx.pop(); haptics.tap(); smoothRender(); }
+        else if (act === 'profile-tab') {
+          const pOrder = ['overview', 'customize', 'audio'];
+          const prevP = ui.profileTab || 'overview';
+          const nextP = el.getAttribute('data-ptab') || 'overview';
+          if (nextP !== prevP) {
+            const dir = pOrder.indexOf(nextP) >= pOrder.indexOf(prevP) ? 'next' : 'prev';
+            ui.profileTab = nextP; haptics.tap(); triggerPageSwipe(dir); smoothRender(dir);
+          }
+        }
         else if (act === 'open-group') { ui.activeGroupId = el.getAttribute('data-id'); ui.mobileChatInConvo = true; chatRoomAnimTick++; sfx.pop(); haptics.tap(); render(); }
         else if (act === 'chat-back') { ui.mobileChatInConvo = false; haptics.tick(); render(); }
         else if (act === 'toggle-attach') { ui.showAttachDock = !ui.showAttachDock; sfx.pop(); haptics.tap(); render(); }
@@ -6960,39 +7479,86 @@
         } else if (act === 'logout') { state.currentUserId = null; ui.authMode = 'welcome'; saveState(true); haptics.tap(); render(); }
         else if (act === 'delete-account' && user) { rvDatastore.savePhoto(user.id, ''); state.users = state.users.filter(u => u.id !== user.id); state.currentUserId = null; ui.authMode = 'welcome'; saveState(true); haptics.error(); toast('Account deleted.'); render(); }
         /* RIA Assistant */
-        else if (act === 'open-riya') { ensureRiyaThreads(); ui.riyaOpen = true; ui.riyaAttachOpen = false; sfx.pop(); haptics.pop(); render(); const ri = document.getElementById('riya-input'); if (ri) ri.focus(); }
-        else if (act === 'close-riya') { ui.riyaOpen = false; ui.riyaAttachOpen = false; ui.riyaRailOpen = false; haptics.tick(); render(); }
-        else if (act === 'riya-toggle-rail') { ui.riyaRailOpen = !ui.riyaRailOpen; sfx.pop(); haptics.tick(); render(); }
-        else if (act === 'riya-toggle-attach') { ui.riyaAttachOpen = !ui.riyaAttachOpen; sfx.pop(); haptics.tap(); render(); }
-        else if (act === 'riya-clear-att') { ui.riyaPendingAttachment = null; haptics.tick(); render(); }
+        else if (act === 'open-riya') { ensureRiyaThreads(); ui.riyaOpen = true; ui.riyaAttachOpen = false; ui.riyaRailOpen = false; sfx.pop(); haptics.pop(); renderRiyaOverlay(); const ri = document.getElementById('riya-input'); if (ri) ri.focus(); }
+        else if (act === 'close-riya') { ui.riyaOpen = false; ui.riyaAttachOpen = false; ui.riyaRailOpen = false; haptics.tick(); renderRiyaOverlay(); }
+        else if (act === 'riya-toggle-rail') { ui.riyaRailOpen = !ui.riyaRailOpen; sfx.pop(); haptics.tick(); renderRiyaOverlay(); }
+        else if (act === 'riya-toggle-attach') { ui.riyaAttachOpen = !ui.riyaAttachOpen; sfx.pop(); haptics.tap(); renderRiyaOverlay(); }
+        else if (act === 'riya-clear-att') { ui.riyaPendingAttachment = null; haptics.tick(); renderRiyaOverlay(); }
         else if (act === 'riya-new-thread') {
           const nid = uid('riya_t');
           state.riyaThreads.unshift({ id: nid, title: 'New Chat', at: Date.now() });
           state.activeRiyaThreadId = nid;
-          state.riyaMessages.push({ id: uid('rw'), threadId: nid, role: 'riya', text: "Fresh chat ready! Upload a photo, camera snap, video, audio clip, or file — or ask me anything." });
-          ui.riyaPendingAttachment = null; ui.riyaAttachOpen = false; ui.riyaRailOpen = false;
-          saveState(); sfx.pop(); haptics.tap(); render();
+          state.riyaMessages.push({ id: uid('rw'), threadId: nid, role: 'riya', text: "Fresh chat ready! Ask about Rose 7 notices, birthdays, math, science, quizzes — or attach a photo, video, audio clip, or file." });
+          ui.riyaPendingAttachment = null; ui.riyaAttachOpen = false; ui.riyaRailOpen = false; ui.riyaThinking = false;
+          saveState(); sfx.pop(); haptics.tap(); renderRiyaOverlay();
+          const ri = document.getElementById('riya-input'); if (ri) ri.focus();
         }
-        else if (act === 'riya-select-thread') { state.activeRiyaThreadId = el.getAttribute('data-tid'); ui.riyaRailOpen = false; saveState(); sfx.pop(); haptics.tap(); render(); }
+        else if (act === 'riya-select-thread') { state.activeRiyaThreadId = el.getAttribute('data-tid'); ui.riyaRailOpen = false; ui.riyaAttachOpen = false; saveState(); sfx.pop(); haptics.tap(); renderRiyaOverlay(); }
         else if (act === 'riya-del-thread') {
           const dtid = el.getAttribute('data-tid');
           state.riyaThreads = state.riyaThreads.filter(t => t.id !== dtid);
           state.riyaMessages = state.riyaMessages.filter(m => m.threadId !== dtid);
-          ensureRiyaThreads(); saveState(); haptics.tick(); render();
+          ensureRiyaThreads(); saveState(); haptics.tick(); renderRiyaOverlay();
         }
         else if (act === 'riya-quick') {
           const q = el.getAttribute('data-q') || '';
-          if (q) {
+          if (q && !ui.riyaThinking) {
             const tid = ensureRiyaThreads();
             const th = state.riyaThreads.find(t => t.id === tid);
             if (th && th.title === 'New Chat') th.title = q.slice(0, 26);
             state.riyaMessages.push({ id: uid('rq'), threadId: tid, role: 'user', text: q });
-            state.riyaMessages.push({ id: uid('ra'), threadId: tid, role: 'riya', text: answerRiya(q) });
-            saveState(); sfx.receive(); haptics.tap(); render();
-            const ri = document.getElementById('riya-input'); if (ri) ri.focus();
+            ui.riyaThinking = true; ui.riyaThinkingThreadId = tid;
+            sfx.send(); haptics.tap(); renderRiyaOverlay();
+            setTimeout(() => {
+              try {
+                state.riyaMessages.push({ id: uid('ra'), threadId: tid, role: 'riya', text: answerRiya(q) });
+              } catch (err) {
+                state.riyaMessages.push({ id: uid('ra'), threadId: tid, role: 'riya', text: "I'm ready to help, " + (user ? user.name : 'friend') + "! Try asking about notices, birthdays, or math." });
+              } finally {
+                ui.riyaThinking = false; ui.riyaThinkingThreadId = '';
+              }
+              saveState(); sfx.receive(); renderRiyaOverlay();
+              const ri = document.getElementById('riya-input'); if (ri) ri.focus();
+            }, 220);
           }
         }
-        else if (act === 'speak-riya') { const bw = document.getElementById('bday-wish-input'); haptics.tap(); speakRiya(bw ? bw.value : el.getAttribute('data-text')); }
+        else if (act === 'speak-riya') { const bw = document.getElementById('bday-wish-input'); haptics.tap(); speakRiya(bw ? bw.value : el.getAttribute('data-text'), el.getAttribute('data-mid')); }
+        else if (act === 'nav-pick-slot') {
+          const slotIdx = parseInt(el.getAttribute('data-slot'), 10);
+          if (isNaN(slotIdx) || slotIdx < 0 || slotIdx > 3) return;
+          const sel = ui.navCustSelected;
+          const cur = getBottomNavTabs().slice();
+          if (!sel) {
+            ui.navCustSelected = { from: 'bar', val: slotIdx }; sfx.pop(); haptics.tick(); render();
+          } else if (sel.from === 'bar') {
+            if (sel.val !== slotIdx) {
+              const tmp = cur[sel.val]; cur[sel.val] = cur[slotIdx]; cur[slotIdx] = tmp;
+              state.prefs.bottomNavTabs = cur; saveState(true); sfx.pop(); haptics.tap(); toast('Bottom bar order updated!');
+            }
+            ui.navCustSelected = null; render();
+          } else if (sel.from === 'box') {
+            cur[slotIdx] = sel.val;
+            state.prefs.bottomNavTabs = cur; ui.navCustSelected = null; saveState(true); sfx.pop(); haptics.tap(); toast('Button placed on bar! Old button stored in Tool Box.'); render();
+          }
+        }
+        else if (act === 'nav-pick-box') {
+          const boxId = el.getAttribute('data-id');
+          if (!boxId) return;
+          const sel = ui.navCustSelected;
+          const cur = getBottomNavTabs().slice();
+          if (!sel) {
+            ui.navCustSelected = { from: 'box', val: boxId }; sfx.pop(); haptics.tick(); render();
+          } else if (sel.from === 'bar') {
+            cur[sel.val] = boxId;
+            state.prefs.bottomNavTabs = cur; ui.navCustSelected = null; saveState(true); sfx.pop(); haptics.tap(); toast('Button placed on bar! Old button stored in Tool Box.'); render();
+          } else {
+            ui.navCustSelected = sel.val === boxId ? null : { from: 'box', val: boxId }; sfx.pop(); haptics.tick(); render();
+          }
+        }
+        else if (act === 'nav-cust-reset') {
+          state.prefs.bottomNavTabs = DEFAULT_BOTTOM_NAV_TABS.slice();
+          ui.navCustSelected = null; saveState(true); sfx.pop(); haptics.tap(); toast('Reset to default bottom nav bar!'); render();
+        }
         /* Install & Utility Modals */
         else if (act === 'trigger-install') {
           if (ui.deferredInstallPrompt) {
@@ -7049,13 +7615,8 @@
           const ms = document.getElementById('mem-search-input'); if (ms) { ms.focus(); ms.setSelectionRange(pos, pos); }
         }
         if (e.target.id === 'riya-input') {
-          const had = (ui.riyaInput || '').trim().length > 0;
           ui.riyaInput = e.target.value;
-          const hasNow = ui.riyaInput.trim().length > 0;
-          if (had !== hasNow) {
-            const pos = e.target.selectionStart; render();
-            const ri = document.getElementById('riya-input'); if (ri) { ri.focus(); ri.setSelectionRange(pos, pos); }
-          }
+          syncRiyaActionBtn();
         }
         if (e.target.id === 'scramble-input') { ui.scrambleGuess = e.target.value; }
         if (e.target.id === 'bday-name-input' && ui.modal && ui.modal.type === 'bday-card') {
@@ -7122,7 +7683,9 @@
         }
         const rk = e.target.getAttribute('data-riya-file');
         if (rk && e.target.files[0]) {
-          const file = e.target.files[0]; if (file.size > 6 * 1024 * 1024) { toast('File is too large (max 6 MB).', 'error'); return; }
+          const file = e.target.files[0];
+          e.target.value = '';
+          if (file.size > 6 * 1024 * 1024) { toast('File is too large (max 6 MB).', 'error'); return; }
           const isTextLike = rk === 'file' && (/\.(txt|md|csv|json|js|py|html|css|xml|log)$/i.test(file.name) || (file.type || '').startsWith('text/'));
           const r = new FileReader();
           r.onload = () => {
@@ -7132,7 +7695,8 @@
               ui.riyaPendingAttachment = { kind: rk, name: file.name, size: file.size, mime: file.type || rk, dataUrl: r.result };
             }
             ui.riyaAttachOpen = false;
-            sfx.pop(); haptics.pop(); toast(file.name + ' ready! Ask RIA anything about it.'); render();
+            sfx.pop(); haptics.pop(); toast(file.name + ' ready! Ask RIA anything about it.'); renderRiyaOverlay();
+            const ri = document.getElementById('riya-input'); if (ri) ri.focus();
           };
           if (isTextLike) r.readAsText(file);
           else r.readAsDataURL(file);
@@ -7254,6 +7818,7 @@
           render(); return;
         }
         if (form.id === 'riya-form') {
+          if (ui.riyaThinking) return;
           const inp = document.getElementById('riya-input');
           const rawQ = (inp && inp.value.trim()) || (ui.riyaInput || '').trim();
           const att = ui.riyaPendingAttachment;
@@ -7261,17 +7826,27 @@
           const q = rawQ || `Inspect this ${att.kind}: ${att.name}`;
           const tid = ensureRiyaThreads();
           const th = state.riyaThreads.find(t => t.id === tid);
-          if (th && th.title === 'New Chat') th.title = q.slice(0, 26);
-          state.riyaMessages.push({ id: uid('rq'), threadId: tid, role: 'user', text: q, attachment: att ? Object.assign({}, att) : null });
-          ui.riyaInput = ''; ui.riyaPendingAttachment = null; ui.riyaAttachOpen = false; ui.riyaThinking = true;
-          sfx.send(); haptics.tap(); render();
+          if (th && (th.title === 'New Chat' || th.title === 'Rose 7 Study Chat') && rawQ) th.title = q.slice(0, 28);
+          const msgId = uid('rq');
+          const savedAtt = await prepareRiyaAttachmentForSave(msgId, att);
+          state.riyaMessages.push({ id: msgId, threadId: tid, role: 'user', text: q, attachment: savedAtt });
+          ui.riyaInput = ''; ui.riyaPendingAttachment = null; ui.riyaAttachOpen = false;
+          ui.riyaThinking = true; ui.riyaThinkingThreadId = tid;
+          sfx.send(); haptics.tap(); renderRiyaOverlay();
           setTimeout(async () => {
-            const reply = att ? await analyzeMediaForRiya(att, rawQ) : answerRiya(q);
+            let reply = '';
+            try {
+              reply = att ? await analyzeMediaForRiya(att, rawQ) : answerRiya(q);
+            } catch (err) {
+              reply = "Oops, I hit a tiny snag analyzing that — try asking again or phrasing it differently!";
+            } finally {
+              ui.riyaThinking = false;
+              ui.riyaThinkingThreadId = '';
+            }
             state.riyaMessages.push({ id: uid('ra'), threadId: tid, role: 'riya', text: reply });
-            ui.riyaThinking = false;
-            saveState(); sfx.receive(); render();
+            saveState(); sfx.receive(); renderRiyaOverlay();
             const ri = document.getElementById('riya-input'); if (ri) ri.focus();
-          }, att ? 420 : 280);
+          }, att ? 320 : 220);
           return;
         }
         if (form.id === 'profile-customize-form' && user) {
@@ -7515,6 +8090,89 @@
           haptics.celebrate(); ui.modal = null; saveState(true); render();
         }
       });
+
+      // Drag & Drop for Customize Bottom Nav Bar (slots & Tool Box)
+      document.addEventListener('dragstart', (e) => {
+        const slotEl = e.target.closest && e.target.closest('[data-cust-bar-slot]');
+        const boxEl = e.target.closest && e.target.closest('[data-cust-box-id]');
+        if (slotEl) {
+          ui.navCustDrag = { from: 'bar', val: parseInt(slotEl.getAttribute('data-cust-bar-slot'), 10) };
+          if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'bar:' + ui.navCustDrag.val); }
+        } else if (boxEl) {
+          ui.navCustDrag = { from: 'box', val: boxEl.getAttribute('data-cust-box-id') };
+          if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'box:' + ui.navCustDrag.val); }
+        }
+      });
+      document.addEventListener('dragover', (e) => {
+        if (!ui.navCustDrag) return;
+        const target = e.target.closest && (e.target.closest('[data-cust-bar-slot]') || e.target.closest('[data-cust-box-id]'));
+        if (target) { e.preventDefault(); target.classList.add('drag-over'); }
+      });
+      document.addEventListener('dragleave', (e) => {
+        const target = e.target.closest && (e.target.closest('[data-cust-bar-slot]') || e.target.closest('[data-cust-box-id]'));
+        if (target) target.classList.remove('drag-over');
+      });
+      document.addEventListener('drop', (e) => {
+        if (!ui.navCustDrag) return;
+        const slotEl = e.target.closest && e.target.closest('[data-cust-bar-slot]');
+        const boxEl = e.target.closest && e.target.closest('[data-cust-box-id]');
+        if (!slotEl && !boxEl) return;
+        e.preventDefault();
+        const drag = ui.navCustDrag;
+        ui.navCustDrag = null;
+        ui.navCustSelected = null;
+        const cur = getBottomNavTabs().slice();
+        if (slotEl) {
+          const targetSlot = parseInt(slotEl.getAttribute('data-cust-bar-slot'), 10);
+          if (isNaN(targetSlot) || targetSlot < 0 || targetSlot > 3) return;
+          if (drag.from === 'bar' && drag.val !== targetSlot) {
+            const tmp = cur[drag.val]; cur[drag.val] = cur[targetSlot]; cur[targetSlot] = tmp;
+            state.prefs.bottomNavTabs = cur; saveState(true); sfx.pop(); haptics.tap(); toast('Bottom bar order updated!'); render();
+          } else if (drag.from === 'box') {
+            cur[targetSlot] = drag.val;
+            state.prefs.bottomNavTabs = cur; saveState(true); sfx.pop(); haptics.tap(); toast('Button placed on bar! Old button stored in Tool Box.'); render();
+          }
+        } else if (boxEl && drag.from === 'bar') {
+          const boxId = boxEl.getAttribute('data-cust-box-id');
+          if (boxId) {
+            cur[drag.val] = boxId;
+            state.prefs.bottomNavTabs = cur; saveState(true); sfx.pop(); haptics.tap(); toast('Swapped with Tool Box!'); render();
+          }
+        }
+      });
+      document.addEventListener('dragend', () => {
+        ui.navCustDrag = null;
+        document.querySelectorAll('.drag-over').forEach(x => x.classList.remove('drag-over'));
+      });
+
+      // Touch horizontal swipe gesture across main pages
+      let rvSwipeStart = null;
+      document.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1 || ui.modal || ui.lightbox || ui.riyaOpen || ui.unlockBadgeId) { rvSwipeStart = null; return; }
+        if (e.target.closest && e.target.closest('.scroll-row, .cal-grid, .nav-cust-bar, .nav-cust-box, input, textarea, select, canvas')) { rvSwipeStart = null; return; }
+        rvSwipeStart = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() };
+      }, { passive: true });
+      document.addEventListener('touchend', (e) => {
+        if (!rvSwipeStart || !e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - rvSwipeStart.x;
+        const dy = e.changedTouches[0].clientY - rvSwipeStart.y;
+        const dt = Date.now() - rvSwipeStart.t;
+        rvSwipeStart = null;
+        if (dt > 520 || Math.abs(dx) < 76 || Math.abs(dx) < Math.abs(dy) * 1.55) return;
+        if (ui.tab === 'chat') return;
+        const order = getMobileNavItems().filter(t => t.act === 'go-tab').map(t => t.id);
+        const curIdx = order.indexOf(ui.tab);
+        if (curIdx < 0) return;
+        const nextIdx = dx < 0 ? curIdx + 1 : curIdx - 1;
+        if (nextIdx >= 0 && nextIdx < order.length) {
+          const dir = dx < 0 ? 'next' : 'prev';
+          ui.tab = order[nextIdx];
+          triggerPageSwipe(dir);
+          haptics.tap();
+          if (ui.tab === 'chat' && rvSupabase.isConfigured()) rvSupabase.pullAll(true);
+          smoothRender(dir);
+        }
+      }, { passive: true });
 
       rvSupabase.captureSnapshot(state);
       initAmbientCanvas();
