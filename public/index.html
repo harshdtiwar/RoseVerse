@@ -70,9 +70,13 @@
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
+    html {
       margin: 0; padding: 0; min-height: 100%;
-      background: linear-gradient(155deg, #070614 0%, #100d28 52%, #0a142d 100%);
+      background: #060512;
+    }
+    body {
+      margin: 0; padding: 0; min-height: 100%;
+      background: transparent !important;
       color: var(--text);
       font-family: var(--font-body); font-size: 15px; line-height: 1.5;
       -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
@@ -90,10 +94,11 @@
       transition-duration: 0.001ms !important;
     }
 
-    #ambient-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-    body.in-cutscene #ambient-canvas { display: none !important; }
+    #ambient-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block; }
+    body.in-cutscene #ambient-canvas { display: none !important; opacity: 0 !important; }
     #fx-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1500; pointer-events: none; }
-    #app-root { position: relative; min-height: 100vh; }
+    #app-root { position: relative; z-index: 1; min-height: 100vh; }
+    #riya-overlay-root { position: relative; z-index: 2; }
 
     h1, h2, h3, .font-head { font-family: var(--font-head); margin: 0; letter-spacing: 0.01em; color: var(--text); }
     button, input, textarea, select { font-family: var(--font-ui); color: var(--text); }
@@ -337,10 +342,10 @@
     .splash-screen {
       position: fixed; inset: 0; z-index: 1200;
       background:
-        radial-gradient(circle at 50% 24%, rgba(168, 85, 247, 0.34), transparent 56%),
-        radial-gradient(circle at 20% 72%, rgba(56, 189, 248, 0.18), transparent 48%),
-        linear-gradient(180deg, rgba(22, 10, 51, 0.56) 0%, rgba(42, 17, 94, 0.52) 48%, rgba(19, 9, 43, 0.64) 100%);
-      backdrop-filter: blur(4px);
+        radial-gradient(circle at 50% 24%, rgba(168, 85, 247, 0.24), transparent 56%),
+        radial-gradient(circle at 20% 72%, rgba(56, 189, 248, 0.14), transparent 48%),
+        linear-gradient(180deg, rgba(16, 8, 38, 0.34) 0%, rgba(28, 12, 64, 0.30) 48%, rgba(14, 7, 32, 0.42) 100%);
+      backdrop-filter: blur(2px);
       display: flex; flex-direction: column; align-items: center; justify-content: space-between;
       padding: max(48px, env(safe-area-inset-top)) 20px 0; cursor: pointer; overflow: hidden;
     }
@@ -524,12 +529,12 @@
     .app-shell { display: flex; min-height: 100vh; }
     .side-rail {
       width: 248px; flex-shrink: 0;
-      background: rgba(14, 12, 34, 0.84);
-      backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%);
-      border-right: 1px solid rgba(167, 139, 250, 0.20);
+      background: rgba(14, 12, 34, 0.70);
+      backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+      border-right: 1px solid rgba(167, 139, 250, 0.22);
       padding: 16px 12px; display: flex; flex-direction: column; gap: 4px;
       position: sticky; top: 0; height: 100vh; overflow-y: auto;
-      box-shadow: 8px 0 32px rgba(2, 2, 12, 0.45);
+      box-shadow: 8px 0 32px rgba(2, 2, 12, 0.40);
     }
     .brand-lockup {
       display: flex; align-items: center; gap: 11px; padding: 8px 10px 14px; margin-bottom: 4px;
@@ -641,13 +646,13 @@
 
     .card {
       position: relative; overflow: hidden;
-      background: linear-gradient(155deg, rgba(28, 24, 62, 0.78), rgba(16, 15, 38, 0.84));
-      backdrop-filter: blur(20px) saturate(150%);
-      -webkit-backdrop-filter: blur(20px) saturate(150%);
-      border: 1px solid rgba(167, 139, 250, 0.24);
+      background: linear-gradient(155deg, rgba(24, 21, 56, 0.62), rgba(14, 13, 34, 0.68));
+      backdrop-filter: blur(16px) saturate(145%);
+      -webkit-backdrop-filter: blur(16px) saturate(145%);
+      border: 1px solid rgba(167, 139, 250, 0.26);
       border-radius: var(--radius);
       padding: 18px;
-      box-shadow: 0 14px 32px rgba(3, 2, 16, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      box-shadow: 0 14px 32px rgba(3, 2, 16, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.12);
       transition: transform 0.2s var(--spring), border-color 0.18s ease, box-shadow 0.2s ease;
     }
     .card-click { cursor: pointer; }
@@ -859,22 +864,22 @@
     .fs-chat-shell {
       position: fixed; inset: 0; z-index: 1000;
       display: grid; grid-template-columns: 320px minmax(0, 1fr);
-      background: linear-gradient(155deg, rgba(10, 9, 26, 0.58), rgba(14, 18, 44, 0.62));
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      background: linear-gradient(155deg, rgba(8, 7, 22, 0.22), rgba(12, 16, 40, 0.26));
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
       animation: fsShellIn 0.28s var(--smooth) both;
     }
     .fs-chat-sidebar {
       display: flex; flex-direction: column; min-height: 0;
-      background: rgba(15, 13, 36, 0.66);
+      background: rgba(14, 12, 34, 0.54);
       border-right: 1px solid rgba(167, 139, 250, 0.22);
     }
     .fs-chat-topbar {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: max(10px, env(safe-area-inset-top)) 14px 10px;
       min-height: 60px; flex-shrink: 0;
-      background: rgba(18, 16, 44, 0.72);
+      background: rgba(16, 14, 40, 0.62);
       border-bottom: 1px solid rgba(167, 139, 250, 0.20);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(10px);
     }
     .fs-chat-list { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
     .fs-group-row {
@@ -893,18 +898,18 @@
     .fs-chat-main {
       display: flex; flex-direction: column; min-width: 0; min-height: 0; height: 100%; position: relative;
       background:
-        radial-gradient(circle at 18% 20%, rgba(14, 165, 233, 0.12), transparent 46%),
-        radial-gradient(circle at 82% 76%, rgba(139, 92, 246, 0.14), transparent 50%),
-        rgba(10, 9, 26, 0.48);
+        radial-gradient(circle at 18% 20%, rgba(14, 165, 233, 0.08), transparent 46%),
+        radial-gradient(circle at 82% 76%, rgba(139, 92, 246, 0.10), transparent 50%),
+        rgba(8, 7, 22, 0.22);
     }
     .fs-chat-main.wall-mint {
-      background: radial-gradient(circle at 20% 25%, rgba(16, 185, 129, 0.16), transparent 48%), radial-gradient(circle at 82% 80%, rgba(14, 165, 233, 0.14), transparent 50%), rgba(8, 18, 28, 0.52);
+      background: radial-gradient(circle at 20% 25%, rgba(16, 185, 129, 0.12), transparent 48%), radial-gradient(circle at 82% 80%, rgba(14, 165, 233, 0.10), transparent 50%), rgba(6, 16, 24, 0.24);
     }
     .fs-chat-main.wall-sunset {
-      background: radial-gradient(circle at 18% 22%, rgba(236, 72, 153, 0.16), transparent 48%), radial-gradient(circle at 82% 76%, rgba(139, 92, 246, 0.16), transparent 52%), rgba(18, 10, 30, 0.52);
+      background: radial-gradient(circle at 18% 22%, rgba(236, 72, 153, 0.12), transparent 48%), radial-gradient(circle at 82% 76%, rgba(139, 92, 246, 0.12), transparent 52%), rgba(16, 8, 26, 0.24);
     }
     .fs-chat-main.wall-starlight {
-      background: radial-gradient(circle at 50% 15%, rgba(99, 102, 241, 0.18), transparent 46%), radial-gradient(circle at 20% 80%, rgba(56, 189, 248, 0.14), transparent 46%), rgba(9, 11, 29, 0.54);
+      background: radial-gradient(circle at 50% 15%, rgba(99, 102, 241, 0.14), transparent 46%), radial-gradient(circle at 20% 80%, rgba(56, 189, 248, 0.10), transparent 46%), rgba(8, 10, 26, 0.24);
     }
     .fs-chat-scroll { flex: 1; overflow-y: auto; padding: 18px clamp(12px, 3vw, 32px); display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth; }
     .fs-chat-scroll-inner { width: min(860px, 100%); margin: 0 auto; display: flex; flex-direction: column; gap: 10px; flex: 1; }
@@ -981,8 +986,8 @@
       position: fixed; inset: 0; z-index: 1250;
       width: 100%; height: 100vh; height: 100dvh; max-height: 100dvh; overflow: hidden;
       display: grid; grid-template-columns: 272px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
-      background: linear-gradient(155deg, rgba(10, 9, 26, 0.60), rgba(14, 18, 44, 0.66));
-      backdrop-filter: blur(14px);
+      background: linear-gradient(155deg, rgba(8, 7, 22, 0.30), rgba(12, 16, 40, 0.34));
+      backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
       animation: fadeSlideUp 0.24s var(--smooth) both;
     }
     .fs-ria-main {
@@ -993,7 +998,7 @@
     }
     .fs-ria-rail {
       display: flex; flex-direction: column; min-height: 0; padding: max(14px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom));
-      gap: 10px; background: rgba(15, 13, 36, 0.78);
+      gap: 10px; background: rgba(14, 12, 34, 0.60);
       border-right: 1px solid rgba(167, 139, 250, 0.22); overflow-y: auto;
     }
     .fs-ria-thread {
@@ -1263,14 +1268,14 @@
     .fs-page-shell {
       position: fixed; inset: 0; z-index: 1120;
       display: flex; flex-direction: column;
-      background: linear-gradient(160deg, rgba(9, 8, 24, 0.62) 0%, rgba(17, 14, 44, 0.64) 55%, rgba(10, 20, 46, 0.64) 100%);
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      background: linear-gradient(160deg, rgba(8, 7, 22, 0.34) 0%, rgba(14, 12, 38, 0.36) 55%, rgba(9, 18, 42, 0.38) 100%);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
       animation: fsShellIn 0.22s var(--smooth) both;
     }
     .fs-page-top {
       height: 60px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px;
-      background: rgba(16, 14, 40, 0.72); backdrop-filter: blur(16px);
+      background: rgba(16, 14, 40, 0.62); backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(167, 139, 250, 0.22);
     }
     .fs-page-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 20px 16px max(32px, env(safe-area-inset-bottom)); }
@@ -1446,8 +1451,8 @@
       }
       .side-rail {
         grid-column: 1; grid-row: 1 / -1; width: 248px !important;
-        background: rgba(14, 12, 34, 0.88);
-        backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+        background: rgba(14, 12, 34, 0.72);
+        backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
         border-right: 1px solid rgba(167, 139, 250, 0.22);
         padding: 16px 12px; gap: 3px;
       }
@@ -1455,8 +1460,8 @@
         grid-column: 2; grid-row: 1;
         display: flex; align-items: center; justify-content: space-between; gap: 16px;
         height: 64px; padding: 0 28px; position: sticky; top: 0; z-index: 60;
-        background: rgba(14, 12, 34, 0.82);
-        backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+        background: rgba(14, 12, 34, 0.66);
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
         border-bottom: 1px solid rgba(167, 139, 250, 0.20);
       }
       .main-area { grid-column: 2; grid-row: 2; max-width: 1380px; padding: 24px 32px 64px; }
@@ -2971,6 +2976,7 @@
             dailyArcade: parsed.dailyArcade && parsed.dailyArcade.date === todayKey() ? Object.assign(base.dailyArcade, parsed.dailyArcade) : base.dailyArcade
           });
           if (!parsed.prefs || !parsed.prefs.backdropMode) merged.prefs.backdropMode = 'per-screen';
+          if (!BACKDROP_SCENES.some(s => s.id === merged.prefs.backdropScene)) merged.prefs.backdropScene = 'aurora_lagoon';
           delete merged.spotlights;
           delete merged.memorySubmissions;
           if (!Array.isArray(merged.prefs.bottomNavTabs) || merged.prefs.bottomNavTabs.length !== 4) {
@@ -3319,10 +3325,13 @@
       function initAmbientCanvas() {
         const c = document.getElementById('ambient-canvas'); if (!c) return;
         const ctx = c.getContext('2d');
+        if (!ctx) return;
         const resize = () => {
-          const scale = window.innerWidth >= 1024 ? 0.65 : 0.72;
-          c.width = Math.max(320, Math.round(window.innerWidth * scale));
-          c.height = Math.max(320, Math.round(window.innerHeight * scale));
+          const vw = Math.max(window.innerWidth || 0, document.documentElement.clientWidth || 0, 360);
+          const vh = Math.max(window.innerHeight || 0, document.documentElement.clientHeight || 0, 480);
+          const scale = vw >= 1024 ? 0.68 : 0.78;
+          c.width = Math.max(320, Math.round(vw * scale));
+          c.height = Math.max(320, Math.round(vh * scale));
         };
         window.addEventListener('resize', resize); resize();
 
@@ -3335,14 +3344,14 @@
           };
         });
 
-        const stars = Array.from({ length: 85 }, () => ({ x: Math.random(), y: Math.random(), r: 0.8 + Math.random() * 2.1, p: Math.random() * 6.28, s: 0.4 + Math.random() * 1.3 }));
-        const orbs = Array.from({ length: 38 }, () => ({
-          x: Math.random(), y: Math.random(), sz: 5 + Math.random() * 11,
-          vy: 0.00032 + Math.random() * 0.00072, vx: (Math.random() - 0.5) * 0.00038,
-          rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.028,
+        const stars = Array.from({ length: 92 }, () => ({ x: Math.random(), y: Math.random(), r: 0.9 + Math.random() * 2.4, p: Math.random() * 6.28, s: 0.5 + Math.random() * 1.4 }));
+        const orbs = Array.from({ length: 42 }, () => ({
+          x: Math.random(), y: Math.random(), sz: 6 + Math.random() * 12,
+          vy: 0.00038 + Math.random() * 0.00078, vx: (Math.random() - 0.5) * 0.00042,
+          rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.032,
           ph: Math.random() * 6.28, ci: Math.floor(Math.random() * 4)
         }));
-        const meteors = Array.from({ length: 5 }, () => ({ x: Math.random() * 1.4, y: Math.random() * 0.6, vx: -0.012 - Math.random() * 0.008, vy: 0.006 + Math.random() * 0.005, life: Math.random() }));
+        const meteors = Array.from({ length: 6 }, () => ({ x: Math.random() * 1.4, y: Math.random() * 0.6, vx: -0.013 - Math.random() * 0.009, vy: 0.0065 + Math.random() * 0.005, life: Math.random() }));
 
         let t = 0, lastNow = performance.now();
         function drawLoop(now) {
@@ -3352,42 +3361,47 @@
             else rafPaused = true;
             return;
           }
+          if (c.width < 10 || c.height < 10) resize();
           const dt = Math.min(0.05, Math.max(0.002, ((now || performance.now()) - lastNow) / 1000));
           lastNow = now || performance.now();
           const w = c.width, h = c.height;
           const calm = !!state.prefs.reducedMotion;
           const scKey = getActiveBackdropId() || 'aurora_lagoon';
           const pal = SCENE_MAP[scKey] || SCENE_MAP.aurora_lagoon;
-          t += (calm ? 0.14 : 0.92) * dt;
+          t += (calm ? 0.16 : 0.98) * dt;
           ui.portalBoost *= 0.91;
           if (ui.portalBoost < 0.004) ui.portalBoost = 0;
 
           pointerParallax.x += (pointerParallax.tx - pointerParallax.x) * 0.06;
           pointerParallax.y += (pointerParallax.ty - pointerParallax.y) * 0.06;
-          const px = pointerParallax.x * 26, py = pointerParallax.y * 18;
+          const px = pointerParallax.x * 28, py = pointerParallax.y * 20;
 
-          const g = ctx.createLinearGradient(0, 0, w * 0.45, h);
-          g.addColorStop(0, pal.bg[0]); g.addColorStop(0.55, pal.bg[1]); g.addColorStop(1, pal.bg[2]);
+          const g = ctx.createLinearGradient(0, 0, w * 0.48, h);
+          g.addColorStop(0, pal.bg[0]); g.addColorStop(0.54, pal.bg[1]); g.addColorStop(1, pal.bg[2]);
           ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
 
           /* Flowing video-style volumetric glow ribbons */
-          const gx1 = w * (0.22 + Math.sin(t * 0.35) * 0.14) + px;
-          const gy1 = h * (0.24 + Math.cos(t * 0.28) * 0.12) + py;
-          const r1 = ctx.createRadialGradient(gx1, gy1, 10, gx1, gy1, Math.max(w, h) * 0.56);
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.globalAlpha = 0.85;
+          const gx1 = w * (0.24 + Math.sin(t * 0.36) * 0.16) + px;
+          const gy1 = h * (0.25 + Math.cos(t * 0.29) * 0.14) + py;
+          const r1 = ctx.createRadialGradient(gx1, gy1, 10, gx1, gy1, Math.max(w, h) * 0.62);
           r1.addColorStop(0, pal.a); r1.addColorStop(1, 'rgba(0,0,0,0)');
           ctx.fillStyle = r1; ctx.fillRect(0, 0, w, h);
 
-          const gx2 = w * (0.78 + Math.cos(t * 0.32) * 0.15) - px * 0.8;
-          const gy2 = h * (0.72 + Math.sin(t * 0.25) * 0.14) - py * 0.8;
-          const r2 = ctx.createRadialGradient(gx2, gy2, 10, gx2, gy2, Math.max(w, h) * 0.54);
+          const gx2 = w * (0.76 + Math.cos(t * 0.33) * 0.16) - px * 0.8;
+          const gy2 = h * (0.72 + Math.sin(t * 0.26) * 0.15) - py * 0.8;
+          const r2 = ctx.createRadialGradient(gx2, gy2, 10, gx2, gy2, Math.max(w, h) * 0.60);
           r2.addColorStop(0, pal.b); r2.addColorStop(1, 'rgba(0,0,0,0)');
           ctx.fillStyle = r2; ctx.fillRect(0, 0, w, h);
 
-          const gx3 = w * (0.5 + Math.sin(t * 0.22 + 1.8) * 0.22);
-          const gy3 = h * (0.5 + Math.cos(t * 0.19 + 0.9) * 0.18);
-          const r3 = ctx.createRadialGradient(gx3, gy3, 8, gx3, gy3, Math.max(w, h) * 0.40);
+          const gx3 = w * (0.5 + Math.sin(t * 0.24 + 1.8) * 0.24);
+          const gy3 = h * (0.5 + Math.cos(t * 0.20 + 0.9) * 0.20);
+          const r3 = ctx.createRadialGradient(gx3, gy3, 8, gx3, gy3, Math.max(w, h) * 0.48);
           r3.addColorStop(0, pal.c); r3.addColorStop(1, 'rgba(0,0,0,0)');
           ctx.fillStyle = r3; ctx.fillRect(0, 0, w, h);
+          ctx.restore();
 
           /* 12 Distinct Video Backdrop Cinematic Layers */
           if (pal.mode === 'aurora' || pal.mode === 'waves') {
@@ -3395,13 +3409,19 @@
             const isWave = pal.mode === 'waves';
             for (let b = 0; b < 3; b++) {
               ctx.beginPath();
-              const baseY = h * ((isWave ? 0.46 : 0.24) + b * 0.17);
+              const baseY = h * ((isWave ? 0.44 : 0.22) + b * 0.17);
               ctx.moveTo(0, baseY);
-              for (let x = 0; x <= w; x += 32) {
-                ctx.lineTo(x, baseY + Math.sin(x * (isWave ? 0.007 : 0.0045) + t * (1.05 + b * 0.28) + b * 2) * (isWave ? 26 + b * 10 : 38 + b * 14));
+              for (let x = 0; x <= w; x += 28) {
+                ctx.lineTo(x, baseY + Math.sin(x * (isWave ? 0.0075 : 0.0048) + t * (1.1 + b * 0.30) + b * 2) * (isWave ? 28 + b * 10 : 42 + b * 14));
               }
+              ctx.save();
+              ctx.strokeStyle = pal.pCols[b % pal.pCols.length];
+              ctx.globalAlpha = 0.26;
+              ctx.lineWidth = isWave ? 2.2 : 3.0;
+              ctx.stroke();
+              ctx.restore();
               ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath();
-              const ag = ctx.createLinearGradient(0, baseY - 60, 0, baseY + 140);
+              const ag = ctx.createLinearGradient(0, baseY - 60, 0, baseY + 150);
               ag.addColorStop(0, pal.a);
               ag.addColorStop(1, 'rgba(0,0,0,0)');
               ctx.fillStyle = ag; ctx.fill();
@@ -3412,48 +3432,52 @@
             ctx.translate(w * 0.72 + px * 0.5, -h * 0.08);
             for (let i = 0; i < 6; i++) {
               ctx.save();
-              ctx.rotate(0.45 + i * 0.18 + Math.sin(t * 0.25 + i) * 0.04);
+              ctx.rotate(0.45 + i * 0.18 + Math.sin(t * 0.28 + i) * 0.045);
               const rg = ctx.createLinearGradient(0, 0, 0, h * 1.4);
-              rg.addColorStop(0, 'rgba(255,234,175,0.14)'); rg.addColorStop(1, 'rgba(255,160,180,0)');
-              ctx.fillStyle = rg; ctx.fillRect(-38, 0, 76, h * 1.4);
+              rg.addColorStop(0, pal.pCols[i % pal.pCols.length]);
+              rg.addColorStop(1, 'rgba(255,160,180,0)');
+              ctx.globalAlpha = 0.18;
+              ctx.fillStyle = rg; ctx.fillRect(-42, 0, 84, h * 1.4);
               ctx.restore();
             }
             ctx.restore();
           } else if (pal.mode === 'shooting' && !calm) {
-            meteors.forEach(m => {
+            meteors.forEach((m, idx) => {
               m.x += m.vx; m.y += m.vy; m.life += 0.006;
-              if (m.x < -0.2 || m.y > 1.1 || m.life > 1) { m.x = 0.6 + Math.random() * 0.7; m.y = Math.random() * 0.35; m.life = 0; }
+              if (m.x < -0.2 || m.y > 1.1 || m.life > 1) { m.x = 0.58 + Math.random() * 0.72; m.y = Math.random() * 0.35; m.life = 0; }
               const mx = m.x * w, my = m.y * h;
-              const mg = ctx.createLinearGradient(mx, my, mx + 95, my - 52);
-              mg.addColorStop(0, 'rgba(255,255,255,0.78)'); mg.addColorStop(1, 'rgba(180,150,255,0)');
-              ctx.strokeStyle = mg; ctx.lineWidth = 2.2;
-              ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(mx + 95, my - 52); ctx.stroke();
+              const mg = ctx.createLinearGradient(mx, my, mx + 115, my - 62);
+              mg.addColorStop(0, '#ffffff');
+              mg.addColorStop(0.35, pal.pCols[idx % pal.pCols.length]);
+              mg.addColorStop(1, 'rgba(180,150,255,0)');
+              ctx.strokeStyle = mg; ctx.lineWidth = 2.6;
+              ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(mx + 115, my - 62); ctx.stroke();
             });
           } else if (pal.mode === 'prism') {
             ctx.save();
             ctx.translate(w * 0.5 + px * 0.5, h * 0.45 + py * 0.4);
-            for (let r = 0; r < 4; r++) {
-              const rad = ((t * 42 + r * 90) % 360) + 40;
+            for (let r = 0; r < 5; r++) {
+              const rad = ((t * 48 + r * 76) % 380) + 35;
               ctx.strokeStyle = pal.pCols[r % pal.pCols.length];
-              ctx.globalAlpha = Math.max(0, 0.22 * (1 - rad / 400));
-              ctx.lineWidth = 2.4;
+              ctx.globalAlpha = Math.max(0, 0.34 * (1 - rad / 415));
+              ctx.lineWidth = 2.8;
               ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI * 2); ctx.stroke();
             }
             ctx.restore();
           } else if (pal.mode === 'grid') {
             ctx.save();
             ctx.strokeStyle = pal.pCols[0];
-            ctx.globalAlpha = 0.14;
-            ctx.lineWidth = 1;
-            const horizY = h * 0.56;
-            for (let i = -6; i <= 6; i++) {
+            ctx.globalAlpha = 0.28;
+            ctx.lineWidth = 1.4;
+            const horizY = h * 0.54;
+            for (let i = -7; i <= 7; i++) {
               ctx.beginPath();
               ctx.moveTo(w * 0.5 + i * 32 + px * 0.4, horizY);
-              ctx.lineTo(w * 0.5 + i * 165, h);
+              ctx.lineTo(w * 0.5 + i * 175, h);
               ctx.stroke();
             }
-            for (let r = 0; r < 7; r++) {
-              const p = ((r / 7 + (t * 0.18) % (1 / 7)));
+            for (let r = 0; r < 8; r++) {
+              const p = ((r / 8 + (t * 0.22) % (1 / 8)));
               const y = horizY + Math.pow(p, 1.65) * (h - horizY);
               ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
             }
@@ -3461,13 +3485,13 @@
           } else if (pal.mode === 'vortex') {
             ctx.save();
             ctx.translate(w * 0.5 + px * 0.5, h * 0.5 + py * 0.5);
-            for (let arm = 0; arm < 3; arm++) {
+            for (let arm = 0; arm < 4; arm++) {
               ctx.strokeStyle = pal.pCols[arm % pal.pCols.length];
-              ctx.globalAlpha = 0.16; ctx.lineWidth = 3;
+              ctx.globalAlpha = 0.26; ctx.lineWidth = 3.2;
               ctx.beginPath();
-              for (let a = 0; a < 18; a++) {
-                const ang = a * 0.35 + t * 0.4 + arm * 2.09;
-                const rad = a * (Math.min(w, h) * 0.025);
+              for (let a = 0; a < 20; a++) {
+                const ang = a * 0.34 + t * 0.48 + arm * (Math.PI / 2);
+                const rad = a * (Math.min(w, h) * 0.026);
                 const sx = Math.cos(ang) * rad, sy = Math.sin(ang) * rad * 0.68;
                 if (a === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
               }
@@ -3478,8 +3502,8 @@
 
           /* Soft luminous sparkles */
           stars.forEach(s => {
-            const alpha = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(t * s.s * 1.6 + s.p));
-            ctx.fillStyle = `rgba(224,231,255,${alpha * 0.58})`;
+            const alpha = 0.32 + 0.68 * (0.5 + 0.5 * Math.sin(t * s.s * 1.6 + s.p));
+            ctx.fillStyle = `rgba(224,231,255,${alpha * 0.78})`;
             ctx.beginPath(); ctx.arc(s.x * w + px * 0.25, s.y * h + py * 0.25, s.r, 0, Math.PI * 2); ctx.fill();
           });
 
@@ -3487,16 +3511,16 @@
           if (!calm) {
             const boost = 1 + ui.portalBoost * 3.5;
             orbs.forEach(p => {
-              p.ph += 0.025; p.rot += p.vr;
+              p.ph += 0.026; p.rot += p.vr;
               if (pal.mode === 'firefly') {
-                p.x += Math.sin(p.ph * 0.7) * 0.00055; p.y += Math.cos(p.ph * 0.55) * 0.00045;
+                p.x += Math.sin(p.ph * 0.7) * 0.00062; p.y += Math.cos(p.ph * 0.55) * 0.00050;
               } else if (pal.mode === 'lantern') {
-                p.y -= p.vy * 0.62 * boost; p.x += Math.sin(p.ph) * 0.0003;
+                p.y -= p.vy * 0.66 * boost; p.x += Math.sin(p.ph) * 0.00034;
               } else if (pal.mode === 'vortex') {
-                const ang = p.ph * 0.35;
-                p.x += Math.cos(ang) * 0.0006; p.y += Math.sin(ang) * 0.0005;
+                const ang = p.ph * 0.38;
+                p.x += Math.cos(ang) * 0.00068; p.y += Math.sin(ang) * 0.00056;
               } else {
-                p.y += p.vy * boost; p.x += p.vx + Math.sin(t + p.ph) * 0.00025;
+                p.y += p.vy * boost; p.x += p.vx + Math.sin(t + p.ph) * 0.00028;
               }
               if (p.y > 1.08) { p.y = -0.06; p.x = Math.random(); }
               if (p.y < -0.08) { p.y = 1.06; p.x = Math.random(); }
@@ -3506,25 +3530,25 @@
               const col = pal.pCols[p.ci % pal.pCols.length];
               ctx.save(); ctx.translate(x, y); ctx.rotate(p.rot);
               if (pal.mode === 'firefly' || pal.mode === 'lantern') {
-                const pulse = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(p.ph * 1.8));
-                const fg = ctx.createRadialGradient(0, 0, 1, 0, 0, p.sz * 2.2);
+                const pulse = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(p.ph * 1.8));
+                const fg = ctx.createRadialGradient(0, 0, 1, 0, 0, p.sz * 2.6);
                 fg.addColorStop(0, col); fg.addColorStop(1, 'rgba(255,255,255,0)');
-                ctx.globalAlpha = pulse * 0.58;
-                ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(0, 0, p.sz * 2.2, 0, Math.PI * 2); ctx.fill();
+                ctx.globalAlpha = pulse * 0.78;
+                ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(0, 0, p.sz * 2.6, 0, Math.PI * 2); ctx.fill();
               } else if (pal.mode === 'confetti') {
-                ctx.globalAlpha = 0.48; ctx.fillStyle = col;
-                ctx.fillRect(-p.sz * 0.6, -p.sz * 0.3, p.sz * 1.2, p.sz * 0.6);
+                ctx.globalAlpha = 0.68; ctx.fillStyle = col;
+                ctx.fillRect(-p.sz * 0.65, -p.sz * 0.32, p.sz * 1.3, p.sz * 0.65);
               } else if (pal.mode === 'snow' || pal.mode === 'prism') {
-                ctx.globalAlpha = 0.42; ctx.fillStyle = col;
+                ctx.globalAlpha = 0.60; ctx.fillStyle = col;
                 ctx.beginPath();
-                ctx.moveTo(0, -p.sz * 0.7); ctx.lineTo(p.sz * 0.55, 0); ctx.lineTo(0, p.sz * 0.7); ctx.lineTo(-p.sz * 0.55, 0);
+                ctx.moveTo(0, -p.sz * 0.8); ctx.lineTo(p.sz * 0.62, 0); ctx.lineTo(0, p.sz * 0.8); ctx.lineTo(-p.sz * 0.62, 0);
                 ctx.closePath(); ctx.fill();
               } else if (pal.mode === 'shooting' || pal.mode === 'aurora' || pal.mode === 'grid') {
-                ctx.globalAlpha = 0.30; ctx.fillStyle = col;
-                ctx.beginPath(); ctx.arc(0, 0, p.sz * 0.85, 0, Math.PI * 2); ctx.fill();
+                ctx.globalAlpha = 0.44; ctx.fillStyle = col;
+                ctx.beginPath(); ctx.arc(0, 0, p.sz * 1.05, 0, Math.PI * 2); ctx.fill();
               } else {
-                ctx.globalAlpha = 0.36; ctx.fillStyle = col;
-                ctx.beginPath(); ctx.ellipse(0, 0, p.sz, p.sz * 0.58, 0, 0, Math.PI * 2); ctx.fill();
+                ctx.globalAlpha = 0.54; ctx.fillStyle = col;
+                ctx.beginPath(); ctx.ellipse(0, 0, p.sz * 1.05, p.sz * 0.62, 0, 0, Math.PI * 2); ctx.fill();
               }
               ctx.restore();
             });
