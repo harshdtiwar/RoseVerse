@@ -91,6 +91,7 @@
     }
 
     #ambient-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+    body.in-cutscene #ambient-canvas { display: none !important; }
     #fx-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1500; pointer-events: none; }
     #app-root { position: relative; min-height: 100vh; }
 
@@ -332,13 +333,14 @@
     .medallion-circle { border-radius: 50% !important; }
     .medallion > svg { position: relative; z-index: 1; }
 
-    /* ---- Splash Screen (Purple Cosmic Schoolhouse Glow) ---- */
+    /* ---- Splash Screen (Translucent Cosmic Schoolhouse Glow over Video Backdrop) ---- */
     .splash-screen {
       position: fixed; inset: 0; z-index: 1200;
       background:
-        radial-gradient(circle at 50% 24%, rgba(168, 85, 247, 0.42), transparent 54%),
-        radial-gradient(circle at 20% 72%, rgba(56, 189, 248, 0.20), transparent 48%),
-        linear-gradient(180deg, #160a33 0%, #2a115e 46%, #13092b 100%);
+        radial-gradient(circle at 50% 24%, rgba(168, 85, 247, 0.34), transparent 56%),
+        radial-gradient(circle at 20% 72%, rgba(56, 189, 248, 0.18), transparent 48%),
+        linear-gradient(180deg, rgba(22, 10, 51, 0.56) 0%, rgba(42, 17, 94, 0.52) 48%, rgba(19, 9, 43, 0.64) 100%);
+      backdrop-filter: blur(4px);
       display: flex; flex-direction: column; align-items: center; justify-content: space-between;
       padding: max(48px, env(safe-area-inset-top)) 20px 0; cursor: pointer; overflow: hidden;
     }
@@ -853,24 +855,24 @@
     .mascot-leaf-r { transform-origin: 58% 84%; animation: leafWaveR 2.8s ease-in-out infinite; }
     .mascot-spark { transform-origin: center; animation: twinkle 2.4s ease-in-out infinite; }
 
-    /* ---- Fullscreen Messaging Studio (Dark Frosted Aqua + Lavender) ---- */
+    /* ---- Fullscreen Messaging Studio (Dark Frosted Aqua + Lavender over Video Backdrop) ---- */
     .fs-chat-shell {
       position: fixed; inset: 0; z-index: 1000;
       display: grid; grid-template-columns: 320px minmax(0, 1fr);
-      background: linear-gradient(155deg, rgba(10, 9, 26, 0.97), rgba(14, 18, 44, 0.98));
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      background: linear-gradient(155deg, rgba(10, 9, 26, 0.58), rgba(14, 18, 44, 0.62));
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       animation: fsShellIn 0.28s var(--smooth) both;
     }
     .fs-chat-sidebar {
       display: flex; flex-direction: column; min-height: 0;
-      background: rgba(15, 13, 36, 0.88);
+      background: rgba(15, 13, 36, 0.66);
       border-right: 1px solid rgba(167, 139, 250, 0.22);
     }
     .fs-chat-topbar {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: max(10px, env(safe-area-inset-top)) 14px 10px;
       min-height: 60px; flex-shrink: 0;
-      background: rgba(18, 16, 44, 0.90);
+      background: rgba(18, 16, 44, 0.72);
       border-bottom: 1px solid rgba(167, 139, 250, 0.20);
       backdrop-filter: blur(14px);
     }
@@ -893,16 +895,16 @@
       background:
         radial-gradient(circle at 18% 20%, rgba(14, 165, 233, 0.12), transparent 46%),
         radial-gradient(circle at 82% 76%, rgba(139, 92, 246, 0.14), transparent 50%),
-        rgba(10, 9, 26, 0.94);
+        rgba(10, 9, 26, 0.48);
     }
     .fs-chat-main.wall-mint {
-      background: radial-gradient(circle at 20% 25%, rgba(16, 185, 129, 0.16), transparent 48%), radial-gradient(circle at 82% 80%, rgba(14, 165, 233, 0.14), transparent 50%), rgba(8, 18, 28, 0.95);
+      background: radial-gradient(circle at 20% 25%, rgba(16, 185, 129, 0.16), transparent 48%), radial-gradient(circle at 82% 80%, rgba(14, 165, 233, 0.14), transparent 50%), rgba(8, 18, 28, 0.52);
     }
     .fs-chat-main.wall-sunset {
-      background: radial-gradient(circle at 18% 22%, rgba(236, 72, 153, 0.16), transparent 48%), radial-gradient(circle at 82% 76%, rgba(139, 92, 246, 0.16), transparent 52%), rgba(18, 10, 30, 0.95);
+      background: radial-gradient(circle at 18% 22%, rgba(236, 72, 153, 0.16), transparent 48%), radial-gradient(circle at 82% 76%, rgba(139, 92, 246, 0.16), transparent 52%), rgba(18, 10, 30, 0.52);
     }
     .fs-chat-main.wall-starlight {
-      background: radial-gradient(circle at 50% 15%, rgba(99, 102, 241, 0.18), transparent 46%), radial-gradient(circle at 20% 80%, rgba(56, 189, 248, 0.14), transparent 46%), rgba(9, 11, 29, 0.96);
+      background: radial-gradient(circle at 50% 15%, rgba(99, 102, 241, 0.18), transparent 46%), radial-gradient(circle at 20% 80%, rgba(56, 189, 248, 0.14), transparent 46%), rgba(9, 11, 29, 0.54);
     }
     .fs-chat-scroll { flex: 1; overflow-y: auto; padding: 18px clamp(12px, 3vw, 32px); display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth; }
     .fs-chat-scroll-inner { width: min(860px, 100%); margin: 0 auto; display: flex; flex-direction: column; gap: 10px; flex: 1; }
@@ -974,13 +976,13 @@
     }
     .fs-attach-preview img { width: 46px; height: 46px; border-radius: 8px; object-fit: cover; }
 
-    /* ---- Fullscreen Ask RIA Vision Workspace (Dark Mode) ---- */
+    /* ---- Fullscreen Ask RIA Vision Workspace (Dark Mode over Video Backdrop) ---- */
     .fs-ria-shell {
       position: fixed; inset: 0; z-index: 1250;
       width: 100%; height: 100vh; height: 100dvh; max-height: 100dvh; overflow: hidden;
       display: grid; grid-template-columns: 272px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
-      background: linear-gradient(155deg, rgba(10, 9, 26, 0.98), rgba(14, 18, 44, 0.99));
-      backdrop-filter: blur(22px);
+      background: linear-gradient(155deg, rgba(10, 9, 26, 0.60), rgba(14, 18, 44, 0.66));
+      backdrop-filter: blur(14px);
       animation: fadeSlideUp 0.24s var(--smooth) both;
     }
     .fs-ria-main {
@@ -991,7 +993,7 @@
     }
     .fs-ria-rail {
       display: flex; flex-direction: column; min-height: 0; padding: max(14px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom));
-      gap: 10px; background: rgba(15, 13, 36, 0.95);
+      gap: 10px; background: rgba(15, 13, 36, 0.78);
       border-right: 1px solid rgba(167, 139, 250, 0.22); overflow-y: auto;
     }
     .fs-ria-thread {
@@ -1043,16 +1045,31 @@
     }
 
     /* ---- Video Backdrop Selector Grid ---- */
-    .backdrop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 10px; }
+    .backdrop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
     .backdrop-card {
-      position: relative; overflow: hidden; height: 88px; border-radius: var(--radius); padding: 11px;
+      position: relative; overflow: hidden; height: 96px; border-radius: var(--radius); padding: 11px;
       display: flex; flex-direction: column; justify-content: flex-end; text-align: left;
       border: 1.5px solid rgba(167, 139, 250, 0.34);
       box-shadow: 0 8px 20px rgba(3, 2, 18, 0.45);
       transition: transform 0.2s var(--spring), border-color 0.18s ease, box-shadow 0.18s ease;
     }
+    .backdrop-card::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(120deg, transparent 25%, rgba(255, 255, 255, 0.14) 50%, transparent 75%);
+      transform: translateX(-140%); transition: transform 0.6s ease; pointer-events: none;
+    }
+    .backdrop-card:hover::after, .backdrop-card.selected::after { transform: translateX(140%); }
     .backdrop-card.selected { border-color: var(--aqua); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.34); transform: scale(1.02); }
-    .backdrop-card:hover { transform: translateY(-2px); }
+    .backdrop-card:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.55); }
+    .backdrop-card-pill {
+      position: absolute; top: 8px; right: 8px; z-index: 1;
+      padding: 2px 7px; border-radius: 999px;
+      background: rgba(6, 5, 20, 0.66); border: 1px solid rgba(255, 255, 255, 0.22);
+      font-family: var(--font-ui); font-size: 9.5px; font-weight: 800; color: #e2e8f0;
+    }
+    .backdrop-card.selected .backdrop-card-pill {
+      background: rgba(14, 165, 233, 0.88); border-color: rgba(255, 255, 255, 0.5); color: #ffffff;
+    }
     .backdrop-card-label { position: relative; z-index: 1; font-family: var(--font-ui); font-weight: 800; font-size: 13px; color: #ffffff; }
     .backdrop-card-sub { position: relative; z-index: 1; font-size: 10.5px; font-weight: 700; color: rgba(226, 232, 240, 0.85); }
 
@@ -1242,17 +1259,18 @@
     }
     input[type="range"] { accent-color: var(--aqua); width: 100%; height: 8px; }
 
-    /* ---- Dedicated Full-Screen Page Shell (Dark Mode) ---- */
+    /* ---- Dedicated Full-Screen Page Shell (Dark Mode over Video Backdrop) ---- */
     .fs-page-shell {
       position: fixed; inset: 0; z-index: 1120;
       display: flex; flex-direction: column;
-      background: linear-gradient(160deg, #090818 0%, #110e2c 55%, #0a142e 100%);
+      background: linear-gradient(160deg, rgba(9, 8, 24, 0.62) 0%, rgba(17, 14, 44, 0.64) 55%, rgba(10, 20, 46, 0.64) 100%);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       animation: fsShellIn 0.22s var(--smooth) both;
     }
     .fs-page-top {
       height: 60px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px;
-      background: rgba(16, 14, 40, 0.90); backdrop-filter: blur(16px);
+      background: rgba(16, 14, 40, 0.72); backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(167, 139, 250, 0.22);
     }
     .fs-page-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 20px 16px max(32px, env(safe-area-inset-bottom)); }
@@ -1523,13 +1541,76 @@
         { id: 'starlight', label: 'Pearl Sky' }
       ];
       const BACKDROP_SCENES = [
-        { id: 'aurora_lagoon', name: 'Aqua Nebula', sub: 'Midnight Cyan & Deep Violet', bg: 'linear-gradient(135deg,#09081a,#12294a,#241448)', hex: 0x38bdf8 },
-        { id: 'rose_nebula', name: 'Cosmic Rose', sub: 'Velvet Plum & Dusk Rose', bg: 'linear-gradient(135deg,#0f091d,#3a1236,#231147)', hex: 0xa78bfa },
-        { id: 'sunset_blossom', name: 'Twilight Ember', sub: 'Nocturne Violet & Amber', bg: 'linear-gradient(135deg,#120a24,#3b1834,#1d1440)', hex: 0xf472b6 },
-        { id: 'firefly_meadow', name: 'Emerald Abyss', sub: 'Deep Mint & Indigo Sky', bg: 'linear-gradient(135deg,#071419,#0c332d,#15183e)', hex: 0x34d399 },
-        { id: 'starlight_prism', name: 'Prism Cosmos', sub: 'Indigo Void & Starlight', bg: 'linear-gradient(135deg,#07091c,#13244a,#23144a)', hex: 0x818cf8 },
-        { id: 'cozy_library', name: 'Midnight Amber', sub: 'Starry Library & Gold', bg: 'linear-gradient(135deg,#100b1c,#2c1e16,#1e143c)', hex: 0xfbbf24 }
+        { id: 'aurora_lagoon', name: 'Aqua Nebula', sub: 'Home Dashboard', bg: 'linear-gradient(135deg,#09081a,#12294a,#241448)', mode: 'aurora', pCols: ['#38bdf8', '#a78bfa', '#2dd4bf', '#f472b6'], pal: ['#070614', '#0f0c29', '#09142b', 'rgba(56,189,248,0.22)', 'rgba(139,92,246,0.24)', 'rgba(45,212,191,0.16)'] },
+        { id: 'rose_nebula', name: 'Cosmic Rose', sub: 'Splash Portal', bg: 'linear-gradient(135deg,#130824,#3a1236,#231147)', mode: 'petals', pCols: ['#f472b6', '#c084fc', '#38bdf8', '#fda4af'], pal: ['#0b0618', '#220d36', '#120a2c', 'rgba(244,114,182,0.22)', 'rgba(167,139,250,0.24)', 'rgba(56,189,248,0.14)'] },
+        { id: 'starlight_prism', name: 'Prism Cosmos', sub: 'Sign In Gate', bg: 'linear-gradient(135deg,#07091c,#13244a,#23144a)', mode: 'shooting', pCols: ['#818cf8', '#38bdf8', '#f472b6', '#c084fc'], pal: ['#060717', '#0e1738', '#160d32', 'rgba(99,102,241,0.22)', 'rgba(56,189,248,0.20)', 'rgba(236,72,153,0.16)'] },
+        { id: 'crimson_pulse', name: 'Crimson Aurora', sub: 'Notice Board', bg: 'linear-gradient(135deg,#19081b,#450f2e,#1e0f38)', mode: 'aurora', pCols: ['#fb7185', '#f43f5e', '#fbbf24', '#c084fc'], pal: ['#120612', '#2c0a20', '#160a2e', 'rgba(244,63,94,0.22)', 'rgba(192,132,252,0.20)', 'rgba(251,146,60,0.14)'] },
+        { id: 'lavender_mist', name: 'Lavender Drift', sub: 'Class Chat', bg: 'linear-gradient(135deg,#120d2b,#2b1c5e,#142547)', mode: 'waves', pCols: ['#c4b5fd', '#7dd3fc', '#f472b6', '#a78bfa'], pal: ['#0b0820', '#1a1242', '#0d1936', 'rgba(167,139,250,0.24)', 'rgba(56,189,248,0.18)', 'rgba(244,114,182,0.15)'] },
+        { id: 'sunset_blossom', name: 'Twilight Ember', sub: 'Memory Lane', bg: 'linear-gradient(135deg,#140a24,#421836,#1d1440)', mode: 'rays', pCols: ['#fb7185', '#fbbf24', '#c084fc', '#38bdf8'], pal: ['#0e071a', '#24112e', '#110d2b', 'rgba(251,146,180,0.20)', 'rgba(167,139,250,0.22)', 'rgba(251,191,36,0.16)'] },
+        { id: 'confetti_carnival', name: 'Birthday Starburst', sub: 'Birthday Corner', bg: 'linear-gradient(135deg,#1b0b2e,#40184a,#0f2847)', mode: 'confetti', pCols: ['#fbbf24', '#f472b6', '#38bdf8', '#34d399'], pal: ['#120822', '#2b1038', '#0c1d38', 'rgba(244,114,182,0.22)', 'rgba(251,191,36,0.20)', 'rgba(56,189,248,0.18)'] },
+        { id: 'emerald_heart', name: 'Emerald Kindness', sub: 'Appreciation Wall', bg: 'linear-gradient(135deg,#071b1e,#0c3c36,#171a3f)', mode: 'petals', pCols: ['#34d399', '#6ee7b7', '#f472b6', '#7dd3fc'], pal: ['#061316', '#0a2924', '#121330', 'rgba(16,185,129,0.22)', 'rgba(244,114,182,0.16)', 'rgba(56,189,248,0.16)'] },
+        { id: 'royal_crown', name: 'Royal Trophy Sky', sub: 'Achievement Vault', bg: 'linear-gradient(135deg,#160d2e,#3b2218,#1c1646)', mode: 'prism', pCols: ['#fbbf24', '#fde047', '#a78bfa', '#38bdf8'], pal: ['#0f0a22', '#241812', '#131036', 'rgba(251,191,36,0.22)', 'rgba(139,92,246,0.22)', 'rgba(56,189,248,0.14)'] },
+        { id: 'cyber_quest', name: 'Neon Cyber Grid', sub: 'Class Challenges', bg: 'linear-gradient(135deg,#061326,#0e2d4f,#25104a)', mode: 'grid', pCols: ['#22d3ee', '#38bdf8', '#c084fc', '#34d399'], pal: ['#050d1c', '#091f3a', '#160b34', 'rgba(34,211,238,0.22)', 'rgba(168,85,247,0.22)', 'rgba(52,211,153,0.15)'] },
+        { id: 'indigo_horizon', name: 'Indigo Horizon', sub: 'School Calendar', bg: 'linear-gradient(135deg,#090c26,#1a2257,#29164d)', mode: 'rays', pCols: ['#818cf8', '#38bdf8', '#c4b5fd', '#f472b6'], pal: ['#07091d', '#111842', '#1c103b', 'rgba(99,102,241,0.24)', 'rgba(56,189,248,0.18)', 'rgba(196,181,253,0.15)'] },
+        { id: 'cozy_library', name: 'Midnight Lanterns', sub: 'Digital Yearbook', bg: 'linear-gradient(135deg,#100b1c,#2c1e16,#1e143c)', mode: 'lantern', pCols: ['#fbbf24', '#f472b6', '#a78bfa', '#38bdf8'], pal: ['#0c0818', '#1c1424', '#140e2d', 'rgba(245,158,11,0.20)', 'rgba(167,139,250,0.20)', 'rgba(56,189,248,0.14)'] },
+        { id: 'firefly_meadow', name: 'Emerald Fireflies', sub: 'Study Zone', bg: 'linear-gradient(135deg,#071419,#0c332d,#15183e)', mode: 'firefly', pCols: ['#34d399', '#38bdf8', '#a78bfa', '#fde047'], pal: ['#061116', '#092422', '#0d102a', 'rgba(52,211,153,0.20)', 'rgba(56,189,248,0.18)', 'rgba(167,139,250,0.18)'] },
+        { id: 'arctic_crystal', name: 'Arctic Crystal', sub: 'Report Cards', bg: 'linear-gradient(135deg,#061426,#0f334a,#1a2048)', mode: 'snow', pCols: ['#bae6fd', '#38bdf8', '#e0e7ff', '#6ee7b7'], pal: ['#050e1c', '#0b2236', '#101638', 'rgba(56,189,248,0.22)', 'rgba(186,230,253,0.18)', 'rgba(129,140,248,0.16)'] },
+        { id: 'arcade_vortex', name: 'Arcade Galaxy', sub: 'Fun Arcade', bg: 'linear-gradient(135deg,#120726,#331059,#0d2a47)', mode: 'vortex', pCols: ['#f472b6', '#22d3ee', '#fbbf24', '#a78bfa'], pal: ['#0d051c', '#230a40', '#0a1c34', 'rgba(236,72,153,0.24)', 'rgba(34,211,238,0.20)', 'rgba(251,191,36,0.16)'] },
+        { id: 'deep_reef', name: 'Oceanic Reef Waves', sub: 'Rose 7 Directory', bg: 'linear-gradient(135deg,#041624,#08364d,#121d42)', mode: 'waves', pCols: ['#2dd4bf', '#38bdf8', '#6ee7b7', '#818cf8'], pal: ['#04101c', '#062638', '#0d1534', 'rgba(45,212,191,0.22)', 'rgba(56,189,248,0.20)', 'rgba(99,102,241,0.14)'] },
+        { id: 'solar_flare', name: 'Solar Flare', sub: 'Explore Hub', bg: 'linear-gradient(135deg,#1a0a16,#401824,#241145)', mode: 'prism', pCols: ['#fb923c', '#fbbf24', '#f472b6', '#a78bfa'], pal: ['#140812', '#2d111a', '#190c33', 'rgba(251,146,60,0.22)', 'rgba(244,114,182,0.20)', 'rgba(139,92,246,0.16)'] },
+        { id: 'velvet_orbit', name: 'Velvet Orbit', sub: 'My Profile', bg: 'linear-gradient(135deg,#110824,#2c124a,#161b47)', mode: 'vortex', pCols: ['#c084fc', '#f472b6', '#7dd3fc', '#fde68a'], pal: ['#0c061b', '#1f0d36', '#0f1334', 'rgba(192,132,252,0.24)', 'rgba(244,114,182,0.18)', 'rgba(56,189,248,0.16)'] },
+        { id: 'moonlight_ripple', name: 'Moonlit Ripples', sub: 'Edit Profile & Nav', bg: 'linear-gradient(135deg,#080f24,#12294d,#1d1645)', mode: 'waves', pCols: ['#93c5fd', '#c4b5fd', '#5eead4', '#e0f2fe'], pal: ['#060b1c', '#0e1d3b', '#151034', 'rgba(147,197,253,0.22)', 'rgba(167,139,250,0.20)', 'rgba(94,234,212,0.14)'] },
+        { id: 'plasma_aurora', name: 'Plasma Symphony', sub: 'Audio & Backdrops', bg: 'linear-gradient(135deg,#0d0824,#2b1054,#0d2e42)', mode: 'aurora', pCols: ['#a855f7', '#22d3ee', '#f472b6', '#34d399'], pal: ['#09061b', '#1f0b40', '#092030', 'rgba(168,85,247,0.24)', 'rgba(34,211,238,0.22)', 'rgba(244,114,182,0.16)'] },
+        { id: 'bioluminescent_ai', name: 'RIA Neural Lagoon', sub: 'Ask RIA AI', bg: 'linear-gradient(135deg,#061224,#102c52,#29124d)', mode: 'grid', pCols: ['#38bdf8', '#c084fc', '#2dd4bf', '#f472b6'], pal: ['#050c1b', '#0b1e3d', '#1c0c3a', 'rgba(56,189,248,0.24)', 'rgba(192,132,252,0.22)', 'rgba(45,212,191,0.18)'] },
+        { id: 'amethyst_rain', name: 'Amethyst Petal Rain', sub: 'Full-Screen Editors', bg: 'linear-gradient(135deg,#130926,#33144d,#121a3d)', mode: 'petals', pCols: ['#d8b4fe', '#f472b6', '#7dd3fc', '#fde047'], pal: ['#0d071b', '#220f38', '#0c122e', 'rgba(216,180,254,0.22)', 'rgba(244,114,182,0.20)', 'rgba(56,189,248,0.14)'] },
+        { id: 'glacier_mint', name: 'Glacier Mint', sub: 'Arctic Aurora Drift', bg: 'linear-gradient(135deg,#05161a,#0c3836,#102040)', mode: 'snow', pCols: ['#6ee7b7', '#7dd3fc', '#a7f3d0', '#c4b5fd'], pal: ['#041114', '#082726', '#0b1730', 'rgba(110,231,183,0.22)', 'rgba(125,211,252,0.18)', 'rgba(167,243,208,0.15)'] },
+        { id: 'obsidian_gold', name: 'Obsidian Starfall', sub: 'Midnight Gold Meteors', bg: 'linear-gradient(135deg,#0c0918,#261b18,#191236)', mode: 'shooting', pCols: ['#fbbf24', '#fde68a', '#f472b6', '#38bdf8'], pal: ['#080612', '#1a1210', '#120d29', 'rgba(251,191,36,0.22)', 'rgba(167,139,250,0.20)', 'rgba(56,189,248,0.14)'] }
       ];
+      const SCREEN_BACKDROP_MAP = {
+        splash: 'rose_nebula',
+        auth: 'starlight_prism',
+        home: 'aurora_lagoon',
+        notices: 'crimson_pulse',
+        chat: 'lavender_mist',
+        memories: 'sunset_blossom',
+        birthdays: 'confetti_carnival',
+        appreciation: 'emerald_heart',
+        vault: 'royal_crown',
+        challenges: 'cyber_quest',
+        calendar: 'indigo_horizon',
+        yearbook: 'cozy_library',
+        study: 'firefly_meadow',
+        reports: 'arctic_crystal',
+        fun: 'arcade_vortex',
+        roster: 'deep_reef',
+        explore: 'solar_flare',
+        profile: 'velvet_orbit',
+        'profile-customize': 'moonlight_ripple',
+        'profile-audio': 'plasma_aurora',
+        riya: 'bioluminescent_ai',
+        'fs-modal': 'amethyst_rain'
+      };
+      function getActiveScreenKey() {
+        if (!ui.splashDone) return 'splash';
+        if (!state.cutsceneSeen) return null;
+        if (!currentUser()) return 'auth';
+        if (ui.riyaOpen) return 'riya';
+        if (ui.modal) return 'fs-modal';
+        if (ui.tab === 'profile') {
+          if (ui.profileTab === 'customize') return 'profile-customize';
+          if (ui.profileTab === 'audio') return 'profile-audio';
+          return 'profile';
+        }
+        return ui.tab || 'home';
+      }
+      function getActiveBackdropId() {
+        const sKey = getActiveScreenKey();
+        if (!sKey) return null;
+        if (!state.prefs || state.prefs.backdropMode !== 'locked') {
+          return SCREEN_BACKDROP_MAP[sKey] || (state.prefs && state.prefs.backdropScene) || 'aurora_lagoon';
+        }
+        return (state.prefs && state.prefs.backdropScene) || 'aurora_lagoon';
+      }
       const QUIZ_QUESTIONS = [
         { q: 'Which planet is known as the Morning Star?', opts: ['Mars', 'Venus', 'Jupiter', 'Saturn'], ans: 1 },
         { q: 'What is 15% of 200?', opts: ['20', '25', '30', '35'], ans: 2 },
@@ -1777,7 +1858,7 @@
             soundEnabled: true, uiSounds: true, notifSounds: true, celebSounds: true,
             challengeSounds: true, achievementSounds: true, bdaySounds: true,
             uiVolume: 0.78, notifVolume: 0.78, celebVolume: 0.88, reducedMotion: false,
-            hapticsEnabled: true, backdropScene: 'aurora_lagoon', chatWallpaper: 'plum',
+            hapticsEnabled: true, backdropScene: 'aurora_lagoon', backdropMode: 'per-screen', chatWallpaper: 'plum',
             bottomNavTabs: ['home', 'chat', 'explore', 'profile']
           },
           eggsFound: [],
@@ -2889,6 +2970,7 @@
             riyaThreads: Array.isArray(parsed.riyaThreads) && parsed.riyaThreads.length ? parsed.riyaThreads : base.riyaThreads,
             dailyArcade: parsed.dailyArcade && parsed.dailyArcade.date === todayKey() ? Object.assign(base.dailyArcade, parsed.dailyArcade) : base.dailyArcade
           });
+          if (!parsed.prefs || !parsed.prefs.backdropMode) merged.prefs.backdropMode = 'per-screen';
           delete merged.spotlights;
           delete merged.memorySubmissions;
           if (!Array.isArray(merged.prefs.bottomNavTabs) || merged.prefs.bottomNavTabs.length !== 4) {
@@ -3244,33 +3326,39 @@
         };
         window.addEventListener('resize', resize); resize();
 
-        const SCENE_PAL = {
-          aurora_lagoon:   { bg: ['#070614', '#0f0c29', '#09142b'], a: 'rgba(56,189,248,0.20)',  b: 'rgba(139,92,246,0.24)', c: 'rgba(45,212,191,0.16)', pCols: ['#38bdf8', '#a78bfa', '#2dd4bf', '#f472b6'], mode: 'aurora' },
-          rose_nebula:     { bg: ['#0b0618', '#1f0d30', '#120a2c'], a: 'rgba(244,114,182,0.20)', b: 'rgba(167,139,250,0.24)', c: 'rgba(56,189,248,0.14)', pCols: ['#f472b6', '#c084fc', '#38bdf8', '#a78bfa'], mode: 'petals' },
-          sunset_blossom:  { bg: ['#0e071a', '#24112e', '#110d2b'], a: 'rgba(251,146,180,0.18)', b: 'rgba(167,139,250,0.22)', c: 'rgba(251,191,36,0.15)', pCols: ['#fb7185', '#fbbf24', '#c084fc', '#38bdf8'], mode: 'rays' },
-          firefly_meadow:  { bg: ['#061116', '#092422', '#0d102a'], a: 'rgba(52,211,153,0.18)',  b: 'rgba(56,189,248,0.18)',  c: 'rgba(167,139,250,0.18)', pCols: ['#34d399', '#38bdf8', '#a78bfa', '#fde047'], mode: 'firefly' },
-          starlight_prism: { bg: ['#060717', '#0e1738', '#160d32'], a: 'rgba(99,102,241,0.22)',  b: 'rgba(56,189,248,0.20)',  c: 'rgba(236,72,153,0.16)', pCols: ['#818cf8', '#38bdf8', '#f472b6', '#c084fc'], mode: 'shooting' },
-          cozy_library:    { bg: ['#0c0818', '#1c1424', '#140e2d'], a: 'rgba(245,158,11,0.18)',  b: 'rgba(167,139,250,0.20)', c: 'rgba(56,189,248,0.14)', pCols: ['#fbbf24', '#f472b6', '#a78bfa', '#38bdf8'], mode: 'lantern' }
-        };
+        const SCENE_MAP = {};
+        BACKDROP_SCENES.forEach(s => {
+          SCENE_MAP[s.id] = {
+            bg: [s.pal[0], s.pal[1], s.pal[2]],
+            a: s.pal[3], b: s.pal[4], c: s.pal[5],
+            pCols: s.pCols, mode: s.mode
+          };
+        });
 
         const stars = Array.from({ length: 85 }, () => ({ x: Math.random(), y: Math.random(), r: 0.8 + Math.random() * 2.1, p: Math.random() * 6.28, s: 0.4 + Math.random() * 1.3 }));
-        const orbs = Array.from({ length: 34 }, () => ({
+        const orbs = Array.from({ length: 38 }, () => ({
           x: Math.random(), y: Math.random(), sz: 5 + Math.random() * 11,
-          vy: 0.0003 + Math.random() * 0.0007, vx: (Math.random() - 0.5) * 0.00035,
-          rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.025,
+          vy: 0.00032 + Math.random() * 0.00072, vx: (Math.random() - 0.5) * 0.00038,
+          rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.028,
           ph: Math.random() * 6.28, ci: Math.floor(Math.random() * 4)
         }));
-        const meteors = Array.from({ length: 4 }, () => ({ x: Math.random() * 1.4, y: Math.random() * 0.6, vx: -0.012 - Math.random() * 0.008, vy: 0.006 + Math.random() * 0.005, life: Math.random() }));
+        const meteors = Array.from({ length: 5 }, () => ({ x: Math.random() * 1.4, y: Math.random() * 0.6, vx: -0.012 - Math.random() * 0.008, vy: 0.006 + Math.random() * 0.005, life: Math.random() }));
 
         let t = 0, lastNow = performance.now();
         function drawLoop(now) {
+          if (typeof document !== 'undefined' && document.body.classList.contains('in-cutscene')) {
+            lastNow = now || performance.now();
+            if (document.visibilityState !== 'hidden') requestAnimationFrame(drawLoop);
+            else rafPaused = true;
+            return;
+          }
           const dt = Math.min(0.05, Math.max(0.002, ((now || performance.now()) - lastNow) / 1000));
           lastNow = now || performance.now();
           const w = c.width, h = c.height;
           const calm = !!state.prefs.reducedMotion;
-          const scKey = (state.prefs && state.prefs.backdropScene) || 'aurora_lagoon';
-          const pal = SCENE_PAL[scKey] || SCENE_PAL.aurora_lagoon;
-          t += (calm ? 0.12 : 0.88) * dt;
+          const scKey = getActiveBackdropId() || 'aurora_lagoon';
+          const pal = SCENE_MAP[scKey] || SCENE_MAP.aurora_lagoon;
+          t += (calm ? 0.14 : 0.92) * dt;
           ui.portalBoost *= 0.91;
           if (ui.portalBoost < 0.004) ui.portalBoost = 0;
 
@@ -3297,23 +3385,24 @@
 
           const gx3 = w * (0.5 + Math.sin(t * 0.22 + 1.8) * 0.22);
           const gy3 = h * (0.5 + Math.cos(t * 0.19 + 0.9) * 0.18);
-          const r3 = ctx.createRadialGradient(gx3, gy3, 8, gx3, gy3, Math.max(w, h) * 0.38);
+          const r3 = ctx.createRadialGradient(gx3, gy3, 8, gx3, gy3, Math.max(w, h) * 0.40);
           r3.addColorStop(0, pal.c); r3.addColorStop(1, 'rgba(0,0,0,0)');
           ctx.fillStyle = r3; ctx.fillRect(0, 0, w, h);
 
-          /* Mode-specific cinematic layers */
-          if (pal.mode === 'aurora') {
+          /* 12 Distinct Video Backdrop Cinematic Layers */
+          if (pal.mode === 'aurora' || pal.mode === 'waves') {
             ctx.save();
+            const isWave = pal.mode === 'waves';
             for (let b = 0; b < 3; b++) {
               ctx.beginPath();
-              const baseY = h * (0.25 + b * 0.18);
+              const baseY = h * ((isWave ? 0.46 : 0.24) + b * 0.17);
               ctx.moveTo(0, baseY);
-              for (let x = 0; x <= w; x += 36) {
-                ctx.lineTo(x, baseY + Math.sin(x * 0.0045 + t * (0.9 + b * 0.25) + b * 2) * (38 + b * 14));
+              for (let x = 0; x <= w; x += 32) {
+                ctx.lineTo(x, baseY + Math.sin(x * (isWave ? 0.007 : 0.0045) + t * (1.05 + b * 0.28) + b * 2) * (isWave ? 26 + b * 10 : 38 + b * 14));
               }
               ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath();
               const ag = ctx.createLinearGradient(0, baseY - 60, 0, baseY + 140);
-              ag.addColorStop(0, b % 2 ? 'rgba(90,245,205,0.14)' : 'rgba(110,185,255,0.14)');
+              ag.addColorStop(0, pal.a);
               ag.addColorStop(1, 'rgba(0,0,0,0)');
               ctx.fillStyle = ag; ctx.fill();
             }
@@ -3325,7 +3414,7 @@
               ctx.save();
               ctx.rotate(0.45 + i * 0.18 + Math.sin(t * 0.25 + i) * 0.04);
               const rg = ctx.createLinearGradient(0, 0, 0, h * 1.4);
-              rg.addColorStop(0, 'rgba(255,234,175,0.13)'); rg.addColorStop(1, 'rgba(255,160,180,0)');
+              rg.addColorStop(0, 'rgba(255,234,175,0.14)'); rg.addColorStop(1, 'rgba(255,160,180,0)');
               ctx.fillStyle = rg; ctx.fillRect(-38, 0, 76, h * 1.4);
               ctx.restore();
             }
@@ -3336,10 +3425,55 @@
               if (m.x < -0.2 || m.y > 1.1 || m.life > 1) { m.x = 0.6 + Math.random() * 0.7; m.y = Math.random() * 0.35; m.life = 0; }
               const mx = m.x * w, my = m.y * h;
               const mg = ctx.createLinearGradient(mx, my, mx + 95, my - 52);
-              mg.addColorStop(0, 'rgba(255,255,255,0.75)'); mg.addColorStop(1, 'rgba(180,150,255,0)');
+              mg.addColorStop(0, 'rgba(255,255,255,0.78)'); mg.addColorStop(1, 'rgba(180,150,255,0)');
               ctx.strokeStyle = mg; ctx.lineWidth = 2.2;
               ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(mx + 95, my - 52); ctx.stroke();
             });
+          } else if (pal.mode === 'prism') {
+            ctx.save();
+            ctx.translate(w * 0.5 + px * 0.5, h * 0.45 + py * 0.4);
+            for (let r = 0; r < 4; r++) {
+              const rad = ((t * 42 + r * 90) % 360) + 40;
+              ctx.strokeStyle = pal.pCols[r % pal.pCols.length];
+              ctx.globalAlpha = Math.max(0, 0.22 * (1 - rad / 400));
+              ctx.lineWidth = 2.4;
+              ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI * 2); ctx.stroke();
+            }
+            ctx.restore();
+          } else if (pal.mode === 'grid') {
+            ctx.save();
+            ctx.strokeStyle = pal.pCols[0];
+            ctx.globalAlpha = 0.14;
+            ctx.lineWidth = 1;
+            const horizY = h * 0.56;
+            for (let i = -6; i <= 6; i++) {
+              ctx.beginPath();
+              ctx.moveTo(w * 0.5 + i * 32 + px * 0.4, horizY);
+              ctx.lineTo(w * 0.5 + i * 165, h);
+              ctx.stroke();
+            }
+            for (let r = 0; r < 7; r++) {
+              const p = ((r / 7 + (t * 0.18) % (1 / 7)));
+              const y = horizY + Math.pow(p, 1.65) * (h - horizY);
+              ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+            }
+            ctx.restore();
+          } else if (pal.mode === 'vortex') {
+            ctx.save();
+            ctx.translate(w * 0.5 + px * 0.5, h * 0.5 + py * 0.5);
+            for (let arm = 0; arm < 3; arm++) {
+              ctx.strokeStyle = pal.pCols[arm % pal.pCols.length];
+              ctx.globalAlpha = 0.16; ctx.lineWidth = 3;
+              ctx.beginPath();
+              for (let a = 0; a < 18; a++) {
+                const ang = a * 0.35 + t * 0.4 + arm * 2.09;
+                const rad = a * (Math.min(w, h) * 0.025);
+                const sx = Math.cos(ang) * rad, sy = Math.sin(ang) * rad * 0.68;
+                if (a === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+              }
+              ctx.stroke();
+            }
+            ctx.restore();
           }
 
           /* Soft luminous sparkles */
@@ -3349,7 +3483,7 @@
             ctx.beginPath(); ctx.arc(s.x * w + px * 0.25, s.y * h + py * 0.25, s.r, 0, Math.PI * 2); ctx.fill();
           });
 
-          /* Animated particles (petals, fireflies, lanterns, glass prisms) */
+          /* Animated particles (petals, fireflies, lanterns, snow, confetti, prisms) */
           if (!calm) {
             const boost = 1 + ui.portalBoost * 3.5;
             orbs.forEach(p => {
@@ -3358,6 +3492,9 @@
                 p.x += Math.sin(p.ph * 0.7) * 0.00055; p.y += Math.cos(p.ph * 0.55) * 0.00045;
               } else if (pal.mode === 'lantern') {
                 p.y -= p.vy * 0.62 * boost; p.x += Math.sin(p.ph) * 0.0003;
+              } else if (pal.mode === 'vortex') {
+                const ang = p.ph * 0.35;
+                p.x += Math.cos(ang) * 0.0006; p.y += Math.sin(ang) * 0.0005;
               } else {
                 p.y += p.vy * boost; p.x += p.vx + Math.sin(t + p.ph) * 0.00025;
               }
@@ -3372,13 +3509,21 @@
                 const pulse = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(p.ph * 1.8));
                 const fg = ctx.createRadialGradient(0, 0, 1, 0, 0, p.sz * 2.2);
                 fg.addColorStop(0, col); fg.addColorStop(1, 'rgba(255,255,255,0)');
-                ctx.globalAlpha = pulse * 0.55;
+                ctx.globalAlpha = pulse * 0.58;
                 ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(0, 0, p.sz * 2.2, 0, Math.PI * 2); ctx.fill();
-              } else if (pal.mode === 'shooting' || pal.mode === 'aurora') {
-                ctx.globalAlpha = 0.28; ctx.fillStyle = col;
-                ctx.beginPath(); ctx.arc(0, 0, p.sz * 0.9, 0, Math.PI * 2); ctx.fill();
+              } else if (pal.mode === 'confetti') {
+                ctx.globalAlpha = 0.48; ctx.fillStyle = col;
+                ctx.fillRect(-p.sz * 0.6, -p.sz * 0.3, p.sz * 1.2, p.sz * 0.6);
+              } else if (pal.mode === 'snow' || pal.mode === 'prism') {
+                ctx.globalAlpha = 0.42; ctx.fillStyle = col;
+                ctx.beginPath();
+                ctx.moveTo(0, -p.sz * 0.7); ctx.lineTo(p.sz * 0.55, 0); ctx.lineTo(0, p.sz * 0.7); ctx.lineTo(-p.sz * 0.55, 0);
+                ctx.closePath(); ctx.fill();
+              } else if (pal.mode === 'shooting' || pal.mode === 'aurora' || pal.mode === 'grid') {
+                ctx.globalAlpha = 0.30; ctx.fillStyle = col;
+                ctx.beginPath(); ctx.arc(0, 0, p.sz * 0.85, 0, Math.PI * 2); ctx.fill();
               } else {
-                ctx.globalAlpha = 0.34; ctx.fillStyle = col;
+                ctx.globalAlpha = 0.36; ctx.fillStyle = col;
                 ctx.beginPath(); ctx.ellipse(0, 0, p.sz, p.sz * 0.58, 0, 0, Math.PI * 2); ctx.fill();
               }
               ctx.restore();
@@ -5309,7 +5454,7 @@
                 </button>
                 ${renderToggleRow('shield', 'Hide Photo in Digital Yearbook', 'Show privacy-safe monogram instead of photo', !!user.yearbookPhotoOptOut, 'toggle-yb-optout')}
                 <button type="button" class="setting-row" style="width:100%;text-align:left;" data-act="profile-tab" data-ptab="audio">
-                  <div class="row" style="gap:10px;">${medallion('volume', '#fff', '#a78bfa', '#6d28d9', 36, false)}<div><strong>Sounds &amp; Cosmic Backdrops</strong><div class="muted">Audio comfort, haptics &amp; dark sky scenes</div></div></div>
+                  <div class="row" style="gap:10px;">${medallion('film', '#fff', '#a78bfa', '#6d28d9', 36, false)}<div><strong>Video Backdrops (${BACKDROP_SCENES.length}) &amp; Sounds</strong><div class="muted">24 live video backdrops across 20+ screens &amp; audio</div></div></div>
                   ${ico('chevronRight', 17)}
                 </button>
                 <button type="button" class="setting-row" style="width:100%;text-align:left;" data-act="trigger-install">
@@ -5368,13 +5513,19 @@
               </div>
 
               <div class="card card-rose tilt-3d col stagger-2">
-                <div class="row">${medallion('film', '#fff', '#a78bfa', '#6d28d9', 40, false)}<div><h3 class="font-head">Animated Backdrops</h3><div class="muted">Switch the live dark-cosmos sky across RoseVerse</div></div></div>
+                <div class="row-between" style="flex-wrap:wrap;gap:8px;">
+                  <div class="row">${medallion('film', '#fff', '#a78bfa', '#6d28d9', 40, false)}<div><h3 class="font-head">Video Backdrops (${BACKDROP_SCENES.length} Scenes)</h3><div class="muted">Live video backdrops play across 20+ screens (disabled in Cutscenes)</div></div></div>
+                  <span class="tag-pill" style="background:rgba(56,189,248,0.2);color:#bae6fd;">${state.prefs.backdropMode !== 'locked' ? '20+ Screen Auto' : 'Pinned Scene'}</span>
+                </div>
+                ${renderToggleRow('sparkles', 'Auto Video Backdrop Per Screen (20+ Screens)', 'Plays a unique animated video backdrop on every screen except Cutscenes', state.prefs.backdropMode !== 'locked', 'toggle-backdrop-mode')}
                 <div class="backdrop-grid">
-                  ${BACKDROP_SCENES.map(sc => {
-                    const active = (state.prefs.backdropScene || 'aurora_lagoon') === sc.id;
+                  ${BACKDROP_SCENES.map((sc, idx) => {
+                    const activeId = getActiveBackdropId();
+                    const active = activeId === sc.id;
                     return `<button type="button" class="backdrop-card ${active ? 'selected' : ''}" data-act="set-backdrop" data-scene="${sc.id}" style="background:${sc.bg};">
+                      <span class="backdrop-card-pill">${active ? 'Active' : '#' + (idx + 1)}</span>
                       <span class="backdrop-card-label">${esc(sc.name)}</span>
-                      <span class="backdrop-card-sub">${active ? 'Active' : esc(sc.sub)}</span>
+                      <span class="backdrop-card-sub">${esc(sc.sub)}</span>
                     </button>`;
                   }).join('')}
                 </div>
@@ -6875,6 +7026,8 @@
       let splashTimer = null;
       function render() {
         document.body.classList.toggle('reduced-motion', !!state.prefs.reducedMotion);
+        const inCutscene = !!(ui.splashDone && !state.cutsceneSeen);
+        document.body.classList.toggle('in-cutscene', inCutscene);
         const root = document.getElementById('app-root');
 
         if (!ui.splashDone) {
@@ -7123,15 +7276,32 @@
         }
         else if (act === 'chat-sync-action') { sfx.pop(); haptics.tap(); rvSupabase.pullAll(false); }
         else if (act === 'cycle-backdrop') {
-          const cur = state.prefs.backdropScene || 'aurora_lagoon';
+          const cur = getActiveBackdropId() || 'aurora_lagoon';
           const idx = BACKDROP_SCENES.findIndex(s => s.id === cur);
-          const next = BACKDROP_SCENES[(idx + 1) % BACKDROP_SCENES.length];
-          state.prefs.backdropScene = next.id; saveState(); sfx.crystalChime(); haptics.pop(); toast('Backdrop: ' + next.name); render();
+          const nextIdx = (idx + 1) % BACKDROP_SCENES.length;
+          const next = BACKDROP_SCENES[nextIdx];
+          state.prefs.backdropMode = 'locked';
+          state.prefs.backdropScene = next.id; saveState(); sfx.crystalChime(); haptics.pop();
+          toast('Video Backdrop ' + (nextIdx + 1) + '/' + BACKDROP_SCENES.length + ': ' + next.name);
+          render();
         }
         else if (act === 'set-backdrop') {
           const sid = el.getAttribute('data-scene');
-          const found = BACKDROP_SCENES.find(s => s.id === sid);
-          if (found) { state.prefs.backdropScene = found.id; saveState(); sfx.crystalChime(); haptics.pop(); toast('Backdrop: ' + found.name); render(); }
+          const idx = BACKDROP_SCENES.findIndex(s => s.id === sid);
+          const found = idx >= 0 ? BACKDROP_SCENES[idx] : null;
+          if (found) {
+            state.prefs.backdropMode = 'locked';
+            state.prefs.backdropScene = found.id; saveState(); sfx.crystalChime(); haptics.pop();
+            toast('Video Backdrop ' + (idx + 1) + '/' + BACKDROP_SCENES.length + ': ' + found.name);
+            render();
+          }
+        }
+        else if (act === 'toggle-backdrop-mode') {
+          const nextMode = state.prefs.backdropMode === 'locked' ? 'per-screen' : 'locked';
+          state.prefs.backdropMode = nextMode;
+          saveState(); sfx.toggle(nextMode === 'per-screen'); haptics.toggle(nextMode === 'per-screen');
+          toast(nextMode === 'per-screen' ? 'Auto Video Backdrops enabled for 20+ screens!' : 'Locked to single Video Backdrop.');
+          render();
         }
         else if (act === 'profile-tab') {
           const pOrder = ['overview', 'customize', 'audio'];
