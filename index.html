@@ -1288,7 +1288,7 @@
       box-shadow: 0 8px 20px rgba(185, 28, 28, 0.35); animation: shakeX 0.32s ease;
     }
 
-    /* ---- Notice Board, Memory Mosaic, Lightbox, Calendar, Badges & Yearbook ---- */
+    /* ---- Notice Board, Memory Mosaic, Lightbox, Calendar & Badges ---- */
     .priority-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; font-family: var(--font-ui); }
     .priority-badge.urgent { background: #dc2626; color: #fff; }
     .priority-badge.important { background: rgba(245, 158, 11, 0.22); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.45); }
@@ -1335,12 +1335,6 @@
       background: radial-gradient(circle at 50% 35%, rgba(120, 74, 20, 0.65), rgba(24, 20, 56, 0.96) 65%);
       border: 1.5px solid rgba(251, 191, 36, 0.55);
       animation: badgeBurst 0.56s var(--spring) both;
-    }
-    .yearbook-sheet {
-      padding: 20px; border-radius: 16px;
-      background: linear-gradient(155deg, rgba(32, 26, 74, 0.92), rgba(18, 16, 44, 0.92));
-      border: 1.5px solid rgba(167, 139, 250, 0.34);
-      box-shadow: 0 16px 36px rgba(3, 2, 18, 0.55);
     }
     .teacher-console-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 
@@ -1432,13 +1426,6 @@
     .rv-overview-col:nth-child(6) .rv-overview-bar { animation-delay: 0.25s; }
     .rv-overview-col:nth-child(7) .rv-overview-bar { animation-delay: 0.30s; }
     .rv-overview-lbl { font-size: 10px; font-weight: 800; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.03em; }
-
-    .rv-yearbook-cover {
-      max-width: 420px; margin: 0 auto; width: 100%; border-radius: 18px; overflow: hidden;
-      background: linear-gradient(180deg, #1e3a8a 0%, #312e81 48%, #1e1b4b 100%);
-      border: 2px solid rgba(251, 191, 36, 0.45);
-      box-shadow: 0 22px 48px rgba(2, 2, 14, 0.65); text-align: center;
-    }
 
     /* ---- PC / Laptop Website Workspace (>= 1024px) ---- */
     .pc-topbar { display: none; }
@@ -1557,7 +1544,7 @@
         { id: 'royal_crown', name: 'Royal Trophy Sky', sub: 'Achievement Vault', bg: 'linear-gradient(135deg,#160d2e,#3b2218,#1c1646)', mode: 'prism', pCols: ['#fbbf24', '#fde047', '#a78bfa', '#38bdf8'], pal: ['#0f0a22', '#241812', '#131036', 'rgba(251,191,36,0.22)', 'rgba(139,92,246,0.22)', 'rgba(56,189,248,0.14)'] },
         { id: 'cyber_quest', name: 'Neon Cyber Grid', sub: 'Class Challenges', bg: 'linear-gradient(135deg,#061326,#0e2d4f,#25104a)', mode: 'grid', pCols: ['#22d3ee', '#38bdf8', '#c084fc', '#34d399'], pal: ['#050d1c', '#091f3a', '#160b34', 'rgba(34,211,238,0.22)', 'rgba(168,85,247,0.22)', 'rgba(52,211,153,0.15)'] },
         { id: 'indigo_horizon', name: 'Indigo Horizon', sub: 'School Calendar', bg: 'linear-gradient(135deg,#090c26,#1a2257,#29164d)', mode: 'rays', pCols: ['#818cf8', '#38bdf8', '#c4b5fd', '#f472b6'], pal: ['#07091d', '#111842', '#1c103b', 'rgba(99,102,241,0.24)', 'rgba(56,189,248,0.18)', 'rgba(196,181,253,0.15)'] },
-        { id: 'cozy_library', name: 'Midnight Lanterns', sub: 'Digital Yearbook', bg: 'linear-gradient(135deg,#100b1c,#2c1e16,#1e143c)', mode: 'lantern', pCols: ['#fbbf24', '#f472b6', '#a78bfa', '#38bdf8'], pal: ['#0c0818', '#1c1424', '#140e2d', 'rgba(245,158,11,0.20)', 'rgba(167,139,250,0.20)', 'rgba(56,189,248,0.14)'] },
+        { id: 'cozy_library', name: 'Midnight Lanterns', sub: 'Time Capsule & Archive', bg: 'linear-gradient(135deg,#100b1c,#2c1e16,#1e143c)', mode: 'lantern', pCols: ['#fbbf24', '#f472b6', '#a78bfa', '#38bdf8'], pal: ['#0c0818', '#1c1424', '#140e2d', 'rgba(245,158,11,0.20)', 'rgba(167,139,250,0.20)', 'rgba(56,189,248,0.14)'] },
         { id: 'firefly_meadow', name: 'Emerald Fireflies', sub: 'Study Zone', bg: 'linear-gradient(135deg,#071419,#0c332d,#15183e)', mode: 'firefly', pCols: ['#34d399', '#38bdf8', '#a78bfa', '#fde047'], pal: ['#061116', '#092422', '#0d102a', 'rgba(52,211,153,0.20)', 'rgba(56,189,248,0.18)', 'rgba(167,139,250,0.18)'] },
         { id: 'arctic_crystal', name: 'Arctic Crystal', sub: 'Report Cards', bg: 'linear-gradient(135deg,#061426,#0f334a,#1a2048)', mode: 'snow', pCols: ['#bae6fd', '#38bdf8', '#e0e7ff', '#6ee7b7'], pal: ['#050e1c', '#0b2236', '#101638', 'rgba(56,189,248,0.22)', 'rgba(186,230,253,0.18)', 'rgba(129,140,248,0.16)'] },
         { id: 'arcade_vortex', name: 'Arcade Galaxy', sub: 'Fun Arcade', bg: 'linear-gradient(135deg,#120726,#331059,#0d2a47)', mode: 'vortex', pCols: ['#f472b6', '#22d3ee', '#fbbf24', '#a78bfa'], pal: ['#0d051c', '#230a40', '#0a1c34', 'rgba(236,72,153,0.24)', 'rgba(34,211,238,0.20)', 'rgba(251,191,36,0.16)'] },
@@ -1583,7 +1570,6 @@
         vault: 'royal_crown',
         challenges: 'cyber_quest',
         calendar: 'indigo_horizon',
-        yearbook: 'cozy_library',
         study: 'firefly_meadow',
         reports: 'arctic_crystal',
         fun: 'arcade_vortex',
@@ -1915,7 +1901,7 @@
           activeRiyaThreadId: 'riya_main',
           riyaMessages: [{
             id: 'riya_welcome', threadId: 'riya_main', role: 'riya',
-            text: "Hi! I'm RIA, your Rose 7 guide! Upload a photo, video, audio clip, or file to ask questions about it — or ask me about notices, study notes, report cards, birthdays, challenges, achievements, or a daily riddle!"
+            text: "Hi! I'm RIA AI. Ask me literally anything — science, coding, math, writing, history, general questions, uploaded photos/files, or live Rose 7 classroom updates!"
           }]
         };
       }
@@ -2844,7 +2830,6 @@
         calView: 'month',
         calMonth: new Date().toISOString().slice(0, 7),
         calSelectedDate: todayKey(),
-        ybYear: currentAcademicYear(),
         studySubject: 'All',
         chatInput: '',
         pendingWhisperTarget: null,
@@ -2979,8 +2964,11 @@
           if (!BACKDROP_SCENES.some(s => s.id === merged.prefs.backdropScene)) merged.prefs.backdropScene = 'aurora_lagoon';
           delete merged.spotlights;
           delete merged.memorySubmissions;
-          if (!Array.isArray(merged.prefs.bottomNavTabs) || merged.prefs.bottomNavTabs.length !== 4) {
-            merged.prefs.bottomNavTabs = ['home', 'chat', 'explore', 'profile'];
+          const validNavIds = new Set(['home', 'notices', 'chat', 'memories', 'birthdays', 'appreciation', 'vault', 'challenges', 'calendar', 'study', 'reports', 'fun', 'roster', 'explore', 'profile']);
+          if (!Array.isArray(merged.prefs.bottomNavTabs) || merged.prefs.bottomNavTabs.length !== 4 || merged.prefs.bottomNavTabs.some(id => !validNavIds.has(id))) {
+            const cleaned = Array.isArray(merged.prefs.bottomNavTabs) ? merged.prefs.bottomNavTabs.filter(id => validNavIds.has(id)) : [];
+            ['home', 'chat', 'explore', 'profile'].forEach(d => { if (cleaned.length < 4 && !cleaned.includes(d)) cleaned.push(d); });
+            merged.prefs.bottomNavTabs = cleaned.length === 4 ? cleaned : ['home', 'chat', 'explore', 'profile'];
           }
           if (Array.isArray(merged.chatGroups) && merged.chatGroups[0] && merged.chatGroups[0].id === 'class_7_rose_main') {
             merged.chatGroups[0].name = 'Rose 7 Lounge';
@@ -3313,7 +3301,6 @@
         vault: 0x8b5cf6,
         challenges: 0x06b6d4,
         calendar: 0x6366f1,
-        yearbook: 0xec4899,
         study: 0x14b8a6,
         reports: 0x3b82f6,
         fun: 0xa855f7,
@@ -3896,7 +3883,7 @@
         const bubbles = ["Tap my petals!", "Hehe, tickles!", "Yay Rose 7!", "Ready to explore?"];
         const steps = [
           { badgeIcon: 'sparkles', badge: 'WELCOME TO ROSE 7', title: "Hi! I'm RIA!", body: "Step through our rose-garden cottage doors into our bright Rose 7 school community!", btn: 'Walk Inside', mood: 'wave', wink: true },
-          { badgeIcon: 'book', badge: 'YOUR FRIENDLY GUIDE', title: 'Memories, Notices & Fun!', body: "I'm RIA (pronounced Riya!). Explore Memory Lane, weekly Class Challenges, Achievement Vault, and our Digital Yearbook.", btn: 'Tell Me More', mood: 'bookworm', wink: false },
+          { badgeIcon: 'book', badge: 'YOUR FRIENDLY GUIDE', title: 'Memories, Notices & Fun!', body: "I'm RIA (pronounced Riya!). Explore Memory Lane, weekly Class Challenges, Achievement Vault, and our School Calendar!", btn: 'Tell Me More', mood: 'bookworm', wink: false },
           { badgeIcon: 'flower', badge: 'ONE CLASSROOM: ROSE 7', title: 'Ready to Shine?', body: "Secret surprises are hiding around the classroom too — explore freely and celebrate your classmates!", btn: 'Enter RoseVerse', mood: 'celebrate', wink: false }
         ];
         const st = steps[ui.cutsceneStep] || steps[0];
@@ -4138,7 +4125,7 @@
                   </div>
                   <div class="row-between" style="flex-wrap:wrap;gap:8px;">
                     <span class="sync-pill cloud"><span class="sync-dot"></span><span>${rvSupabase.status === 'syncing' ? 'Syncing…' : 'Live Sync'}</span></span>
-                    <button type="button" class="chip" data-act="go-tab" data-tab="yearbook">${ico('layers', 14)}<span>Digital Yearbook</span></button>
+                    <button type="button" class="chip" data-act="go-tab" data-tab="calendar">${ico('calendar', 14)}<span>School Calendar</span></button>
                   </div>
                 </div>
               </div>
@@ -4310,12 +4297,12 @@
 
               <div class="card card-lilac col" style="justify-content:space-between;">
                 <div class="row-between">
-                  <div class="row">${medallion('layers', '#fff', '#a78bfa', '#6d28d9', 38, false)}<h3 class="font-head">Digital Yearbook &amp; App</h3></div>
+                  <div class="row">${medallion('hourglass', '#fff', '#a78bfa', '#6d28d9', 38, false)}<h3 class="font-head">Time Capsule &amp; App</h3></div>
                   <span class="tag-pill" style="background:rgba(251,191,36,0.20);color:#fde68a;">${ico('trophy', 12)}<span>${(state.dailyArcade && state.dailyArcade.streak) || 0}d Streak</span></span>
                 </div>
-                <div class="muted">Browse Rose 7's ${esc(currentAcademicYear())} Yearbook or install RoseVerse on your home screen.</div>
+                <div class="muted">Explore upcoming Rose 7 events, Time Capsule letters, or install RoseVerse on your home screen.</div>
                 <div class="row-wrap" style="gap:8px;">
-                  <button type="button" class="btn-3d btn-lilac btn-sm" data-act="go-tab" data-tab="yearbook">${ico('book', 15)}<span>Open Yearbook</span></button>
+                  <button type="button" class="btn-3d btn-lilac btn-sm" data-act="go-tab" data-tab="calendar">${ico('calendar', 15)}<span>Open Calendar</span></button>
                   <button type="button" class="chip" data-act="trigger-install">${ico('install', 14)}<span>${ui.isStandalone ? 'Installed Mode' : 'Install Website'}</span></button>
                 </div>
               </div>
@@ -5210,95 +5197,6 @@
           </div>`;
       }
 
-      /* ---- Digital Yearbook (Annual Collection Respecting Student Photo Privacy) ---- */
-      function renderYearbook(user) {
-        const isT = isTeacher(user);
-        const yr = ui.ybYear || currentAcademicYear();
-        const mems = (state.memories || []).filter(m => m.inYearbook !== false && (!m.academicYear || m.academicYear === yr));
-        const evs = (state.events || []).slice().sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
-        const badges = (state.achievements || []).slice(0, 12);
-        const apps = (state.appreciations || []).filter(a => a.approved).slice(0, 8);
-        return `
-          <div class="view-enter col">
-            <div class="page-header">
-              <div><h1 class="page-title">Digital Yearbook • ${esc(yr)}</h1><div class="page-sub">Our annual Rose 7 collection preserving memories, awards &amp; classmate portraits</div></div>
-              <div class="scroll-row">${ACADEMIC_YEARS.slice(1).map(y => `<button type="button" class="chip ${yr === y ? 'selected' : ''}" data-act="yb-year" data-yr="${esc(y)}">${esc(y)}</button>`).join('')}</div>
-            </div>
-
-            <div class="rv-yearbook-cover col stagger-1" style="padding:26px 20px;gap:14px;align-items:center;">
-              <div class="row-between" style="width:100%;">
-                <span class="tag-pill" style="background:rgba(167,139,250,0.24);color:#ddd6fe;">${PRIMARY_CLASSROOM} Edition</span>
-                <span class="tag-pill" style="background:rgba(16,185,129,0.20);color:#6ee7b7;">Privacy First</span>
-              </div>
-              <div class="rv-float-icon">${medallion('layers', '#fff', '#a78bfa', '#6d28d9', 64, true)}</div>
-              <div>
-                <h2 class="font-head" style="font-size:28px;color:#ffffff;line-height:1.15;">RoseVerse Yearbook ${esc(yr)}</h2>
-                <div style="font-size:12.5px;font-weight:700;color:#cbd5e1;margin-top:6px;">Memories • Achievements • Together</div>
-              </div>
-              <svg viewBox="0 0 240 84" width="220" height="77" aria-hidden="true" style="display:block;border-radius:12px;background:rgba(10,12,34,0.45);border:1px solid rgba(196,181,253,0.28);">
-                <circle cx="46" cy="24" r="14" fill="rgba(251,191,36,0.28)"/>
-                <circle cx="196" cy="22" r="10" fill="rgba(167,139,250,0.32)"/>
-                <path d="M24 72 L120 72 L216 72" stroke="rgba(167,139,250,0.45)" stroke-width="2"/>
-                <rect x="64" y="34" width="112" height="38" rx="6" fill="#312e81" stroke="#a78bfa" stroke-width="1.6"/>
-                <polygon points="56,36 120,12 184,36" fill="#4f46e5" stroke="#c4b5fd" stroke-width="1.6"/>
-                <rect x="108" y="48" width="24" height="24" rx="4" fill="#fbbf24"/>
-                <circle cx="120" cy="28" r="6" fill="#f8fafc"/>
-              </svg>
-              <div style="font-size:12px;color:#cbd5e1;font-weight:600;">${mems.length} Memories • ${badges.length} Awards • ${evs.length} Events • ${(state.users || []).length} Members</div>
-              <button type="button" class="btn-3d btn-lilac btn-shimmer" style="width:100%;" data-act="yb-jump">${ico('cap', 17)}<span>View Yearbook</span></button>
-            </div>
-
-            <div id="yb-contents" class="card col stagger-2">
-              <div class="row-between">
-                <div class="row">${medallion('camera', '#fff', '#f472b6', '#db2777', 38, false)}<h3 class="font-head">Yearbook Photo Highlights</h3></div>
-                ${isT ? `<button type="button" class="chip" data-act="modal-memory">${ico('plus', 14)}<span>Add Memory</span></button>` : ''}
-              </div>
-              ${mems.length ? `<div class="grid-2">${mems.map(m => {
-                const photos = Array.isArray(m.photos) && m.photos.length ? m.photos : (m.media ? [m.media] : []);
-                return `<div class="setting-row" style="flex-direction:column;align-items:stretch;gap:8px;">
-                  ${photos[0] ? `<img src="${esc(photos[0])}" alt="${esc(m.title || m.caption)}" data-act="open-lightbox" data-id="${esc(m.id)}" data-idx="0" style="width:100%;height:170px;object-fit:cover;border-radius:10px;cursor:zoom-in;"/>` : ''}
-                  <div class="row-between"><strong>${esc(m.title || m.category || 'Moment')}</strong><span class="muted">${fmtDate(m.eventDate || m.at)}</span></div>
-                  <div class="muted">${esc(m.caption)}</div>
-                  ${isT ? `<div class="row" style="justify-content:flex-end;"><button type="button" class="chip" data-act="toggle-mem-yearbook" data-id="${esc(m.id)}" style="min-height:32px;padding:3px 10px;font-size:11.5px;">Remove from Yearbook</button></div>` : ''}
-                </div>`;
-              }).join('')}</div>` : `<div class="muted">Official Memory Lane moments for ${esc(yr)} appear automatically here.</div>`}
-            </div>
-
-            <div class="grid-2 stagger-2">
-              <div class="card card-gold col">
-                <div class="row">${medallion('award', '#3a2204', '#ffe896', '#e09d1f', 38, false)}<h3 class="font-head">Celebrated Achievements</h3></div>
-                ${badges.length ? badges.map(a => `<div class="setting-row"><div><strong>${esc(a.badgeName)}</strong> — ${esc(a.studentName)}<div class="muted">${esc(a.reason)}</div></div></div>`).join('') : `<div class="muted">Teacher-awarded honors appear here.</div>`}
-              </div>
-              <div class="card card-sage col">
-                <div class="row">${medallion('heartFill', '#fff', '#10b981', '#0d9488', 38, false)}<h3 class="font-head">Approved Appreciation Quotes</h3></div>
-                ${apps.length ? apps.map(a => `<div class="setting-row"><div><strong>To ${esc(a.to)}</strong><div class="muted">"${esc(a.message)}" — ${esc(a.authorName)}</div></div></div>`).join('') : `<div class="muted">Approved messages from the Appreciation Wall appear here.</div>`}
-              </div>
-            </div>
-
-            <div class="card col stagger-3">
-              <div class="row-between" style="flex-wrap:wrap;gap:8px;">
-                <div class="row">${medallion('users', '#fff', '#0ea5e9', '#4f46e5', 38, false)}<div><h3 class="font-head">Rose 7 Yearbook Portraits</h3><div class="muted">Students who opt out of yearbook photos show a privacy-safe monogram instead</div></div></div>
-              </div>
-              <div class="grid-2">
-                ${(state.users || []).map(u => {
-                  const optOut = !!u.yearbookPhotoOptOut;
-                  const safeUser = optOut ? Object.assign({}, u, { photo: '' }) : u;
-                  return `<div class="setting-row">
-                    <div class="row" style="gap:10px;min-width:0;">
-                      ${renderAvatar(safeUser, 48, u.role === 'teacher' ? '#f59e0b' : '#8b5cf6')}
-                      <div style="min-width:0;">
-                        <strong>${esc(u.name)}</strong>
-                        <div class="muted">${u.role === 'teacher' ? 'Rose 7 Teacher' : 'Rose 7 Student'}${optOut ? ' • Photo Hidden' : ''}</div>
-                        ${u.bio ? `<div class="muted" style="font-size:11.5px;">"${esc(u.bio)}"</div>` : ''}
-                      </div>
-                    </div>
-                  </div>`;
-                }).join('')}
-              </div>
-            </div>
-          </div>`;
-      }
-
       /* ---- Explore Hub (Mobile Navigation Gateway) ---- */
       function renderExplore(user) {
         const isT = isTeacher(user);
@@ -5310,7 +5208,6 @@
           { tab: 'vault', icon: 'award', title: 'Achievement Vault', sub: 'Digital badges & unlock honors', top: '#fbbf24', bot: '#d97706' },
           { tab: 'challenges', icon: 'compass', title: 'Class Challenges', sub: 'Weekly curiosities, zero stress', top: '#2dd4bf', bot: '#0d9488' },
           { tab: 'calendar', icon: 'calendar', title: 'School Calendar', sub: 'Month/Week schedule & Time Capsule', top: '#818cf8', bot: '#4f46e5' },
-          { tab: 'yearbook', icon: 'layers', title: 'Digital Yearbook', sub: 'Annual Rose 7 keepsake edition', top: '#a78bfa', bot: '#6d28d9' },
           { tab: 'study', icon: 'book', title: 'Study Zone', sub: 'Chapters, links & saved notes', top: '#34d399', bot: '#059669' },
           { tab: 'reports', icon: 'report', title: 'Report Cards', sub: 'Personal progress & praise', top: '#60a5fa', bot: '#2563eb' },
           { tab: 'fun', icon: 'gamepad', title: 'Daily Fun Arcade', sub: 'Quiz, riddles & word scramble', top: '#c084fc', bot: '#7c3aed' },
@@ -5380,7 +5277,6 @@
                       ${u.needsClassroomReview
                         ? `<span class="tag-pill" style="background:rgba(245,158,11,0.22);color:#fde68a;">${ico('alertCircle', 11)}<span>Review: ${esc(u.legacyClassroom || 'Legacy')}</span></span>`
                         : `<span class="tag-pill" style="background:rgba(139,92,246,0.22);color:#ddd6fe;">${ico('flower', 11)}<span>${PRIMARY_CLASSROOM}</span></span>`}
-                      ${u.yearbookPhotoOptOut ? `<span class="tag-pill" style="background:rgba(148,163,184,0.18);color:#cbd5e1;">${ico('shield', 11)}<span>Yearbook Photo Hidden</span></span>` : ''}
                     </div>
                     ${u.bio ? `<div class="muted mt-1" style="font-size:12.5px;">${esc(u.bio)}</div>` : ''}
                     ${dLeft !== null ? `<div class="muted row mt-1" style="gap:5px;font-size:12px;">${ico('cake', 13)}<span>${dLeft === 0 ? 'Birthday Today!' : `Birthday in ${dLeft}d`}</span></div>` : ''}
@@ -5408,7 +5304,7 @@
         return `
           <div class="view-enter col">
             <div class="page-header">
-              <div><h1 class="page-title">Profile &amp; Settings</h1><div class="page-sub">Rose 7 Profile, Yearbook Privacy &amp; Sound Controls</div></div>
+              <div><h1 class="page-title">Profile &amp; Settings</h1><div class="page-sub">Rose 7 Profile &amp; Sound Controls</div></div>
               <div class="row-wrap">
                 <button type="button" class="chip" data-act="replay-cutscene">${ico('door', 16)}<span>Replay Intro</span></button>
               </div>
@@ -5431,7 +5327,6 @@
                 <div class="row-wrap" style="justify-content:center;">
                   <span class="tag-pill" style="background:${isT ? 'rgba(245,158,11,0.22)' : 'rgba(56,189,248,0.18)'};color:${isT ? '#fde68a' : '#7dd3fc'};">${ico(isT ? 'crown' : 'cap', 13)}<span>${isT ? 'Teacher' : 'Student'}</span></span>
                   <span class="tag-pill" style="background:rgba(139,92,246,0.22);color:#ddd6fe;">${ico('flower', 13)}<span>1 Classroom: ${PRIMARY_CLASSROOM}</span></span>
-                  ${user.yearbookPhotoOptOut ? `<span class="tag-pill" style="background:rgba(148,163,184,0.18);color:#cbd5e1;">${ico('shield', 12)}<span>Yearbook Photo Private</span></span>` : ''}
                 </div>
                 ${user.dob ? `<div class="muted row" style="font-size:12px;gap:5px;">${ico('cake', 13)}<span>Birthday: ${esc(user.dob)}</span></div>` : ''}
                 <div class="row-wrap" style="justify-content:center;margin-top:4px;">
@@ -5476,7 +5371,6 @@
                   <div class="row" style="gap:10px;">${medallion('grid', '#fff', '#38bdf8', '#6366f1', 36, false)}<div><strong>Customize Bottom Nav Bar</strong><div class="muted">Drag &amp; drop buttons • RIA AI stays fixed in center</div></div></div>
                   ${ico('chevronRight', 17)}
                 </button>
-                ${renderToggleRow('shield', 'Hide Photo in Digital Yearbook', 'Show privacy-safe monogram instead of photo', !!user.yearbookPhotoOptOut, 'toggle-yb-optout')}
                 <button type="button" class="setting-row" style="width:100%;text-align:left;" data-act="profile-tab" data-ptab="audio">
                   <div class="row" style="gap:10px;">${medallion('film', '#fff', '#a78bfa', '#6d28d9', 36, false)}<div><strong>Video Backdrops (${BACKDROP_SCENES.length}) &amp; Sounds</strong><div class="muted">24 live video backdrops across 20+ screens &amp; audio</div></div></div>
                   ${ico('chevronRight', 17)}
@@ -5493,7 +5387,7 @@
               </div>
             ` : pTab === 'customize' ? `
               <div class="card tilt-3d col stagger-1" style="border-color:${fc};">
-                <div class="row">${medallion('user', '#fff', '#60a5fa', '#2563eb', 40, false)}<div><h3 class="font-head">Edit Profile &amp; Yearbook Privacy</h3><div class="muted">Assigned Classroom: <strong>${PRIMARY_CLASSROOM}</strong> (1 Active Classroom)</div></div></div>
+                <div class="row">${medallion('user', '#fff', '#60a5fa', '#2563eb', 40, false)}<div><h3 class="font-head">Edit Profile</h3><div class="muted">Assigned Classroom: <strong>${PRIMARY_CLASSROOM}</strong> (1 Active Classroom)</div></div></div>
                 <div class="row-wrap" style="align-items:center;gap:14px;padding:6px 0;">
                   ${renderAvatar(user, 76, fc)}
                   <div class="row-wrap">
@@ -5512,7 +5406,6 @@
                   <div class="row" style="gap:10px;">${medallion('grid', '#fff', '#38bdf8', '#6366f1', 36, false)}<div><strong>Customize Bottom Nav Bar</strong><div class="muted">Drag &amp; drop buttons with permanent RIA AI</div></div></div>
                   ${ico('chevronRight', 17)}
                 </button>
-                ${renderToggleRow('shield', 'Hide Photo in Digital Yearbook', 'Keep your avatar private from the annual Rose 7 yearbook gallery', !!user.yearbookPhotoOptOut, 'toggle-yb-optout')}
               </div>
             ` : `
               <div class="card card-lilac tilt-3d col stagger-1">
@@ -5613,10 +5506,10 @@
         const tid = ensureRiyaThreads();
         const msgs = state.riyaMessages.filter(m => (m.threadId || 'riya_main') === tid);
         const promptCards = [
-          { icoName: 'megaphone', title: 'Notice Board', sub: 'Pinned deadlines, homework & exam dates', q: 'Latest notices' },
-          { icoName: 'award', title: 'Badges & Challenges', sub: 'Check earned badges & class challenges', q: 'Show my badges and challenges' },
-          { icoName: 'cake', title: 'Birthdays & Calendar', sub: 'Next Rose 7 birthday & upcoming events', q: 'Upcoming birthdays and events' },
-          { icoName: 'book', title: 'Math, Science & Quiz', sub: 'Try "(15 + 5) * 3", "photosynthesis", or "quiz me"', q: 'Give me a quiz' }
+          { icoName: 'sparkles', title: 'Ask Anything', sub: 'Science, history, coding, general questions & explanations', q: 'Why is the sky blue during the day and orange at sunset?' },
+          { icoName: 'megaphone', title: 'Rose 7 Updates', sub: 'Summarize latest notices, events & upcoming birthdays', q: 'Summarize our latest Rose 7 notices, upcoming birthdays, and calendar events.' },
+          { icoName: 'book', title: 'Study & Math Helper', sub: 'Step-by-step explanations, equations & quizzes', q: 'Explain Newton\'s 3 Laws of Motion simply with one everyday example each.' },
+          { icoName: 'edit', title: 'Write & Brainstorm', sub: 'Essays, speeches, creative ideas, summaries & poems', q: 'Write a short inspiring morning assembly speech about curiosity and kindness.' }
         ];
         const att = ui.riyaPendingAttachment;
         const hasInput = !!(ui.riyaInput || '').trim() || !!att;
@@ -5652,8 +5545,8 @@
                   <button type="button" class="ico-btn" data-act="riya-toggle-rail" aria-label="Toggle chat history">${ico('sidebar', 18)}</button>
                   <div class="sunburst-wrap" style="--sb-col:rgba(139,92,246,0.18);">${renderMascot('bookworm', 42)}</div>
                   <div style="min-width:0;">
-                    <div class="font-head" style="font-size:18px;line-height:1.1;color:var(--text);">Ask RIA • Rose 7 Helper</div>
-                    <div class="muted" style="font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Notices • Math &amp; Science • Vision • Quizzes • Q&amp;A</div>
+                    <div class="font-head" style="font-size:18px;line-height:1.1;color:var(--text);">Ask RIA • Live AI</div>
+                    <div class="muted" style="font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Open-Ended Q&amp;A • Writing • Math &amp; Coding • Vision • Rose 7 Live Data</div>
                   </div>
                 </div>
                 <div class="row" style="gap:6px;">
@@ -5667,8 +5560,8 @@
                   ${msgs.length <= 1 ? `
                     <div class="col" style="align-items:center;text-align:center;padding:18px 8px 6px;gap:12px;">
                       <div class="sunburst-wrap" style="--sb-col:rgba(14,165,233,0.22);">${renderMascot('happy', 84)}</div>
-                      <h2 class="font-head" style="font-size:clamp(22px,4.2vw,30px);color:var(--text);">How can RIA help, ${esc(user ? user.name : 'friend')}?</h2>
-                      <div class="muted" style="max-width:480px;">Ask about Rose 7 notices, birthdays, math, science, English grammar, quizzes, or attach a photo, video, audio clip, or study file!</div>
+                      <h2 class="font-head" style="font-size:clamp(22px,4.2vw,30px);color:var(--text);">Ask RIA anything, ${esc(user ? user.name : 'friend')}</h2>
+                      <div class="muted" style="max-width:480px;">Get real AI answers to any question — homework, coding, essays, science, everyday curiosity, uploaded photos/files, or live Rose 7 updates!</div>
                       <div class="fs-prompt-grid">
                         ${promptCards.map(p => `<button type="button" class="fs-prompt-card" data-act="riya-quick" data-q="${esc(p.q)}">
                           <span class="row" style="gap:7px;color:var(--lilac-deep);font-family:var(--font-ui);font-weight:800;font-size:14px;">${ico(p.icoName, 16)}<span>${esc(p.title)}</span></span>
@@ -6278,259 +6171,303 @@
         return null;
       }
 
-      const RIYA_KB = [
-        { keys: ['photosynthesis', 'chlorophyll', 'plant food'], ans: `Photosynthesis is how green plants make glucose (food) inside chloroplasts using sunlight, carbon dioxide (CO₂), and water (H₂O), releasing oxygen (O₂):\n6CO₂ + 6H₂O + sunlight → C₆H₁₂O₆ + 6O₂` },
-        { keys: ['gravity', 'gravitation', 'newton'], ans: `Gravity is the attractive force between objects with mass — keeping us on Earth and planets orbiting the Sun.\nIsaac Newton's 3 Laws of Motion:\n1) Inertia: objects keep their state unless a net force acts.\n2) F = m × a (Force = mass × acceleration).\n3) Every action has an equal and opposite reaction.` },
-        { keys: ['water cycle', 'evaporation', 'condensation', 'precipitation'], ans: `The Water Cycle moves water continuously:\n1) Evaporation: Sun heats water into vapor.\n2) Condensation: Vapor cools into clouds.\n3) Precipitation: Rain, snow, or hail falls.\n4) Collection: Water gathers in rivers, lakes, and oceans.` },
-        { keys: ['solar system', 'planet', 'planets', 'sun', 'mercury', 'venus', 'mars', 'jupiter', 'saturn'], ans: `Our Solar System has 8 planets orbiting the Sun in order:\nMercury, Venus (hottest & Morning Star), Earth, Mars (Red Planet), Jupiter (largest), Saturn (famous rings), Uranus, and Neptune!` },
-        { keys: ['cell', 'mitochondria', 'nucleus', 'organelle'], ans: `Cells are the basic building blocks of all living organisms:\n• Nucleus: control center holding DNA\n• Mitochondria: powerhouse making energy (ATP)\n• Cytoplasm: jelly-like fluid\n• Cell membrane: regulates what enters/leaves (plants also have a rigid cell wall & chloroplasts).` },
-        { keys: ['heart', 'blood', 'circulation', 'oxygenated'], ans: `The human heart has 4 chambers (2 upper atria, 2 lower ventricles). Arteries carry blood away from the heart, veins return blood to the heart, and red blood cells carry oxygen via hemoglobin while white blood cells fight infections.` },
-        { keys: ['digest', 'stomach', 'intestine'], ans: `Digestion breaks food into absorbable nutrients: Mouth (saliva/amylase) → Esophagus → Stomach (acid + enzymes) → Small Intestine (most nutrient absorption) → Large Intestine (water absorption).` },
-        { keys: ['respiration', 'lungs', 'breathing'], ans: `Respiration releases energy from glucose! Breathing brings O₂ into lung alveoli and removes CO₂; cellular respiration converts glucose + oxygen into energy, water, and CO₂.` },
-        { keys: ['atom', 'molecule', 'element', 'periodic', 'proton', 'electron'], ans: `Matter is made of atoms! An atom has a nucleus of positive Protons (+) and neutral Neutrons (0), orbited by negative Electrons (−). Elements combine to form molecules like H₂O (water) and CO₂.` },
-        { keys: ['acid', 'base', 'ph', 'litmus', 'neutral'], ans: `Acids vs Bases (pH scale 0–14):\n• Acids (pH < 7): sour taste, turn blue litmus red (e.g., lemon juice, vinegar).\n• Neutral (pH = 7): pure water.\n• Bases (pH > 7): bitter/soapy feel, turn red litmus blue (e.g., soap, baking soda).` },
-        { keys: ['states of matter', 'solid', 'liquid', 'gas', 'evaporate'], ans: `Three common states of matter:\n• Solid: fixed shape & volume (tightly packed particles).\n• Liquid: fixed volume, takes container shape.\n• Gas: no fixed shape or volume, spreads freely.` },
-        { keys: ['electricity', 'circuit', 'current', 'voltage', 'ohm', 'magnet'], ans: `Electric current (measured in Amperes) flows through a closed circuit driven by voltage (Volts). Ohm's Law: V = I × R (Voltage = Current × Resistance). Conductors (copper, aluminum) let current pass; insulators (rubber, plastic) block it.` },
-        { keys: ['light', 'reflection', 'refraction', 'prism', 'rainbow'], ans: `Light travels in straight lines at ~300,000 km/s! Reflection bounces light off mirrors (angle of incidence = angle of reflection); Refraction bends light when moving between mediums (air to glass/water); Dispersion splits white light into 7 rainbow colors (VIBGYOR).` },
-        { keys: ['noun', 'verb', 'adjective', 'adverb', 'pronoun', 'preposition', 'conjunction', 'grammar', 'tense'], ans: `Parts of Speech Cheat Sheet:\n• Noun: person, place, thing, idea (Rose, Delhi, joy)\n• Pronoun: replaces a noun (she, they, it)\n• Verb: action or state (run, think, is)\n• Adjective: describes a noun (bright star)\n• Adverb: modifies verb/adj (quickly, very)\n• Preposition: shows position/relation (on, under, in)\n• Conjunction: joins words/clauses (and, but, because).` },
-        { keys: ['essay', 'paragraph', 'letter', 'writing', 'speech'], ans: `Great Essay / Paragraph Formula (PEEL):\n1) Hook & Topic Sentence: state your main idea clearly.\n2) Explain & Give Evidence: add 2–3 real facts or examples.\n3) Link / Conclude: wrap up with a memorable takeaway.\nTip: Keep sentences clear, vary starters, and proofread spelling!` },
-        { keys: ['pythagoras', 'triangle', 'area', 'perimeter', 'volume', 'circle', 'formula'], ans: `Essential Math Formulas:\n• Rectangle: Area = l × b | Perimeter = 2(l + b)\n• Square: Area = s² | Perimeter = 4s\n• Triangle: Area = ½ × base × height | Angles sum = 180°\n• Circle: Area = πr² | Circumference = 2πr\n• Pythagoras (right triangle): a² + b² = c²\n• Algebra: (a + b)² = a² + 2ab + b² | (a − b)² = a² − 2ab + b²` },
-        { keys: ['fraction', 'decimal', 'ratio', 'percentage'], ans: `Fractions, Decimals & Percentages are 3 ways to show parts of a whole:\n• ½ = 0.5 = 50%\n• ¼ = 0.25 = 25%\n• ¾ = 0.75 = 75%\n• To convert fraction → %, multiply by 100!` },
-        { keys: ['india', 'constitution', 'democracy', 'capital', 'republic', 'independence'], ans: `Quick Civics & India GK:\n• Capital of India: New Delhi (28 States & 8 Union Territories)\n• Constitution of India adopted: Nov 26, 1949; came into force: Jan 26, 1950 (Republic Day)\n• Independence Day: Aug 15, 1947\n• National Anthem ("Jana Gana Mana"): Rabindranath Tagore.` },
-        { keys: ['computer', 'cpu', 'ram', 'rom', 'binary', 'coding', 'programming', 'html', 'python', 'javascript'], ans: `Computer & Coding Basics:\n• CPU: the processor ("brain") executing instructions\n• RAM: fast temporary working memory; ROM: permanent startup firmware\n• Binary: base-2 language using 0 and 1\n• Web Trio: HTML (structure), CSS (style), JavaScript (interactivity).` },
-        { keys: ['artificial intelligence', 'what is ai', 'machine learning'], ans: `Artificial Intelligence (AI) is technology that helps computers recognize patterns, understand language or images, solve problems, and assist people! Ask me to solve math, check class updates, analyze an uploaded photo/file, or run a study quiz!` },
-        { keys: ['study tip', 'pomodoro', 'focus', 'exam', 'revision', 'timetable', 'time table'], ans: `Smart Study Routine:\n1) Try 25 min focused study + 5 min break (Pomodoro).\n2) Test yourself with active recall instead of just rereading.\n3) Teach a concept aloud in simple words.\n4) Review tough topics right after class and sleep well before exams!` }
-      ];
+      function buildRiyaLiveContext() {
+        const user = currentUser();
+        const activeNotices = (state.announcements || []).filter(isNoticeActive).slice(0, 6);
+        const upcomingBdays = (state.users || [])
+          .map(u => ({ name: u.name, role: u.role, d: daysUntilBirthday(u.dob) }))
+          .filter(x => x.d !== null)
+          .sort((a, b) => a.d - b.d)
+          .slice(0, 6);
+        const today = todayKey();
+        const upcomingEvents = (state.events || [])
+          .filter(ev => !ev.date || ev.date >= today)
+          .slice()
+          .sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')))
+          .slice(0, 6);
+        const teachers = (state.users || []).filter(u => u.role === 'teacher').map(u => u.name);
+        const students = (state.users || []).filter(u => u.role !== 'teacher').map(u => u.name);
+        const myBadges = user ? (state.achievements || []).filter(a => a.studentId === user.id || (a.studentName || '').toLowerCase() === (user.name || '').toLowerCase()) : [];
+        const challenges = (state.challenges || []).slice(0, 5);
+        const notes = (state.studyMaterials || []).slice(0, 6);
+        const memories = (state.memories || []).slice(0, 5);
+        const daysToCapsule = Math.max(0, Math.ceil((new Date(state.capsuleDate).getTime() - Date.now()) / 86400000));
 
-      function answerRiya(q0) {
+        return [
+          `Today's Date: ${today}`,
+          `User: ${user ? user.name : 'Student'} (${user ? user.role : 'student'}), Classroom: ${PRIMARY_CLASSROOM} (1 active classroom)`,
+          `Rose 7 Roster: Teachers (${teachers.length}): ${teachers.join(', ') || 'None'}; Students (${students.length}): ${students.slice(0, 12).join(', ') || 'None'}`,
+          `Active Notices (${activeNotices.length}): ${activeNotices.map(a => `[${a.category || 'General'}/${a.priority || 'Normal'}] ${a.title}: ${String(a.body || '').slice(0, 120)}`).join(' | ') || 'None'}`,
+          `Upcoming Birthdays: ${upcomingBdays.map(b => `${b.name} (${b.d === 0 ? 'TODAY' : 'in ' + b.d + ' days'})`).join(', ') || 'None added'}`,
+          `Upcoming Events: ${upcomingEvents.map(e => `${e.title} on ${e.date}${e.details ? ' (' + e.details.slice(0, 60) + ')' : ''}`).join(' | ') || 'None scheduled'}`,
+          `User Earned Badges (${myBadges.length}): ${myBadges.map(b => b.badgeName || b.badgeId).join(', ') || 'None yet'}`,
+          `Active Challenges (${challenges.length}): ${challenges.map(c => `${c.title} (due ${c.deadline || 'TBD'})`).join(', ') || 'None'}`,
+          `Study Notes (${(state.studyMaterials || []).length}): ${notes.map(s => `${s.subject}: ${s.title}`).join(', ') || 'None'}`,
+          `Recent Memory Lane Moments (${(state.memories || []).length}): ${memories.map(m => `${m.title || m.caption} (${m.eventDate || ''})`).join(', ') || 'None'}`,
+          `Time Capsule "${state.capsuleTitle || 'Rose 7 Capsule'}": opens in ${daysToCapsule} days (${(state.capsuleEntries || []).length} sealed letters)`
+        ].join('\n');
+      }
+
+      async function inspectAttachmentSummaryForAI(att, question) {
+        if (!att) return '';
+        const parts = [`Attached ${att.kind}: "${att.name}" (${att.mime || att.kind}, ${fmtBytes(att.size || 0)})`];
+        if (att.textContent) {
+          parts.push(`Extracted file text:\n${String(att.textContent).slice(0, 5000)}`);
+        } else if (att.kind === 'image' && att.dataUrl) {
+          try {
+            const img = await new Promise((resolve, reject) => {
+              const el = new Image();
+              el.onload = () => resolve(el);
+              el.onerror = reject;
+              el.src = att.dataUrl;
+            });
+            const w = img.naturalWidth || img.width || 1, h = img.naturalHeight || img.height || 1;
+            const c = document.createElement('canvas');
+            const sw = Math.min(64, w), sh = Math.max(1, Math.round((h / w) * sw));
+            c.width = sw; c.height = sh;
+            const ctx = c.getContext('2d');
+            ctx.drawImage(img, 0, 0, sw, sh);
+            const data = ctx.getImageData(0, 0, sw, sh).data;
+            let rSum = 0, gSum = 0, bSum = 0, bright = 0, n = 0;
+            const buckets = {};
+            for (let i = 0; i < data.length; i += 4) {
+              const r = data[i], g = data[i + 1], b = data[i + 2];
+              rSum += r; gSum += g; bSum += b;
+              bright += (0.299 * r + 0.587 * g + 0.114 * b);
+              const cname = colorLabel(r, g, b);
+              buckets[cname] = (buckets[cname] || 0) + 1;
+              n++;
+            }
+            const topColors = Object.entries(buckets).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${k} (${Math.round(v / n * 100)}%)`);
+            parts.push(`Image pixels: ${w}x${h} px, brightness ${Math.round((bright / n) / 255 * 100)}%, top colors: ${topColors.join(', ')}`);
+          } catch (e) {}
+        } else {
+          try {
+            const offlineSummary = await analyzeMediaForRiya(att, question);
+            if (offlineSummary) parts.push(offlineSummary);
+          } catch (e) {}
+        }
+        return parts.join('\n');
+      }
+
+      async function lookupLiveWebKnowledge(question) {
+        const raw = String(question || '').trim();
+        const clean = raw.replace(/[?!.]+$/g, '').trim();
+        if (!clean || clean.length < 2) return null;
+
+        // 1. Dictionary lookup for "define X" / "meaning of X" / single-word vocabulary queries
+        const defMatch = clean.match(/^(?:define|definition of|meaning of|what does|synonyms? of)\s+([a-z-]+)(?:\s+mean)?$/i);
+        if (defMatch) {
+          const word = defMatch[1].toLowerCase();
+          try {
+            const dr = await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(word));
+            if (dr.ok) {
+              const dj = await dr.json();
+              const entry = Array.isArray(dj) ? dj[0] : null;
+              if (entry && Array.isArray(entry.meanings) && entry.meanings.length) {
+                const lines = entry.meanings.slice(0, 2).map(m => {
+                  const def = m.definitions && m.definitions[0] ? m.definitions[0].definition : '';
+                  const ex = m.definitions && m.definitions[0] && m.definitions[0].example ? ` (Example: "${m.definitions[0].example}")` : '';
+                  return `• (${m.partOfSpeech}) ${def}${ex}`;
+                }).filter(Boolean);
+                if (lines.length) return `${entry.word}${entry.phonetic ? ' ' + entry.phonetic : ''}:\n${lines.join('\n')}`;
+              }
+            }
+          } catch (e) {}
+        }
+
+        // 2. Wikipedia open-domain search + summary
+        const topic = clean
+          .replace(/^(?:who\s+(?:is|was|were|are)|what\s+(?:is|are|was|were)|when\s+(?:was|did)|where\s+(?:is|are)|why\s+(?:is|are|do|does)|how\s+(?:does|do|did)|tell me about|explain|describe)\s+/i, '')
+          .replace(/^(?:a|an|the)\s+/i, '')
+          .trim() || clean;
+        try {
+          const sr = await fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=' + encodeURIComponent(topic) + '&format=json&origin=*&srlimit=1');
+          if (sr.ok) {
+            const sj = await sr.json();
+            const hit = sj && sj.query && sj.query.search && sj.query.search[0];
+            if (hit && hit.title) {
+              const sumRes = await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(hit.title));
+              if (sumRes.ok) {
+                const sumJson = await sumRes.json();
+                if (sumJson && sumJson.extract) {
+                  return sumJson.extract.trim();
+                }
+              }
+            }
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      function stripAiNoise(txt) {
+        return String(txt || '')
+          .replace(/<think>[\s\S]*?<\/think>/gi, '')
+          .replace(/^\s*(?:RIA\s*[:\-]\s*)/i, '')
+          .trim();
+      }
+
+      async function answerRiyaLive(rawQ, att, threadId) {
         const user = currentUser();
         const uName = user ? user.name : 'friend';
-        const raw = String(q0 || '').trim();
-        const q = raw.toLowerCase();
-        if (!q) return `Type a question or upload a photo, audio clip, video, or note — I'm ready to help, ${uName}!`;
+        const question = String(rawQ || '').trim() || (att ? `Analyze this ${att.kind}: ${att.name}` : '');
+        const exactMath = trySolveMath(question);
+        const attContext = att ? await inspectAttachmentSummaryForAI(att, question) : '';
+        const liveClassCtx = buildRiyaLiveContext();
 
-        const recentBot = state.riyaMessages.filter(m => m.role === 'riya').slice(-5).map(m => m.text);
-        const pickFresh = (pool) => {
-          const fresh = pool.filter(item => !recentBot.includes(item));
-          const src = fresh.length ? fresh : pool;
-          return src[Math.floor(Math.random() * src.length)];
+        const systemPrompt = [
+          'You are RIA, a warm, super-helpful, intelligent AI assistant inside the RoseVerse platform (Classroom: Rose 7).',
+          'Answer ANY question the user asks directly, naturally, accurately, and thoughtfully — like ChatGPT or Gemini — whether it is about science, math, coding, history, writing, creative ideas, general knowledge, attached photos/files, or Rose 7 school updates.',
+          'Never reply with canned menus or say you only know certain topics or phrases. Keep formatting clean and readable (plain text paragraphs or crisp numbered/bulleted points when useful; avoid raw markdown headings with ###).',
+          exactMath ? `Verified exact calculation for reference: ${exactMath}` : '',
+          attContext ? `Attachment details:\n${attContext}` : '',
+          `Live Rose 7 classroom context (use ONLY when the user asks about Rose 7, notices, birthdays, events, badges, challenges, study materials, or members):\n${liveClassCtx}`
+        ].filter(Boolean).join('\n\n');
+
+        const history = (state.riyaMessages || [])
+          .filter(m => (m.threadId || 'riya_main') === threadId && m.id !== 'riya_welcome' && m.text)
+          .slice(-11, -1)
+          .map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: String(m.text).slice(0, 1200) }));
+
+        const userMsgPayload = (att && att.kind === 'image' && att.dataUrl)
+          ? [
+              { type: 'text', text: question },
+              { type: 'image_url', image_url: { url: att.dataUrl } }
+            ]
+          : (attContext ? `${question}\n\n[Attached File Info]\n${attContext}` : question);
+
+        const messages = [{ role: 'system', content: systemPrompt }].concat(history, [{ role: 'user', content: userMsgPayload }]);
+
+        const callPollinationsOpenAI = async (msgsPayload, timeoutMs) => {
+          const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+          try {
+            const res = await fetch('https://text.pollinations.ai/openai', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ model: 'openai', messages: msgsPayload }),
+              signal: ctrl ? ctrl.signal : undefined
+            });
+            if (!res.ok) return '';
+            const rawText = await res.text();
+            try {
+              const json = JSON.parse(rawText);
+              const content = json && json.choices && json.choices[0] && json.choices[0].message && json.choices[0].message.content;
+              return stripAiNoise(content);
+            } catch (e) {
+              return stripAiNoise(rawText);
+            }
+          } catch (e) {
+            return '';
+          } finally {
+            if (timer) clearTimeout(timer);
+          }
         };
 
-        // Handle follow-ups on last riddle or quiz
-        if (ui.riyaLastRiddle && /\b(answer|reveal|solution|tell me|what is it|give up)\b/.test(q)) {
-          const r = ui.riyaLastRiddle;
-          ui.riyaLastRiddle = null;
-          return `The riddle answer is: "${r.a}"! Ask for "another riddle" anytime.`;
-        }
-        if (ui.riyaLastRiddle && /\bhint\b/.test(q)) {
-          return `Hint: ${ui.riyaLastRiddle.hint}`;
-        }
-        if (ui.riyaLastQuiz && (q.length <= 24 || /\b(answer|check|option|a|b|c|d)\b/.test(q))) {
-          const qz = ui.riyaLastQuiz;
-          const letterMap = { a: 0, b: 1, c: 2, d: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
-          const cleanToken = q.replace(/[^a-z0-9]/g, '');
-          const rightAns = qz.opts[qz.ans];
-          if (cleanToken in letterMap || q.includes(rightAns.toLowerCase()) || /\b(answer|reveal)\b/.test(q)) {
-            ui.riyaLastQuiz = null;
-            if (/\b(answer|reveal)\b/.test(q)) return `The correct answer is ${String.fromCharCode(65 + qz.ans)}) ${rightAns}! Say "quiz me" for the next question.`;
-            const picked = cleanToken in letterMap ? letterMap[cleanToken] : (q.includes(rightAns.toLowerCase()) ? qz.ans : -1);
-            if (picked === qz.ans) return `Spot on, ${uName}! "${rightAns}" is right! Want another question? Just say "quiz me"!`;
-            if (picked >= 0) return `Nice try! You picked ${qz.opts[picked]}, and the right answer is ${String.fromCharCode(65 + qz.ans)}) ${rightAns}. Say "quiz me" for another!`;
-          }
+        // 1. Primary Live AI (OpenAI-compatible endpoint with vision + history + live context)
+        let aiReply = await callPollinationsOpenAI(messages, 22000);
+
+        // 2. If vision payload wasn't accepted, retry text-only with pixel/file inspection context
+        if (!aiReply && Array.isArray(userMsgPayload)) {
+          const textFallbackMsgs = [{ role: 'system', content: systemPrompt }].concat(history, [{ role: 'user', content: `${question}\n\n${attContext}` }]);
+          aiReply = await callPollinationsOpenAI(textFallbackMsgs, 18000);
         }
 
-        // Handle "summarize: ..." pasted text
-        if (q.startsWith('summarize:') || q.startsWith('summarise:') || q.startsWith('summary:')) {
-          const body = raw.slice(raw.indexOf(':') + 1).trim();
-          if (body.length < 20) return `Paste a paragraph after "summarize:" and I'll pull out the key points for you!`;
-          const sents = body.split(/(?<=[.!?])\s+/).filter(Boolean);
-          const summary = sents.slice(0, 3).map(s => '• ' + s.trim()).join('\n');
-          return `Quick Summary (${sents.length} sentence(s), ${body.split(/\s+/).length} words):\n${summary}`;
+        // 3. Secondary text generative fallback via GET endpoint
+        if (!aiReply) {
+          const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const timer = ctrl ? setTimeout(() => ctrl.abort(), 14000) : null;
+          try {
+            const compactPrompt = `Answer as RIA, a helpful general AI assistant for ${uName}: ${question}${exactMath ? ' (Verified math: ' + exactMath + ')' : ''}`;
+            const gr = await fetch('https://text.pollinations.ai/' + encodeURIComponent(compactPrompt) + '?model=openai', { signal: ctrl ? ctrl.signal : undefined });
+            if (gr.ok) aiReply = stripAiNoise(await gr.text());
+          } catch (e) {} finally { if (timer) clearTimeout(timer); }
         }
 
-        // Exact math solver
-        const mathAns = trySolveMath(raw);
-        if (mathAns) return mathAns;
+        if (aiReply) return aiReply;
 
-        // Greetings & polite chat
-        if (/^(hi+|he+y+|hello+|namaste|hii+|yo+|sup|good morning|good afternoon|good evening)\b/.test(q)) {
-          return pickFresh([
-            `Hey ${uName}! Welcome to RoseVerse — I'm RIA. Ask me about Rose 7 notices, upcoming birthdays, math problems, science topics, or say "quiz me"!`,
-            `Namaste ${uName}! I'm RIA, ready to help Rose 7. You can also attach a photo, audio note, or study file for instant analysis!`,
-            `Hi ${uName}! Right now Rose 7 has ${state.announcements.filter(isNoticeActive).length} active notice(s) and ${state.studyMaterials.length} study note(s). What can I check for you?`
-          ]);
+        // 4. Genuine offline / non-scripted fallback (exact math -> attachment analyzer -> Rose 7 live state -> live Wikipedia/Dictionary)
+        if (exactMath) return exactMath;
+        if (att) {
+          const attReply = await analyzeMediaForRiya(att, rawQ);
+          if (attReply) return attReply;
         }
+        const liveSchoolReply = answerRose7LocalState(question);
+        if (liveSchoolReply) return liveSchoolReply;
 
-        if (q.includes('who are you') || q.includes('your name') || q === 'ria' || q === 'riya' || q.includes('what can you do') || q === 'help') {
-          return `I'm RIA, your Rose 7 study buddy & school guide! Here's what I can do right now:\n• Check Rose 7 Notice Board, Birthdays, Calendar Events, Achievement Vault & Challenges\n• Solve multi-step math, percentages, tables, equations & unit conversions\n• Explain Science, Math, English grammar, History/Geography & Computer topics\n• Inspect uploaded photos, camera snaps, videos, audio clips & text files\n• Run quick quizzes & brain-teasing riddles!`;
-        }
+        const wikiAns = await lookupLiveWebKnowledge(question);
+        if (wikiAns) return wikiAns;
 
-        if (q.includes('how are you') || q.includes('kaise ho') || q.includes("what's up") || q.includes('whats up')) {
-          return pickFresh([
-            `Doing sparkling great in Rose 7, ${uName}! What are we learning or checking today?`,
-            `100% charged and ready to help, ${uName}! Want to try a math challenge, study note, or riddle?`
-          ]);
-        }
+        return `I'm having trouble reaching the live AI server right now, ${uName}. Check your internet connection and tap send again — your question "${question.slice(0, 60)}" is ready to retry!`;
+      }
 
-        if (/^(thanks|thank you|thx|ty|ok+|okay|cool|nice|great|bye|goodbye)\b/.test(q)) {
-          return pickFresh([
-            `You're welcome, ${uName}! Ping me anytime in Ask RIA whenever you need help.`,
-            `Glad to help, ${uName}! Keep shining in Rose 7.`,
-            `Anytime, ${uName}! Tap "New Chat" anytime for a fresh topic.`
-          ]);
-        }
+      function answerRose7LocalState(q0) {
+        const user = currentUser();
+        const uName = user ? user.name : 'friend';
+        const q = String(q0 || '').toLowerCase().trim();
+        if (!q) return '';
 
-        // Interactive Quizzes & Riddles
-        if (q.includes('quiz') || q.includes('test me') || q.includes('question me')) {
-          const item = QUIZ_QUESTIONS[Math.floor(Math.random() * QUIZ_QUESTIONS.length)];
-          ui.riyaLastQuiz = item;
-          return `Rose 7 Quick Quiz:\n${item.q}\n` + item.opts.map((o, idx) => `${String.fromCharCode(65 + idx)}) ${o}`).join('\n') + `\n\nReply with A, B, C, or D (or type "answer" to reveal)!`;
-        }
-
-        if (q.includes('riddle') || (ui.riyaLastTopic === 'riddle' && /\b(another|more|next)\b/.test(q))) {
-          const item = RIDDLE_BANK[Math.floor(Math.random() * RIDDLE_BANK.length)];
-          ui.riyaLastRiddle = item;
-          ui.riyaLastTopic = 'riddle';
-          return `Riddle Time:\n"${item.q}"\n\nSay "hint" for a clue or "answer" when you're ready!`;
-        }
-
-        if (q.includes('joke') || q.includes('funny') || (ui.riyaLastTopic === 'joke' && /\b(another|more|next)\b/.test(q))) {
-          ui.riyaLastTopic = 'joke';
-          return pickFresh([
-            `Why was the math book sad? Because it had too many problems!`,
-            `Why did the biology student break up with the physics student? They had no chemistry!`,
-            `Why are obtuse angles always so sad? Because they're never right!`,
-            `Teacher: "Why is your homework inside a freezer?" Student: "Because you said make it cool!"`,
-            `What kind of tree fits in your hand? A palm tree!`
-          ]);
-        }
-
-        if (q.includes('fact') || q.includes('motivat') || q.includes('quote')) {
-          ui.riyaLastTopic = 'fact';
-          return pickFresh([
-            `Fun fact: Venus spins backwards compared to almost every other planet — so the Sun rises in the west there!`,
-            `Fun fact: Your heart beats roughly 100,000 times a day, pumping blood through nearly 96,000 km of vessels.`,
-            `Study boost: Reviewing notes for 10 minutes right after class helps your brain remember up to 3x more!`,
-            `Fun fact: Honey never spoils — archaeologists have found 3,000-year-old honey that is still edible!`,
-            `Quote: "Small daily steps in Rose 7 add up to big achievements by the end of the year!"`
-          ]);
-        }
-
-        // Rose 7 live data queries
         if (q.includes('announcement') || q.includes('notice') || q.includes('circular')) {
           const active = state.announcements.filter(isNoticeActive).slice().sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
-          if (!active.length) return `No active notices posted right now, ${uName}. Open Notice Board anytime for Rose 7 updates.`;
-          const lines = active.slice(0, 4).map((a, i) => `${i + 1}) ${a.pinned ? '[Pinned] ' : ''}[${a.category || 'General'} • ${a.priority || 'Normal'}] ${a.title}: ${a.body}`);
-          return `Latest Rose 7 Notice(s) (${active.length} active):\n${lines.join('\n')}`;
+          if (!active.length) return `No active notices posted right now, ${uName}.`;
+          return `Latest Rose 7 Notice(s) (${active.length} active):\n` + active.slice(0, 4).map((a, i) => `${i + 1}) ${a.pinned ? '[Pinned] ' : ''}[${a.category || 'General'} • ${a.priority || 'Normal'}] ${a.title}: ${a.body}`).join('\n');
         }
-
-        if (q.includes('homework') || q.includes('assignment')) {
-          const hw = state.announcements.filter(a => isNoticeActive(a) && ((a.category || '').toLowerCase() === 'homework' || (a.title + ' ' + a.body).toLowerCase().includes('homework')));
-          const ch = (state.challenges || []);
-          if (!hw.length && !ch.length) return `No pending homework notices found right now — check Notice Board or Study Zone to be sure!`;
-          return [
-            hw.length ? `Homework Notice(s):\n` + hw.slice(0, 3).map(a => `• ${a.title}: ${a.body}`).join('\n') : '',
-            ch.length ? `Active Class Challenge(s): ${ch.slice(0, 3).map(c => `"${c.title}" (due ${fmtDate(c.deadline)})`).join(', ')}` : ''
-          ].filter(Boolean).join('\n\n');
+        if (q.includes('birthday') || q.includes('bday') || q.includes('dob')) {
+          const upcoming = state.users.map(u => ({ u, d: daysUntilBirthday(u.dob) })).filter(x => x.d !== null).sort((a, b) => a.d - b.d);
+          if (!upcoming.length) return `No birthdays added yet in Rose 7.`;
+          return `Upcoming Rose 7 Birthdays:\n` + upcoming.slice(0, 4).map(x => `• ${x.u.name} — ${x.d === 0 ? 'TODAY!' : 'in ' + x.d + ' day(s)'}`).join('\n');
         }
-
-        if (q.includes('study') || q.includes('note') || q.includes('material')) {
-          const matchedSubj = STUDY_SUBJECTS.slice(1).find(s => q.includes(s.toLowerCase()) || (s === 'Mathematics' && q.includes('math')));
-          const list = matchedSubj ? state.studyMaterials.filter(m => m.subject === matchedSubj) : state.studyMaterials;
-          if (!list.length) return matchedSubj ? `No ${matchedSubj} study notes uploaded yet, ${uName} — ask a Rose 7 teacher or ask me a ${matchedSubj} question right here!` : 'No study notes added yet. Open Study Zone anytime, or ask me a Math, Science, or English question directly!';
-          return `Found ${list.length} ${matchedSubj || 'Rose 7'} study note(s):\n` + list.slice(0, 4).map(m => `• ${m.title} (${m.subject})${m.description ? ': ' + m.description.slice(0, 90) : ''}`).join('\n');
-        }
-
-        if (q.includes('report')) {
-          const mine = user && user.role !== 'teacher'
-            ? state.reports.filter(r => r.shared && (r.studentUid === user.id || (r.studentName || '').toLowerCase() === (user.name || '').toLowerCase()))
-            : state.reports;
-          if (!mine.length) return `There are ${state.reports.length} report card(s) saved in RoseVerse, and none shared with your profile yet. Check Report Cards anytime!`;
-          return `You have ${mine.length} report card(s)! Latest (${mine[0].monthLabel || 'Recent'}): Progress — "${mine[0].progress}", Strengths — "${mine[0].qualities}".`;
-        }
-
-        if (q.includes('badge') || q.includes('vault') || q.includes('achieve') || q.includes('challenge')) {
-          const myB = user ? (state.achievements || []).filter(a => a.studentId === user.id || (a.studentName || '').toLowerCase() === (user.name || '').toLowerCase()) : [];
-          const myBadgeNames = myB.slice(0, 4).map(a => {
-            const b = ACHIEVEMENT_BADGES.find(x => x.id === a.badgeId);
-            return b ? b.name : (a.badgeName || 'Badge');
-          });
-          const chs = state.challenges || [];
-          const doneCh = user ? chs.filter(c => Array.isArray(c.completedBy) && c.completedBy.includes(user.id)).length : 0;
-          return `Achievement Vault & Challenges:\n• Your earned badges: ${myB.length}${myBadgeNames.length ? ' (' + myBadgeNames.join(', ') + ')' : ''}\n• Rose 7 total badges awarded: ${(state.achievements || []).length}\n• Weekly Class Challenges: ${chs.length} active (${doneCh} completed by you)${chs.length ? ' — latest: "' + chs[0].title + '" due ' + fmtDate(chs[0].deadline) : ''}.`;
-        }
-
-        if (q.includes('appreciat') || q.includes('kind')) {
-          const ap = (state.appreciations || []).filter(a => a.approved);
-          if (!ap.length) return `No public appreciation notes published yet — open Appreciation Wall to brighten someone's day in Rose 7!`;
-          return `Appreciation Wall (${ap.length} note(s)):\n` + ap.slice(0, 3).map(a => `• For ${a.to} [${a.category}]: "${a.message}"`).join('\n');
-        }
-
-        if (q.includes('memor') || q.includes('yearbook')) {
-          if (!state.memories.length) return `No Memory Lane moments published yet. Teachers can post official Rose 7 memories with multi-photo layouts!`;
-          const ybCount = state.memories.filter(m => m.inYearbook !== false).length;
-          return `Memory Lane has ${state.memories.length} Rose 7 moment(s) (${ybCount} featured in the ${currentAcademicYear()} Digital Yearbook)!\nLatest: "${state.memories[0].title || state.memories[0].caption}" (${fmtDate(state.memories[0].eventDate || state.memories[0].at)}).`;
-        }
-
         if (q.includes('event') || q.includes('calendar') || q.includes('capsule') || q.includes('schedule')) {
           const today = todayKey();
           const upcomingEvs = (state.events || []).filter(ev => !ev.date || ev.date >= today).slice().sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
-          const days = Math.max(0, Math.ceil((new Date(state.capsuleDate).getTime() - Date.now()) / 86400000));
-          const evTxt = upcomingEvs.length
+          return upcomingEvs.length
             ? `Upcoming Calendar Event(s):\n` + upcomingEvs.slice(0, 3).map(e => `• ${e.title} — ${fmtDate(e.date)}${e.time ? ' at ' + e.time : ''}`).join('\n')
             : `No upcoming calendar events scheduled after today.`;
-          return `${evTxt}\n\nTime Capsule "${state.capsuleTitle}" opens in ${days} day(s) with ${state.capsuleEntries.length} sealed letter(s).`;
         }
-
-        if (q.includes('birthday') || q.includes('bday') || q.includes('dob')) {
-          const upcoming = state.users.map(u => ({ u, d: daysUntilBirthday(u.dob) })).filter(x => x.d !== null).sort((a, b) => a.d - b.d);
-          if (!upcoming.length) return `No birthdays added yet! Add your date of birth under Profile -> Edit Profile so Rose 7 can count down to your birthday in Birthday Corner.`;
-          const todayList = upcoming.filter(x => x.d === 0);
-          const head = todayList.length
-            ? `Happy Birthday today to ${todayList.map(x => x.u.name).join(' & ')}! Open Birthday Corner to sign the wall or design a Birthday Card!`
-            : `Upcoming Rose 7 Birthdays:`;
-          const list = upcoming.slice(0, 4).map(x => `• ${x.u.name} — ${x.d === 0 ? 'TODAY!' : 'in ' + x.d + ' day(s)'}`).join('\n');
-          return `${head}\n${list}`;
+        if (q.includes('badge') || q.includes('vault') || q.includes('achieve') || q.includes('challenge')) {
+          const myB = user ? (state.achievements || []).filter(a => a.studentId === user.id || (a.studentName || '').toLowerCase() === (user.name || '').toLowerCase()) : [];
+          const chs = state.challenges || [];
+          return `Your earned badges: ${myB.length} • Active Class Challenges: ${chs.length}${chs.length ? ' (latest: "' + chs[0].title + '")' : ''}.`;
         }
-
-        if (q.includes('teacher') || q.includes('classmate') || q.includes('roster') || q.includes('member') || q.includes('classroom') || q.includes('who is in') || q.includes('rose 7')) {
-          const teachers = state.users.filter(u => u.role === 'teacher').map(u => u.name);
-          const students = state.users.filter(u => u.role !== 'teacher').map(u => u.name);
-          return `RoseVerse runs 1 classroom: Rose 7!\n• Teachers (${teachers.length}): ${teachers.length ? teachers.join(', ') : 'None listed yet'}\n• Students (${students.length}): ${students.length ? students.slice(0, 8).join(', ') + (students.length > 8 ? '…' : '') : 'None listed yet'}`;
+        if (q.includes('memor')) {
+          if (!state.memories.length) return `No Memory Lane moments published yet.`;
+          return `Memory Lane has ${state.memories.length} Rose 7 moment(s). Latest: "${state.memories[0].title || state.memories[0].caption}" (${fmtDate(state.memories[0].eventDate || state.memories[0].at)}).`;
         }
+        return '';
+      }
 
-        if (q.includes('whisper') || q.includes('private') || q.includes('chat') || q.includes('poll')) {
-          return `In Class Chat, type /whisper to message a classmate privately, or tap the + attach button to post a Live Poll, Class Note, image, video, audio clip, or document!`;
+      function answerRiya(q0) {
+        const mathAns = trySolveMath(q0);
+        if (mathAns) return mathAns;
+        return answerRose7LocalState(q0) || '';
+      }
+
+      async function runRiyaTurn(rawQ, att) {
+        if (ui.riyaThinking) return;
+        const cleanQ = String(rawQ || '').trim();
+        if (!cleanQ && !att) return;
+        const q = cleanQ || `Inspect this ${att.kind}: ${att.name}`;
+        const tid = ensureRiyaThreads();
+        const th = state.riyaThreads.find(t => t.id === tid);
+        if (th && (th.title === 'New Chat' || th.title === 'Rose 7 Study Chat') && cleanQ) th.title = q.slice(0, 28);
+        const msgId = uid('rq');
+        const savedAtt = await prepareRiyaAttachmentForSave(msgId, att);
+        state.riyaMessages.push({ id: msgId, threadId: tid, role: 'user', text: q, attachment: savedAtt });
+        ui.riyaInput = ''; ui.riyaPendingAttachment = null; ui.riyaAttachOpen = false;
+        ui.riyaThinking = true; ui.riyaThinkingThreadId = tid;
+        sfx.send(); haptics.tap(); renderRiyaOverlay();
+        let reply = '';
+        try {
+          reply = await answerRiyaLive(q, att, tid);
+        } catch (err) {
+          reply = "I ran into a network hiccup reaching the AI service — please try sending your question again!";
+        } finally {
+          ui.riyaThinking = false;
+          ui.riyaThinkingThreadId = '';
         }
-
-        if (q.includes('nav') || q.includes('custom') || q.includes('bottom bar') || q.includes('install') || q.includes('home screen')) {
-          return `Open Profile -> My Settings and tap "Customize Bottom Nav Bar" to drag-and-drop or swap your 4 navigation tabs (RIA AI stays centered!). You can also tap "Install Site" in Settings to add RoseVerse to your home screen.`;
-        }
-
-        if (q.includes('haptic') || q.includes('vibrat') || q.includes('sound') || q.includes('music')) {
-          return `Open Profile -> Sounds & Studio to adjust UI, Notification, Achievement, Challenge, and Birthday sounds cleanly!`;
-        }
-
-        if (q.includes('profile') || q.includes('avatar') || q.includes('bio') || q.includes('privacy')) {
-          return `Open Profile -> Edit & Privacy to update your Name, Bio, DOB, custom photo, or Digital Yearbook photo privacy!`;
-        }
-
-        // Scored Curriculum Knowledge Base
-        let bestKb = null, bestScore = 0;
-        for (const item of RIYA_KB) {
-          let score = 0;
-          for (const k of item.keys) {
-            if (q.includes(k)) score += k.includes(' ') ? 3 : 2;
-          }
-          if (score > bestScore) { bestScore = score; bestKb = item; }
-        }
-        if (bestKb && bestScore >= 2) return bestKb.ans;
-
-        // Contextual follow-up if user asks a very short prompt
-        return pickFresh([
-          `I heard "${raw.slice(0, 48)}"! While I don't have a specific note stored on that exact phrase yet, here's how I can help right away:\n• Rose 7 live info: ask "latest notices", "upcoming birthdays", "my badges", or "events"\n• Math solver: try "(18 + 6) * 4", "20% of 450", "table of 12", or "solve 2x + 4 = 14"\n• Study Q&A & files: ask a Science/Grammar question, say "quiz me", or attach a photo/document!`,
-          `Good question, ${uName}! Try asking me:\n• "Latest notices" or "Upcoming birthdays"\n• Math like "15% of 240", "area of circle radius 7", or "is 97 prime"\n• Science/English topics (like "photosynthesis", "Newton's laws", "parts of speech"), "quiz me", or upload a photo/file to inspect!`
-        ]);
+        state.riyaMessages.push({ id: uid('ra'), threadId: tid, role: 'riya', text: reply });
+        saveState(); sfx.receive(); renderRiyaOverlay();
+        const ri = document.getElementById('riya-input'); if (ri) ri.focus();
       }
 
       /* ---- Shareable PNG Birthday Card Generator ---- */
@@ -6590,7 +6527,6 @@
             <div><label class="label">Event Date</label><input class="input" type="date" name="eventDate" value="${todayKey()}" required/></div>
             <div><label class="label">Story / Caption</label><textarea class="textarea" name="caption" placeholder="Describe this special Rose 7 moment..." required></textarea></div>
             <div><label class="label">Photos (select one or multiple)</label><input class="input" type="file" name="photo" accept="image/*" multiple/></div>
-            <label class="row" style="font-weight:700;"><input type="checkbox" name="inYearbook" checked/> Include in Digital Yearbook</label>
             <button class="btn-3d btn-shimmer" type="submit">${ico('camera', 17)}<span>Publish to Memory Lane</span></button>
           </form>`;
         } else if (m.type === 'appreciation') {
@@ -6741,7 +6677,6 @@
             <div><label class="label">Name</label><input class="input" name="name" value="${esc(user.name)}" required/></div>
             <div><label class="label">Bio</label><textarea class="textarea" name="bio" placeholder="Tell Rose 7 about yourself...">${esc(user.bio || '')}</textarea></div>
             <div><label class="label">Date of Birth (DOB)</label><input class="input" name="dob" value="${esc(user.dob || '')}" placeholder="DD/MM/YYYY"/></div>
-            <label class="row" style="font-weight:700;"><input type="checkbox" name="yearbookPhotoOptOut" ${user.yearbookPhotoOptOut ? 'checked' : ''}/> Hide my photo in Digital Yearbook</label>
             <button class="btn-3d btn-shimmer" type="submit">${ico('check', 17)}<span>Save Profile</span></button>
           </form>`;
         } else if (m.type === 'edit-student-tags') {
@@ -6809,7 +6744,7 @@
           title = 'Inside RoseVerse (Rose 7)';
           body = `<div class="col">
             <div class="card card-blue tilt-3d"><div style="font-family:var(--font-ui);font-weight:800;color:var(--text);">1. Notice Board, Calendar &amp; Class Chat</div><div class="muted mt-1">Read pinned announcements, check weekly/monthly events, and chat in Rose 7 Lounge or privately with <b>/whisper</b>.</div></div>
-            <div class="card card-lilac tilt-3d"><div style="font-family:var(--font-ui);font-weight:800;color:var(--text);">2. Memory Lane, Yearbook &amp; Achievement Vault</div><div class="muted mt-1">Browse teacher-published class memories, inspect full-screen photos, collect earned badges, and complete weekly challenges!</div></div>
+            <div class="card card-lilac tilt-3d"><div style="font-family:var(--font-ui);font-weight:800;color:var(--text);">2. Memory Lane &amp; Achievement Vault</div><div class="muted mt-1">Browse teacher-published class memories, inspect full-screen photos, collect earned badges, and complete weekly challenges!</div></div>
             <div class="card card-gold tilt-3d"><div style="font-family:var(--font-ui);font-weight:800;color:var(--text);">3. Birthday Corner &amp; RIA AI</div><div class="muted mt-1">Track upcoming Rose 7 birthdays, write appreciation notes, and tap <b>Ask RIA</b> anytime for quick study answers!</div></div>
             <button type="button" class="btn-3d btn-shimmer" data-act="close-modal">${ico('check', 17)}<span>Got It!</span></button>
           </div>`;
@@ -6989,7 +6924,6 @@
         { id: 'vault', icon: 'award', label: 'Achievement Vault' },
         { id: 'challenges', icon: 'compass', label: 'Class Challenges' },
         { id: 'calendar', icon: 'calendar', label: 'School Calendar' },
-        { id: 'yearbook', icon: 'layers', label: 'Digital Yearbook' },
         { id: 'study', icon: 'book', label: 'Study Zone' },
         { id: 'reports', icon: 'report', label: 'Report Cards' },
         { id: 'fun', icon: 'gamepad', label: 'Fun Arcade' },
@@ -7010,7 +6944,6 @@
         { id: 'vault', icon: 'award', label: 'Achievement Vault', shortLabel: 'Vault' },
         { id: 'challenges', icon: 'compass', label: 'Class Challenges', shortLabel: 'Challenges' },
         { id: 'calendar', icon: 'calendar', label: 'School Calendar', shortLabel: 'Calendar' },
-        { id: 'yearbook', icon: 'layers', label: 'Digital Yearbook', shortLabel: 'Yearbook' },
         { id: 'study', icon: 'book', label: 'Study Zone', shortLabel: 'Study' },
         { id: 'reports', icon: 'report', label: 'Report Cards', shortLabel: 'Reports' },
         { id: 'fun', icon: 'gamepad', label: 'Fun Arcade', shortLabel: 'Arcade' },
@@ -7085,7 +7018,7 @@
         const views = {
           home: renderHome, notices: renderNotices, chat: renderChat, memories: renderMemories,
           birthdays: renderBirthdays, appreciation: renderAppreciation, vault: renderVault,
-          challenges: renderChallenges, calendar: renderCalendar, yearbook: renderYearbook,
+          challenges: renderChallenges, calendar: renderCalendar,
           study: renderStudy, reports: renderReports, fun: renderFun, roster: renderRoster,
           explore: renderExplore, profile: renderProfile
         };
@@ -7410,11 +7343,6 @@
         else if (act === 'mem-cat') { ui.memoryCat = el.getAttribute('data-cat') || 'All'; sfx.pop(); haptics.tap(); render(); }
         else if (act === 'mem-year') { ui.memYear = el.getAttribute('data-yr') || 'All'; sfx.pop(); haptics.tap(); render(); }
         else if (act === 'like-mem') { const m = state.memories.find(x => x.id === el.getAttribute('data-id')); if (m && user) { m.likes = m.likes || []; m.likes = m.likes.includes(user.id) ? m.likes.filter(x => x !== user.id) : m.likes.concat(user.id); saveState(); sfx.pop(); haptics.pop(); render(); } }
-        else if (act === 'toggle-mem-yearbook') {
-          if (!requireTeacher(user)) return;
-          const m = state.memories.find(x => x.id === el.getAttribute('data-id'));
-          if (m) { m.inYearbook = !(m.inYearbook !== false); saveState(); sfx.toggle(m.inYearbook); toast(m.inYearbook ? 'Included in Digital Yearbook' : 'Hidden from Digital Yearbook'); render(); }
-        }
         else if (act === 'del-mem') {
           if (!requireTeacher(user)) return;
           state.memories = state.memories.filter(x => x.id !== el.getAttribute('data-id')); saveState(); haptics.tick(); toast('Memory removed.'); render();
@@ -7520,7 +7448,7 @@
             sfx.achievement(); haptics.celebrate(); triggerFx('confetti'); saveState(true); toast(`Awarded ${na.badgeName} to ${na.studentName}!`); render();
           }
         }
-        /* School Calendar & Yearbook */
+        /* School Calendar */
         else if (act === 'cal-view') { ui.calView = el.getAttribute('data-view') || 'month'; sfx.pop(); haptics.tap(); render(); }
         else if (act === 'cal-prev-month' || act === 'cal-next-month') {
           const parts = String(ui.calMonth || '').split('-').map(Number);
@@ -7540,8 +7468,6 @@
           if (!requireTeacher(user)) return;
           state.events = state.events.filter(x => x.id !== el.getAttribute('data-id')); saveState(); haptics.tick(); render();
         }
-        else if (act === 'yb-year') { ui.ybYear = el.getAttribute('data-yr') || currentAcademicYear(); sfx.pop(); haptics.tap(); render(); }
-        else if (act === 'yb-jump') { document.getElementById('yb-contents')?.scrollIntoView({ behavior: 'smooth' }); sfx.pop(); haptics.tap(); }
         /* Legacy Classroom Review Queue */
         else if (act === 'review-classroom-confirm') {
           if (!requireTeacher(user)) return;
@@ -7643,12 +7569,6 @@
         else if (act === 'quiz-restart') { ui.quizIdx = 0; ui.quizScore = 0; ui.quizDone = false; ui.quizPicked = null; sfx.pop(); haptics.tap(); render(); }
         /* Profile, Privacy & Sound Controls */
         else if (act === 'remove-photo' && user) { user.photo = ''; rvDatastore.savePhoto(user.id, ''); saveState(true); haptics.tick(); toast('Photo removed.'); render(); }
-        else if (act === 'toggle-yb-optout' && user) {
-          user.yearbookPhotoOptOut = !user.yearbookPhotoOptOut;
-          saveState(true); sfx.toggle(user.yearbookPhotoOptOut); haptics.toggle(user.yearbookPhotoOptOut);
-          toast(user.yearbookPhotoOptOut ? 'Digital Yearbook photo hidden.' : 'Digital Yearbook photo visible.');
-          render();
-        }
         else if (act === 'toggle-sound') { state.prefs.soundEnabled = !state.prefs.soundEnabled; saveState(); if (state.prefs.soundEnabled) sfx.toggle(true); haptics.toggle(state.prefs.soundEnabled); render(); }
         else if (act === 'toggle-haptics') { state.prefs.hapticsEnabled = state.prefs.hapticsEnabled === false; saveState(); sfx.toggle(state.prefs.hapticsEnabled); haptics.toggle(state.prefs.hapticsEnabled); toast(state.prefs.hapticsEnabled ? 'Haptics turned on!' : 'Haptics paused'); render(); }
         else if (act === 'toggle-ui-sfx') { state.prefs.uiSounds = !state.prefs.uiSounds; saveState(); sfx.toggle(state.prefs.uiSounds); haptics.toggle(state.prefs.uiSounds); render(); }
@@ -7696,25 +7616,7 @@
         }
         else if (act === 'riya-quick') {
           const q = el.getAttribute('data-q') || '';
-          if (q && !ui.riyaThinking) {
-            const tid = ensureRiyaThreads();
-            const th = state.riyaThreads.find(t => t.id === tid);
-            if (th && th.title === 'New Chat') th.title = q.slice(0, 26);
-            state.riyaMessages.push({ id: uid('rq'), threadId: tid, role: 'user', text: q });
-            ui.riyaThinking = true; ui.riyaThinkingThreadId = tid;
-            sfx.send(); haptics.tap(); renderRiyaOverlay();
-            setTimeout(() => {
-              try {
-                state.riyaMessages.push({ id: uid('ra'), threadId: tid, role: 'riya', text: answerRiya(q) });
-              } catch (err) {
-                state.riyaMessages.push({ id: uid('ra'), threadId: tid, role: 'riya', text: "I'm ready to help, " + (user ? user.name : 'friend') + "! Try asking about notices, birthdays, or math." });
-              } finally {
-                ui.riyaThinking = false; ui.riyaThinkingThreadId = '';
-              }
-              saveState(); sfx.receive(); renderRiyaOverlay();
-              const ri = document.getElementById('riya-input'); if (ri) ri.focus();
-            }, 220);
-          }
+          if (q && !ui.riyaThinking) runRiyaTurn(q, null);
         }
         else if (act === 'speak-riya') { const bw = document.getElementById('bday-wish-input'); haptics.tap(); speakRiya(bw ? bw.value : el.getAttribute('data-text'), el.getAttribute('data-mid')); }
         else if (act === 'nav-pick-slot') {
@@ -7948,7 +7850,7 @@
               id: uid('usr'), name: nameVal, email, pwHash,
               role: isT ? 'teacher' : 'student', classroom: PRIMARY_CLASSROOM,
               dob: String(fd.get('dob') || '').trim(), bio: '', photo: '',
-              tags: [], yearbookPhotoOptOut: false
+              tags: []
             };
             state.users.push(nu); state.currentUserId = nu.id; saveState(true); sfx.celebrate(); triggerFx('confetti');
             toast(`Welcome to Rose 7, ${nu.name}!`); ui.tab = 'home'; render(); return;
@@ -8016,31 +7918,7 @@
           const inp = document.getElementById('riya-input');
           const rawQ = (inp && inp.value.trim()) || (ui.riyaInput || '').trim();
           const att = ui.riyaPendingAttachment;
-          if (!rawQ && !att) return;
-          const q = rawQ || `Inspect this ${att.kind}: ${att.name}`;
-          const tid = ensureRiyaThreads();
-          const th = state.riyaThreads.find(t => t.id === tid);
-          if (th && (th.title === 'New Chat' || th.title === 'Rose 7 Study Chat') && rawQ) th.title = q.slice(0, 28);
-          const msgId = uid('rq');
-          const savedAtt = await prepareRiyaAttachmentForSave(msgId, att);
-          state.riyaMessages.push({ id: msgId, threadId: tid, role: 'user', text: q, attachment: savedAtt });
-          ui.riyaInput = ''; ui.riyaPendingAttachment = null; ui.riyaAttachOpen = false;
-          ui.riyaThinking = true; ui.riyaThinkingThreadId = tid;
-          sfx.send(); haptics.tap(); renderRiyaOverlay();
-          setTimeout(async () => {
-            let reply = '';
-            try {
-              reply = att ? await analyzeMediaForRiya(att, rawQ) : answerRiya(q);
-            } catch (err) {
-              reply = "Oops, I hit a tiny snag analyzing that — try asking again or phrasing it differently!";
-            } finally {
-              ui.riyaThinking = false;
-              ui.riyaThinkingThreadId = '';
-            }
-            state.riyaMessages.push({ id: uid('ra'), threadId: tid, role: 'riya', text: reply });
-            saveState(); sfx.receive(); renderRiyaOverlay();
-            const ri = document.getElementById('riya-input'); if (ri) ri.focus();
-          }, att ? 320 : 220);
+          await runRiyaTurn(rawQ, att);
           return;
         }
         if (form.id === 'profile-customize-form' && user) {
@@ -8079,13 +7957,12 @@
             const catVal = String(fd.get('category') || 'Events');
             const yrVal = String(fd.get('academicYear') || currentAcademicYear());
             const evDate = String(fd.get('eventDate') || todayKey());
-            const inYb = !!fd.get('inYearbook');
             if (!captionVal) { setFormError(form, 'Please add a short story or caption for this memory.'); return; }
 
             const finishMemory = async (urls) => {
               const targetObj = {
                 id: uid('mem'), title: titleVal, caption: captionVal, category: catVal,
-                academicYear: yrVal, eventDate: evDate, inYearbook: inYb,
+                academicYear: yrVal, eventDate: evDate,
                 photos: urls, media: urls[0] || '',
                 classroom: PRIMARY_CLASSROOM, authorUid: user.id, authorName: user.name,
                 likes: [], at: Date.now()
@@ -8261,7 +8138,6 @@
             user.name = String(fd.get('name') || '').trim() || user.name;
             user.bio = String(fd.get('bio') || '').trim();
             user.dob = String(fd.get('dob') || '').trim();
-            user.yearbookPhotoOptOut = !!fd.get('yearbookPhotoOptOut');
             user.classroom = PRIMARY_CLASSROOM;
             toast('Profile saved!');
           } else if (t === 'edit-student-tags') {
@@ -8277,7 +8153,7 @@
               id: uid('usr'), name: String(fd.get('name') || '').trim(),
               email: '', pwHash: '', role: String(fd.get('role') || 'student'),
               classroom: PRIMARY_CLASSROOM, dob: String(fd.get('dob') || '').trim(),
-              bio: '', photo: '', tags: [], yearbookPhotoOptOut: false
+              bio: '', photo: '', tags: []
             });
             toast('Member added to Rose 7!');
           }
